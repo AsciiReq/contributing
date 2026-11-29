@@ -1,0 +1,171 @@
+= AsciiReq git strategy
+:asciireq-version: https://github.com/AsciiReq/specification/blob/0.1/asciireq-specification.adoc
+:revnumber: 0.1.0
+:revdate: TODO
+:sectnums:
+:toc:
+:toclevels: 5
+
+
+[#about]
+== About this document
+
+
+[#document-identification]
+=== Identification
+
+[cols="1,5"]
+|===
+|Name|
+{doctitle}
+
+|Authors|
+link:https://github.com/alxroyer[alxroyer]
+
+|Version|
+{revnumber}
+
+|Date|
+{revdate}
+
+|URL|
+https://github.com/AsciiReq/contributing/blob/{revnumber}/git-strategy.asciireq.adoc
+|===
+
+
+[#purpose]
+=== Purpose
+
+This document defines the git strategy of the AsciiReq projects.
+
+
+[#motivation]
+=== Motivation
+
+The AsciiReq projects are developed with <<GIT>>,
+and hosted on <<GITHUB>>.
+
+Managing multiple projects with multiple contributors
+requires a common strategy
+in order to keep the repository histories consistent and readable,
+and to make the contribution workflows predictable.
+
+[WARNING]
+.TODO
+====
+Not sure the paragraph above will be the final motivation in the end.
+
+Rather compare with regular git flows,
+and highlight the differences between the strategy described here
+versus the one of other git flows.
+====
+
+
+[#conventions]
+=== Conventions
+
+This document is written as <<ASCIIREQ>> specifications,
+so that its requirements can be identified, referenced
+and processed by tier tools.
+
+All <<ASCIIREQ>> requirements,
+even though RECOMMENDED or OPTIONAL,
+apply to this document.
+
+This document furthermore uses <<RFC-2119>> and <<RFC-8174>> conventions
+for the understanding of the capitalized keywords
+"MAY",
+"MUST", "MUST NOT",
+"SHALL", "SHALL NOT",
+"SHOULD", "SHOULD NOT",
+"REQUIRED", "RECOMMENDED", and "OPTIONAL".
+
+The version of this document follows <<SEMVER>> rules.
+
+// TODO: Define the AsciiReq attribute conventions
+//       (Version, Actors, ...)
+//       for the requirements of this document when they are added.
+
+
+[#actors]
+== Actors
+
+// TODO: Define the AsciiReq actors concerned by the git strategy.
+
+
+[#data]
+== Data
+
+// TODO: Define the AsciiReq formal data used by the git strategy.
+
+
+[#requirements]
+== Requirements
+
+// TODO: Define the requirements of the git strategy.
+
+
+[#references]
+[appendix]
+== References
+
+[#ASCIIREQ, reftext="ASCIIREQ", .req-ref]
+ASCIIREQ:: _AsciiReq specification_
++
+--
+Specification of the AsciiReq format,
+based upon link:https://asciidoc.org/[AsciiDoc],
+used to write this document.
+
+See https://github.com/AsciiReq/specification.
+--
+
+[#GIT, reftext="GIT", .req-ref]
+GIT:: _Git SCM_
++
+--
+See https://git-scm.com/.
+--
+
+[#GITHUB, reftext="GITHUB", .req-ref]
+GITHUB:: _GitHub_
++
+--
+See https://github.com/.
+
+The AsciiReq projects are hosted on the GitHub platform:
+https://github.com/AsciiReq.
+--
+
+[#RFC-2119, reftext="RFC-2119", .req-ref]
+RFC-2119:: _RFC-2119_
++
+--
+RFC 2119: BCP 14: Key words for use in RFCs to Indicate Requirement Levels
+
+See https://www.rfc-editor.org/info/rfc2119/.
+--
+
+[#RFC-8174, reftext="RFC-8174", .req-ref]
+RFC-8174:: _RFC-8174_
++
+--
+RFC 8174: BCP 14: Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words
+
+See https://www.rfc-editor.org/info/rfc8174/.
+--
+
+[#SEMVER, reftext="SEMVER", .req-ref]
+SEMVER:: _Semantic Versioning 2.0.0_
++
+--
+See https://semver.org/spec/v2.0.0.html.
+--
+
+
+[#tables]
+[appendix]
+== Tables
+
+// TODO: List the requirements of this document in tables
+//       when requirements are defined.
