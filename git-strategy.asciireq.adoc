@@ -98,6 +98,12 @@ The version of this document follows <<SEMVER>> rules.
 
 // TODO: Define the AsciiReq formal data used by the git strategy.
 
+TODO: Define data:
+
+* MAIN-BRANCH: Basically, `main` or `master`. May be other branches to deliver patches for older versions.
+* INTEGRATION-BRANCH: Integrates DEVELOPMENT-BRANCHes before the VERSION-RELEASE into a MAIN-BRANCH.
+* DEVELOPMENT-BRANCH: Branch for a development.
+
 
 [#actions]
 == Actions
@@ -109,6 +115,11 @@ Meanwhile AsciiReq/specification#20 is fixed,
 let's use `.req-data` roles
 in this section.
 ====
+
+TODO: Define actions:
+
+* DEV-DELIVERY: delivery of a DEVELOPMENT-BRANCH into an INTEGRATION-BRANCH.
+* VERSION-RELEASE: delivery of an INTEGRATION-BRANCH into a MAIN-BRANCH.
 
 
 [#requirements]
