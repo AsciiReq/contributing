@@ -219,9 +219,8 @@ with the prefix defined by <<TOPIC-PREFIX>>.
 * *Actors:*
 ** <<DEVELOPER>>
 
-For example:
-
 [#dev-branch-naming-example, example]
+.Development branch example
 ====
 `feature/1/init-git-strategy`
 ====
@@ -274,9 +273,8 @@ with the prefix defined by <<TOPIC-PREFIX>>.
 * *Actors:*
 ** <<INTEGRATOR>>
 
-For example:
-
 [#int-branch-naming-example, example]
+.Integration branch example
 ====
 `int/0.1.0`
 ====
@@ -298,30 +296,34 @@ with the prefix defined by <<TOPIC-PREFIX>>.
 * *Actors:*
 ** <<INTEGRATOR>>
 
-For example:
-
 [#release-branch-naming-example, example]
+.Release branch example
 ====
 `0.1`
 ====
+
+Such branch names make it possible
+to easily point the latest <<SEMVER>> patch
+for a given _MAJOR_._MINOR_ version.
 
 [#TOPIC-PREFIX, reftext="TOPIC-PREFIX", .req]
 TOPIC-PREFIX:: _Topic prefix_
 +
 --
-A name following a naming pattern
-such as <<DEV-BRANCH-NAMING>>
-MAY be prefixed with `<topic>/`,
-where `<topic>` is the topic of the work.
+<<DEV-BRANCH>>, <<INT-BRANCH>>
+and <<RELEASE-BRANCH>> names
+MUST be prefixed with `<topic>/`,
+where `<topic>` is the topic of the work,
+when several topics exist within a single git repository.
 --
 +
 * *Version:* 0.1
 * *Actors:*
 ** <<DEVELOPER>>
-
-For example:
+** <<INTEGRATOR>>
 
 [#topic-prefix-example, example]
+.Topic prefix examples
 ====
 * <<DEV-BRANCH>>: `git/feature/1/init-git-strategy`
 * <<INT-BRANCH>>: `git/int/0.1.0`
