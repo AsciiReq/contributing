@@ -171,6 +171,14 @@ in this section.
 The following actions are defined by the git strategy
 of the AsciiReq projects.
 
+[#DEV-INT-SYNC, reftext="DEV-INT-SYNC", .req-data]
+DEV-INT-SYNC:: _DEV-INT synchronization_
++
+--
+Synchronization of a <<DEV-BRANCH>>
+with an <<INT-BRANCH>>.
+--
+
 [#DEV-DELIVERY, reftext="DEV-DELIVERY", .req-data]
 DEV-DELIVERY:: _Development delivery_
 +
@@ -179,14 +187,6 @@ Delivery of a <<DEV-BRANCH>>
 into an <<INT-BRANCH>>.
 
 TODO: as of...
---
-
-[#DEV-INT-SYNC, reftext="DEV-INT-SYNC", .req-data]
-DEV-INT-SYNC:: _DEV-INT synchronization_
-+
---
-Synchronization of a <<DEV-BRANCH>>
-with an <<INT-BRANCH>>.
 --
 
 [#VERSION-RELEASE, reftext="VERSION-RELEASE", .req-data]
