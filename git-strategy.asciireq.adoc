@@ -234,21 +234,20 @@ The `<type>` part of a <<DEV-BRANCH>> name
 (as of <<DEV-BRANCH-NAMING>>)
 SHOULD be one of the following types:
 
-* `feature`: new functionality or capability;
-* `bugfix`: fixing a known bug;
-* `hotfix`: emergency fix on a released version;
-* `chore`: maintenance, dependencies or configuration;
-* `docs`: documentation updates;
-* `test`: adding or updating tests;
-* `refactor`: code restructuring, without behavior change.
+* `feature`: new feature development;
+* `bugfix`: bug fixing;
+* `hotfix`: emergency bug fixing;
+* `doc`: documentation;
+* `spec`: specification;
+* `design`: design;
+* `refactoring`: refactoring;
+* `test`: test writing or fixing;
+* `chore`: other non-code tasks.
 --
 +
 * *Version:* 0.1
 * *Actors:*
 ** <<DEVELOPER>>
-
-The `release` type is not recommended for a <<DEV-BRANCH>>,
-since releases are handled by <<INT-BRANCH>>es.
 
 [#INT-BRANCH-NAMING, reftext="INT-BRANCH-NAMING", .req]
 INT-BRANCH-NAMING:: _INT-BRANCH naming pattern_
