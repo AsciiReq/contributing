@@ -342,7 +342,7 @@ when several topics exist within a single git repository.
 
 
 [#branch-synchronization]
-=== Branch synchronization
+=== Development branch synchronization
 
 [#DEV-INT-SYNC-MERGE, reftext="DEV-INT-SYNC-MERGE", .req]
 DEV-INT-SYNC-MERGE:: _DEV-INT-SYNC as a simple merge_
@@ -357,10 +357,14 @@ MUST be performed as a simple merge
 * *Actors:*
 ** <<DEVELOPER>>
 
-Simple merges are used
-because they avoid modifying the current nodes,
-remain compatible with `git bisect`,
-and remain compatible with branch pruning.
+Simple merges are used because
+they avoid modifying the current nodes
+on the <<DEV-BRANCH>>.
+
+As a consequence,
+the operation remains compatible
+with `git bisect`
+when something bad happened.
 
 
 [#references]
