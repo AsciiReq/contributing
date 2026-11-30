@@ -341,6 +341,28 @@ when several topics exist within a single git repository.
 ====
 
 
+[#branch-synchronization]
+=== Branch synchronization
+
+[#DEV-INT-SYNC-MERGE, reftext="DEV-INT-SYNC-MERGE", .req]
+DEV-INT-SYNC-MERGE:: _DEV-INT-SYNC as a simple merge_
++
+--
+The <<DEV-INT-SYNC>> action
+MUST be performed as a simple merge
+(as of <<GIT-MERGE>>).
+--
++
+* *Version:* 0.1
+* *Actors:*
+** <<DEVELOPER>>
+
+Simple merges are used
+because they avoid modifying the current nodes,
+remain compatible with `git bisect`,
+and remain compatible with branch pruning.
+
+
 [#references]
 [appendix]
 == References
@@ -368,6 +390,13 @@ GIT:: _Git SCM_
 +
 --
 See https://git-scm.com/.
+--
+
+[#GIT-MERGE, reftext="GIT-MERGE", .req-ref]
+GIT-MERGE:: _``git merge`` documentation_
++
+--
+See https://git-scm.com/docs/git-merge.
 --
 
 [#GITHUB, reftext="GITHUB", .req-ref]
@@ -459,6 +488,12 @@ a|
 
 |<<TOPIC-PREFIX>>
 |_Topic prefix_
+|0.1
+a|
+* <<DEVELOPER>>
+
+|<<DEV-INT-SYNC-MERGE>>
+|_DEV-INT-SYNC as a simple merge_
 |0.1
 a|
 * <<DEVELOPER>>
