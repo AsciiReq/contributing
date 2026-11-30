@@ -98,7 +98,7 @@ DEVELOPER:: _Developer_
 +
 --
 Develops a <<DEV-BRANCH>>,
-and delivers it into an <<INTEGRATION-BRANCH>>
+and delivers it into an <<INT-BRANCH>>
 with a <<DEV-DELIVERY>>.
 
 May be a human or a tool.
@@ -109,7 +109,7 @@ REVIEWER:: _Reviewer_
 +
 --
 Reviews a <<DEV-DELIVERY>>
-before it is integrated into an <<INTEGRATION-BRANCH>>.
+before it is integrated into an <<INT-BRANCH>>.
 
 May be a human or a tool.
 --
@@ -118,7 +118,7 @@ May be a human or a tool.
 INTEGRATOR:: _Integrator_
 +
 --
-Integrates an <<INTEGRATION-BRANCH>>
+Integrates an <<INT-BRANCH>>
 into a <<MAIN-BRANCH>>
 with a <<VERSION-RELEASE>>.
 
@@ -142,8 +142,8 @@ May be other branches
 to deliver patches for older versions.
 --
 
-[#INTEGRATION-BRANCH, reftext="INTEGRATION-BRANCH", .req-data]
-INTEGRATION-BRANCH:: _Integration branch_
+[#INT-BRANCH, reftext="INT-BRANCH", .req-data]
+INT-BRANCH:: _Integration branch_
 +
 --
 Integrates <<DEV-BRANCH>>es
@@ -156,7 +156,7 @@ DEV-BRANCH:: _Development branch_
 +
 --
 Branch for a development,
-delivered into an <<INTEGRATION-BRANCH>>
+delivered into an <<INT-BRANCH>>
 with a <<DEV-DELIVERY>>.
 --
 
@@ -180,7 +180,7 @@ DEV-DELIVERY:: _Development delivery_
 +
 --
 Delivery of a <<DEV-BRANCH>>
-into an <<INTEGRATION-BRANCH>>,
+into an <<INT-BRANCH>>,
 performed by a <<DEVELOPER>>
 and reviewed by a <<REVIEWER>>.
 --
@@ -189,7 +189,7 @@ and reviewed by a <<REVIEWER>>.
 VERSION-RELEASE:: _Version release_
 +
 --
-Delivery of an <<INTEGRATION-BRANCH>>
+Delivery of an <<INT-BRANCH>>
 into a <<MAIN-BRANCH>>,
 performed by an <<INTEGRATOR>>.
 --
