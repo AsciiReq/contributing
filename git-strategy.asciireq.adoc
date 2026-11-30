@@ -176,9 +176,8 @@ DEV-INT-SYNC:: _Development / integration synchronization_
 +
 --
 Synchronization of a <<DEV-BRANCH>>
-with an <<INT-BRANCH>>.
-
-TODO: as of...
+with an <<INT-BRANCH>>,
+as of <<DEV-INT-SYNC-MERGE>>.
 --
 
 [#DEV-DELIVERY, reftext="DEV-DELIVERY", .req-data]
