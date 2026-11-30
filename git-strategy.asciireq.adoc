@@ -92,6 +92,12 @@ The version of this document follows <<SEMVER>> rules.
 
 // TODO: Define the AsciiReq actors concerned by the git strategy.
 
+TODO: Define actors:
+
+* DEVELOPER
+* REVIEWER
+* INTEGRATOR
+
 
 [#data]
 == Data
