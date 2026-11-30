@@ -200,6 +200,33 @@ performed by an <<INTEGRATOR>>.
 
 The requirements of the git strategy are listed below.
 
+[#INT-BRANCH-NAMING, reftext="INT-BRANCH-NAMING", .req]
+INT-BRANCH-NAMING:: _INT-BRANCH naming pattern_
++
+--
+The name of an <<INT-BRANCH>>
+MUST follow the `int/x.y.z` pattern,
+where `x.y.z` is the next <<SEMVER>> version
+to be released on the <<MAIN-BRANCH>>.
+
+The name MAY additionally start
+with the prefix defined by <<TOPIC-PREFIX>>.
+--
++
+* *Version:* 0.1
+* *Actors:*
+** <<INTEGRATOR>>
+
+For example:
+
+[#int-branch-naming-example]
+[example]
+====
+`int/0.1.0`,
+or `git/int/0.1.0`
+when the <<TOPIC-PREFIX>> is used.
+====
+
 [#DEV-BRANCH-NAMING, reftext="DEV-BRANCH-NAMING", .req]
 DEV-BRANCH-NAMING:: _DEV-BRANCH naming pattern_
 +
@@ -326,6 +353,12 @@ h|Identifier
 h|Title
 h|Version
 h|Actors
+
+|<<INT-BRANCH-NAMING>>
+|_INT-BRANCH naming pattern_
+|0.1
+a|
+* <<INTEGRATOR>>
 
 |<<DEV-BRANCH-NAMING>>
 |_DEV-BRANCH naming pattern_
