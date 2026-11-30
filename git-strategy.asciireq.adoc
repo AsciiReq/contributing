@@ -213,15 +213,21 @@ MUST follow the `<type>/<issue>/<slug>` pattern:
 
 The name MAY additionally start
 with the prefix defined by <<TOPIC-PREFIX>>.
-
-For example: `feature/1/init-git-strategy`,
-or `git/feature/1/init-git-strategy`
-when the <<TOPIC-PREFIX>> is used.
 --
 +
 * *Version:* 0.1
 * *Actors:*
 ** <<DEVELOPER>>
+
+For example:
+
+[#dev-branch-naming-example]
+[example]
+====
+`feature/1/init-git-strategy`,
+or `git/feature/1/init-git-strategy`
+when the <<TOPIC-PREFIX>> is used.
+====
 
 [#TOPIC-PREFIX, reftext="TOPIC-PREFIX", .req]
 TOPIC-PREFIX:: _Topic prefix_
@@ -232,13 +238,19 @@ such as <<DEV-BRANCH-NAMING>>
 MAY be prefixed with `<topic>/`,
 where `<topic>` is the topic of the work,
 e.g. `git`.
-
-For example: `git/feature/1/init-git-strategy`.
 --
 +
 * *Version:* 0.1
 * *Actors:*
 ** <<DEVELOPER>>
+
+For example:
+
+[#topic-prefix-example]
+[example]
+====
+`git/feature/1/init-git-strategy`
+====
 
 
 [#references]
