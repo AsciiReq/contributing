@@ -97,7 +97,7 @@ of the AsciiReq projects.
 DEVELOPER:: _Developer_
 +
 --
-Develops a <<DEVELOPMENT-BRANCH>>,
+Develops a <<DEV-BRANCH>>,
 and delivers it into an <<INTEGRATION-BRANCH>>
 with a <<DEV-DELIVERY>>.
 
@@ -146,13 +146,13 @@ to deliver patches for older versions.
 INTEGRATION-BRANCH:: _Integration branch_
 +
 --
-Integrates <<DEVELOPMENT-BRANCH>>es
+Integrates <<DEV-BRANCH>>es
 before the <<VERSION-RELEASE>>
 into a <<MAIN-BRANCH>>.
 --
 
-[#DEVELOPMENT-BRANCH, reftext="DEVELOPMENT-BRANCH", .req-data]
-DEVELOPMENT-BRANCH:: _Development branch_
+[#DEV-BRANCH, reftext="DEV-BRANCH", .req-data]
+DEV-BRANCH:: _Development branch_
 +
 --
 Branch for a development,
@@ -179,7 +179,7 @@ of the AsciiReq projects.
 DEV-DELIVERY:: _Development delivery_
 +
 --
-Delivery of a <<DEVELOPMENT-BRANCH>>
+Delivery of a <<DEV-BRANCH>>
 into an <<INTEGRATION-BRANCH>>,
 performed by a <<DEVELOPER>>
 and reviewed by a <<REVIEWER>>.
