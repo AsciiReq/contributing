@@ -132,12 +132,13 @@ May be a human or a tool.
 The following data are used by the git strategy
 of the AsciiReq projects.
 
-[#RELEASE-BRANCH, reftext="RELEASE-BRANCH", .req-data]
-RELEASE-BRANCH:: _Release branch_
+[#DEV-BRANCH, reftext="DEV-BRANCH", .req-data]
+DEV-BRANCH:: _Development branch_
 +
 --
-May be other branches
-to deliver patches for older versions.
+Branch for a development,
+delivered into an <<INT-BRANCH>>
+with a <<DEV-DELIVERY>>.
 --
 
 [#INT-BRANCH, reftext="INT-BRANCH", .req-data]
@@ -149,13 +150,12 @@ before the <<VERSION-RELEASE>>
 into a <<RELEASE-BRANCH>>.
 --
 
-[#DEV-BRANCH, reftext="DEV-BRANCH", .req-data]
-DEV-BRANCH:: _Development branch_
+[#RELEASE-BRANCH, reftext="RELEASE-BRANCH", .req-data]
+RELEASE-BRANCH:: _Release branch_
 +
 --
-Branch for a development,
-delivered into an <<INT-BRANCH>>
-with a <<DEV-DELIVERY>>.
+May be other branches
+to deliver patches for older versions.
 --
 
 
