@@ -233,7 +233,7 @@ MUST follow the `<type>/<issue>/<slug>` pattern:
 
 * `<type>`: the type of the work, e.g. `feature`, `refactor` or `fix`;
 * `<issue>`: the number of the <<GITHUB>> issue addressed by the work, e.g. `1`;
-* `<slug>`: a short description of the work in kebab-case, e.g. `init-git-strategy`.
+* `<slug>`: a short description of the work in <<KEBAB-CASE>>, e.g. `init-git-strategy`.
 
 The name MAY additionally start
 with the prefix defined by <<TOPIC-PREFIX>>.
@@ -305,6 +305,17 @@ See https://github.com/.
 
 The AsciiReq projects are hosted on the GitHub platform:
 https://github.com/AsciiReq.
+--
+
+[#KEBAB-CASE, reftext="KEBAB-CASE", .req-ref]
+KEBAB-CASE:: _Kebab case_
++
+--
+Letter case in which words are written in lowercase
+and separated by hyphens,
+e.g. `init-git-strategy`.
+
+See https://en.wikipedia.org/wiki/Letter_case#Kebab_case.
 --
 
 [#RFC-2119, reftext="RFC-2119", .req-ref]
