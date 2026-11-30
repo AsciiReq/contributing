@@ -99,6 +99,18 @@ The version of this document follows <<SEMVER>> rules.
 // TODO: Define the AsciiReq formal data used by the git strategy.
 
 
+[#actions]
+== Actions
+
+[WARNING]
+.Action AsciiReq roles
+====
+Meanwhile AsciiReq/specification#20 is fixed,
+let's use `.req-data` roles
+in this section.
+====
+
+
 [#requirements]
 == Requirements
 
