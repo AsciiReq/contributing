@@ -167,7 +167,7 @@ with a <<DEV-DELIVERY>>.
 [WARNING]
 .Action AsciiReq roles
 ====
-Meanwhile AsciiReq/specification#20 is fixed,
+Meanwhile AsciiReq/specification#23 is fixed,
 let's use `.req-data` roles
 in this section.
 ====
