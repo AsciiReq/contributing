@@ -136,9 +136,7 @@ of the AsciiReq projects.
 DEV-BRANCH:: _Development branch_
 +
 --
-Branch for a development,
-delivered into an <<INT-BRANCH>>
-with a <<DEV-DELIVERY>>.
+Branch for a development.
 --
 
 [#INT-BRANCH, reftext="INT-BRANCH", .req-data]
@@ -154,8 +152,8 @@ into a <<RELEASE-BRANCH>>.
 RELEASE-BRANCH:: _Release branch_
 +
 --
-May be other branches
-to deliver patches for older versions.
+Branch receiving <<SEMVER>> patches
+for a given _MAJOR_._MINOR_ version.
 --
 
 
@@ -178,9 +176,9 @@ DEV-DELIVERY:: _Development delivery_
 +
 --
 Delivery of a <<DEV-BRANCH>>
-into an <<INT-BRANCH>>,
-performed by a <<DEVELOPER>>
-and reviewed by a <<REVIEWER>>.
+into an <<INT-BRANCH>>.
+
+TODO: as of...
 --
 
 [#VERSION-RELEASE, reftext="VERSION-RELEASE", .req-data]
@@ -188,8 +186,9 @@ VERSION-RELEASE:: _Version release_
 +
 --
 Delivery of an <<INT-BRANCH>>
-into a <<RELEASE-BRANCH>>,
-performed by an <<INTEGRATOR>>.
+into a <<RELEASE-BRANCH>>.
+
+TODO: as of...
 --
 
 
