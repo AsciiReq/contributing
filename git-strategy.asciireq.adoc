@@ -172,7 +172,7 @@ The following actions are defined by the git strategy
 of the AsciiReq projects.
 
 [#DEV-INT-SYNC, reftext="DEV-INT-SYNC", .req-data]
-DEV-INT-SYNC:: _DEV-INT synchronization_
+DEV-INT-SYNC:: _Development / integration synchronization_
 +
 --
 Synchronization of a <<DEV-BRANCH>>
