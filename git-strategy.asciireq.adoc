@@ -204,9 +204,9 @@ DEV-BRANCH-NAMING:: _DEV-BRANCH naming pattern_
 The name of a <<DEV-BRANCH>>
 MUST follow the `<type>/<issue>/<slug>` pattern:
 
-* `<type>`: the type of the work, e.g. `feature`, `refactor` or `fix`;
-* `<issue>`: the number of the <<GITHUB>> issue addressed by the work, e.g. `1`;
-* `<slug>`: a short description of the work in <<KEBAB-CASE>>, e.g. `init-git-strategy`.
+* `<type>`: the type of the work, as of <<DEV-BRANCH-TYPE>>;
+* `<issue>`: the number of the <<GITHUB>> issue addressed by the worK;
+* `<slug>`: a short description of the work in <<KEBAB-CASE>>.
 
 The name MAY additionally start
 with the prefix defined by <<TOPIC-PREFIX>>.
@@ -218,11 +218,9 @@ with the prefix defined by <<TOPIC-PREFIX>>.
 
 For example:
 
-[#dev-branch-naming-example]
+[#dev-branch-naming-example, example]
 ====
-`feature/1/init-git-strategy`,
-or `git/feature/1/init-git-strategy`
-when the <<TOPIC-PREFIX>> is used.
+`feature/1/init-git-strategy`
 ====
 
 [#INT-BRANCH-NAMING, reftext="INT-BRANCH-NAMING", .req]
@@ -232,7 +230,7 @@ INT-BRANCH-NAMING:: _INT-BRANCH naming pattern_
 The name of an <<INT-BRANCH>>
 MUST follow the `int/x.y.z` pattern,
 where `x.y.z` is the next <<SEMVER>> version
-to be released on the <<RELEASE-BRANCH>>.
+to be <<VERSION-RELEASE>>d.
 
 The name MAY additionally start
 with the prefix defined by <<TOPIC-PREFIX>>.
@@ -244,11 +242,9 @@ with the prefix defined by <<TOPIC-PREFIX>>.
 
 For example:
 
-[#int-branch-naming-example]
+[#int-branch-naming-example, example]
 ====
-`int/0.1.0`,
-or `git/int/0.1.0`
-when the <<TOPIC-PREFIX>> is used.
+`int/0.1.0`
 ====
 
 [#TOPIC-PREFIX, reftext="TOPIC-PREFIX", .req]
@@ -258,8 +254,7 @@ TOPIC-PREFIX:: _Topic prefix_
 A name following a naming pattern
 such as <<DEV-BRANCH-NAMING>>
 MAY be prefixed with `<topic>/`,
-where `<topic>` is the topic of the work,
-e.g. `git`.
+where `<topic>` is the topic of the work.
 --
 +
 * *Version:* 0.1
@@ -268,9 +263,10 @@ e.g. `git`.
 
 For example:
 
-[#topic-prefix-example]
+[#topic-prefix-example, example]
 ====
-`git/feature/1/init-git-strategy`
+* <<DEV-BRANCH>>: `git/feature/1/init-git-strategy`
+* <<INT-BRANCH>>: `git/int/0.1.0`
 ====
 
 
