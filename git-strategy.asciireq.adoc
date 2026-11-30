@@ -82,9 +82,9 @@ for the understanding of the capitalized keywords
 
 The version of this document follows <<SEMVER>> rules.
 
-// TODO: Define the AsciiReq attribute conventions
-//       (Version, Actors, ...)
-//       for the requirements of this document when they are added.
+The requirements of this document
+use the `Version` and `Actors` attributes,
+following the <<ASCIIREQ>> specification conventions.
 
 
 [#actors]
@@ -198,7 +198,26 @@ performed by an <<INTEGRATOR>>.
 [#requirements]
 == Requirements
 
-// TODO: Define the requirements of the git strategy.
+The requirements of the git strategy are listed below.
+
+[#DEV-BRANCH-NAMING, reftext="DEV-BRANCH-NAMING", .req]
+DEV-BRANCH-NAMING:: _DEV-BRANCH naming pattern_
++
+--
+The name of a <<DEV-BRANCH>>
+MUST follow the `<topic>/<type>/<issue>/<slug>` pattern:
+
+* `<topic>`: the topic of the work, e.g. `git`;
+* `<type>`: the type of the work, e.g. `feature`, `refactor` or `fix`;
+* `<issue>`: the number of the <<GITHUB>> issue addressed by the work, e.g. `1`;
+* `<slug>`: a short description of the work in kebab-case, e.g. `init-git-strategy`.
+
+For example: `git/feature/1/init-git-strategy`.
+--
++
+* *Version:* 0.1
+* *Actors:*
+** <<DEVELOPER>>
 
 
 [#references]
@@ -263,5 +282,21 @@ See https://semver.org/spec/v2.0.0.html.
 [appendix]
 == Tables
 
-// TODO: List the requirements of this document in tables
-//       when requirements are defined.
+[#tables-requirements]
+=== Requirements
+
+[cols="1,3,1,2"]
+|===
+4+h|Requirement
+
+h|Identifier
+h|Title
+h|Version
+h|Actors
+
+|<<DEV-BRANCH-NAMING>>
+|_DEV-BRANCH naming pattern_
+|0.1
+a|
+* <<DEVELOPER>>
+|===
