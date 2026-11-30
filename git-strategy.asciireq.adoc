@@ -100,8 +100,6 @@ DEVELOPER:: _Developer_
 Develops a <<DEV-BRANCH>>,
 and delivers it into an <<INT-BRANCH>>
 with a <<DEV-DELIVERY>>.
-
-May be a human or a tool.
 --
 
 [#REVIEWER, reftext="REVIEWER", .req-actor]
@@ -110,8 +108,6 @@ REVIEWER:: _Reviewer_
 --
 Reviews a <<DEV-DELIVERY>>
 before it is integrated into an <<INT-BRANCH>>.
-
-May be a human or a tool.
 --
 
 [#INTEGRATOR, reftext="INTEGRATOR", .req-actor]
@@ -121,8 +117,6 @@ INTEGRATOR:: _Integrator_
 Integrates an <<INT-BRANCH>>
 into a <<RELEASE-BRANCH>>
 with a <<VERSION-RELEASE>>.
-
-May be a human or a tool.
 --
 
 
