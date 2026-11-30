@@ -223,6 +223,31 @@ For example:
 `feature/1/init-git-strategy`
 ====
 
+[#DEV-BRANCH-TYPE, reftext="DEV-BRANCH-TYPE", .req]
+DEV-BRANCH-TYPE:: _DEV-BRANCH name types_
++
+--
+The `<type>` part of a <<DEV-BRANCH>> name
+(as of <<DEV-BRANCH-NAMING>>)
+SHOULD be one of the following RECOMMENDED types:
+
+* `feature`: new functionality or capability;
+* `bugfix`: fixing a known bug;
+* `hotfix`: emergency fix on a released version;
+* `chore`: maintenance, dependencies or configuration;
+* `docs`: documentation updates;
+* `test`: adding or updating tests;
+* `refactor`: code restructuring, without behavior change.
+
+The `release` type is not RECOMMENDED for a <<DEV-BRANCH>>,
+since releases are handled by <<INT-BRANCH>>es
+(as of <<INT-BRANCH-NAMING>>).
+--
++
+* *Version:* 0.1
+* *Actors:*
+** <<DEVELOPER>>
+
 [#INT-BRANCH-NAMING, reftext="INT-BRANCH-NAMING", .req]
 INT-BRANCH-NAMING:: _INT-BRANCH naming pattern_
 +
@@ -357,6 +382,12 @@ h|Actors
 
 |<<DEV-BRANCH-NAMING>>
 |_DEV-BRANCH naming pattern_
+|0.1
+a|
+* <<DEVELOPER>>
+
+|<<DEV-BRANCH-TYPE>>
+|_DEV-BRANCH name types_
 |0.1
 a|
 * <<DEVELOPER>>
