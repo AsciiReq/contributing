@@ -281,6 +281,30 @@ For example:
 `int/0.1.0`
 ====
 
+[#RELEASE-BRANCH-NAMING, reftext="RELEASE-BRANCH-NAMING", .req]
+RELEASE-BRANCH-NAMING:: _RELEASE-BRANCH naming pattern_
++
+--
+The name of a <<RELEASE-BRANCH>>
+MUST follow the `x.y` pattern,
+where `x` and `y` are the _MAJOR_ and _MINOR_ parts
+of the <<SEMVER>> version of the branch.
+
+The name MAY additionally start
+with the prefix defined by <<TOPIC-PREFIX>>.
+--
++
+* *Version:* 0.1
+* *Actors:*
+** <<INTEGRATOR>>
+
+For example:
+
+[#release-branch-naming-example, example]
+====
+`0.1`
+====
+
 [#TOPIC-PREFIX, reftext="TOPIC-PREFIX", .req]
 TOPIC-PREFIX:: _Topic prefix_
 +
@@ -301,6 +325,7 @@ For example:
 ====
 * <<DEV-BRANCH>>: `git/feature/1/init-git-strategy`
 * <<INT-BRANCH>>: `git/int/0.1.0`
+* <<RELEASE-BRANCH>>: `git/0.1`
 ====
 
 
@@ -410,6 +435,12 @@ a|
 
 |<<INT-BRANCH-NAMING>>
 |_INT-BRANCH naming pattern_
+|0.1
+a|
+* <<INTEGRATOR>>
+
+|<<RELEASE-BRANCH-NAMING>>
+|_RELEASE-BRANCH naming pattern_
 |0.1
 a|
 * <<INTEGRATOR>>
