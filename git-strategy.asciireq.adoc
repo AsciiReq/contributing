@@ -226,6 +226,14 @@ For example:
 `feature/1/init-git-strategy`
 ====
 
+About branch types,
+many resources exist
+like <<CONVENTIONAL-BRANCH>> for instance.
+The following requirement takes inspiration
+from various industry sources,
+focused on what we believe is useful to track
+from the project management point of view.
+
 [#DEV-BRANCH-TYPE, reftext="DEV-BRANCH-TYPE", .req]
 DEV-BRANCH-TYPE:: _DEV-BRANCH name types_
 +
@@ -309,6 +317,13 @@ based upon link:https://asciidoc.org/[AsciiDoc],
 used to write this document.
 
 See https://github.com/AsciiReq/specification.
+--
+
+[#CONVENTIONAL-BRANCH, reftext="CONVENTIONAL-BRANCH", .req-ref]
+CONVENTIONAL-BRANCH:: _Conventional Branch 1.1.0_
++
+--
+See https://conventionalbranch.org/.
 --
 
 [#GIT, reftext="GIT", .req-ref]
