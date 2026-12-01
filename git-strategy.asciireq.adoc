@@ -358,8 +358,8 @@ with the related <<INT-BRANCH>>.
 * *Actors:*
 ** <<DEVELOPER>>
 
-[#DEV-INT-SYNC-MERGE, reftext="DEV-INT-SYNC-MERGE", .req]
-DEV-INT-SYNC-MERGE:: _DEV-INT-SYNC as a simple merge_
+[#DEV-INT-SYNC-PROCESS, reftext="DEV-INT-SYNC-PROCESS", .req]
+DEV-INT-SYNC-PROCESS:: _DEV-INT-SYNC process_
 +
 --
 On a <<DEV-BRANCH>>,
@@ -589,8 +589,8 @@ a|
 a|
 * <<DEVELOPER>>
 
-|<<DEV-INT-SYNC-MERGE>>
-|_DEV-INT-SYNC as a simple merge_
+|<<DEV-INT-SYNC-PROCESS>>
+|_DEV-INT-SYNC process_
 |0.1
 a|
 * <<DEVELOPER>>
