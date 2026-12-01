@@ -410,6 +410,19 @@ MUST follow <<CONVENTIONAL-COMMITS>>.
 * *Actors:*
 ** <<DEVELOPER>>
 
+[#DEV-BRANCH-PRUNING, reftext="DEV-BRANCH-PRUNING", .req]
+DEV-BRANCH-PRUNING:: _DEV-BRANCH pruning_
++
+--
+A <<DEV-BRANCH>>
+MAY be pruned,
+as decided by the <<INTEGRATOR>>.
+--
++
+* *Version:* 0.1
+* *Actors:*
+** <<INTEGRATOR>>
+
 
 [#references]
 [appendix]
@@ -573,4 +586,10 @@ a|
 |0.1
 a|
 * <<DEVELOPER>>
+
+|<<DEV-BRANCH-PRUNING>>
+|_DEV-BRANCH pruning_
+|0.1
+a|
+* <<INTEGRATOR>>
 |===
