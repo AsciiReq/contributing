@@ -170,8 +170,7 @@ DEV-INT-SYNC:: _Development / integration synchronization_
 +
 --
 Synchronization of a <<DEV-BRANCH>>
-with an <<INT-BRANCH>>,
-as of <<DEV-INT-SYNC-MERGE>>.
+with its <<INT-BRANCH>>.
 --
 
 [#DEV-DELIVERY, reftext="DEV-DELIVERY", .req-data]
@@ -180,8 +179,6 @@ DEV-DELIVERY:: _Development delivery_
 --
 Delivery of a <<DEV-BRANCH>>
 into an <<INT-BRANCH>>.
-
-TODO: as of...
 --
 
 [#VERSION-RELEASE, reftext="VERSION-RELEASE", .req-data]
@@ -189,9 +186,7 @@ VERSION-RELEASE:: _Version release_
 +
 --
 Delivery of an <<INT-BRANCH>>
-into a <<RELEASE-BRANCH>>.
-
-TODO: as of...
+into its <<RELEASE-BRANCH>>.
 --
 
 
@@ -334,8 +329,8 @@ when several topics exist within a single git repository.
 ====
 
 
-[#branch-synchronization]
-=== Development branch synchronization
+[#dev-branch-lifecycle]
+=== Development branch lifecycle
 
 [#DEV-INT-SYNC-MERGE, reftext="DEV-INT-SYNC-MERGE", .req]
 DEV-INT-SYNC-MERGE:: _DEV-INT-SYNC as a simple merge_
@@ -343,7 +338,8 @@ DEV-INT-SYNC-MERGE:: _DEV-INT-SYNC as a simple merge_
 --
 The <<DEV-INT-SYNC>> action
 MUST be performed as a simple merge
-(as of <<GIT-MERGE>>).
+(as of <<GIT-MERGE>>)
+from its <<INT-BRANCH>> (as of <<DEV-BRANCH-START>>).
 --
 +
 * *Version:* 0.1
@@ -358,10 +354,6 @@ As a consequence,
 the operation remains compatible
 with `git bisect`
 when something bad happened.
-
-
-[#branch-delivery]
-=== Branch delivery
 
 [#DEV-DELIVERY-PROCESS, reftext="DEV-DELIVERY-PROCESS", .req]
 DEV-DELIVERY-PROCESS:: _DEV-DELIVERY process_
