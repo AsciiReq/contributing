@@ -348,7 +348,8 @@ MUST start from a base <<INT-BRANCH>>.
 DEV-INT-SYNC-MERGE:: _DEV-INT-SYNC as a simple merge_
 +
 --
-The <<DEV-INT-SYNC>> action
+On a <<DEV-BRANCH>>,
+the <<DEV-INT-SYNC>> action
 MUST be performed as a simple merge
 (as of <<GIT-MERGE>>)
 from its <<INT-BRANCH>> (as of <<DEV-BRANCH-START>>).
