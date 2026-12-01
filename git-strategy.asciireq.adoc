@@ -332,6 +332,18 @@ when several topics exist within a single git repository.
 [#dev-branch-lifecycle]
 === Development branch lifecycle
 
+[#DEV-BRANCH-START, reftext="DEV-BRANCH-START", .req]
+DEV-BRANCH-START:: _DEV-BRANCH start_
++
+--
+A <<DEV-BRANCH>>
+MUST start from a base <<INT-BRANCH>>.
+--
++
+* *Version:* 0.1
+* *Actors:*
+** <<DEVELOPER>>
+
 [#DEV-INT-SYNC-MERGE, reftext="DEV-INT-SYNC-MERGE", .req]
 DEV-INT-SYNC-MERGE:: _DEV-INT-SYNC as a simple merge_
 +
@@ -508,6 +520,12 @@ a|
 
 |<<TOPIC-PREFIX>>
 |_Topic prefix_
+|0.1
+a|
+* <<DEVELOPER>>
+
+|<<DEV-BRANCH-START>>
+|_DEV-BRANCH start_
 |0.1
 a|
 * <<DEVELOPER>>
