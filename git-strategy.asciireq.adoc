@@ -360,6 +360,37 @@ with `git bisect`
 when something bad happened.
 
 
+[#branch-delivery]
+=== Branch delivery
+
+[#DEV-DELIVERY-PROCESS, reftext="DEV-DELIVERY-PROCESS", .req]
+DEV-DELIVERY-PROCESS:: _DEV-DELIVERY process_
++
+--
+The <<DEV-DELIVERY>> action
+MUST be performed as follows:
+
+. a squash-merge of the <<DEV-BRANCH>>
+  into the <<INT-BRANCH>>
+  (as of <<GIT-MERGE>>);
+. a simple merge back
+  from the <<INT-BRANCH>> to the <<DEV-BRANCH>>,
+  with a `DELIVERED INTO <int-branch>` commit message
+  (as of <<GIT-MERGE>>).
+--
++
+* *Version:* 0.1
+* *Actors:*
+** <<DEVELOPER>>
+
+Squash-merges avoid creating a dependency
+between the <<DEV-BRANCH>> and the <<INT-BRANCH>>,
+which makes it possible to prune the <<DEV-BRANCH>> later.
+The final simple merge
+makes it possible to save and visualize
+the <<DEV-DELIVERY>> operation.
+
+
 [#references]
 [appendix]
 == References
@@ -491,6 +522,12 @@ a|
 
 |<<DEV-INT-SYNC-MERGE>>
 |_DEV-INT-SYNC as a simple merge_
+|0.1
+a|
+* <<DEVELOPER>>
+
+|<<DEV-DELIVERY-PROCESS>>
+|_DEV-DELIVERY process_
 |0.1
 a|
 * <<DEVELOPER>>
