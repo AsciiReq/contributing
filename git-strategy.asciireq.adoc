@@ -395,6 +395,21 @@ The final simple merge
 makes it possible to save and visualize
 the <<DEV-DELIVERY>> operation.
 
+[#DEV-DELIVERY-COMMIT, reftext="DEV-DELIVERY-COMMIT", .req]
+DEV-DELIVERY-COMMIT:: _DEV-DELIVERY squash commit message_
++
+--
+The message of the squash commit
+created on the <<INT-BRANCH>>
+by the <<DEV-DELIVERY>> action
+(as of <<DEV-DELIVERY-PROCESS>>)
+MUST follow <<CONVENTIONAL-COMMITS>>.
+--
++
+* *Version:* 0.1
+* *Actors:*
+** <<DEVELOPER>>
+
 
 [#references]
 [appendix]
@@ -416,6 +431,16 @@ CONVENTIONAL-BRANCH:: _Conventional Branch 1.1.0_
 +
 --
 See https://conventionalbranch.org/.
+--
+
+[#CONVENTIONAL-COMMITS, reftext="CONVENTIONAL-COMMITS", .req-ref]
+CONVENTIONAL-COMMITS:: _Conventional Commits 1.0.0_
++
+--
+See https://www.conventionalcommits.org/.
+
+The specification is licensed under
+https://creativecommons.org/licenses/by/3.0/[CC BY 3.0].
 --
 
 [#GIT, reftext="GIT", .req-ref]
@@ -539,6 +564,12 @@ a|
 
 |<<DEV-DELIVERY-PROCESS>>
 |_DEV-DELIVERY process_
+|0.1
+a|
+* <<DEVELOPER>>
+
+|<<DEV-DELIVERY-COMMIT>>
+|_DEV-DELIVERY squash commit message_
 |0.1
 a|
 * <<DEVELOPER>>
