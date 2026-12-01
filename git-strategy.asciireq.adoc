@@ -344,6 +344,20 @@ MUST start from a base <<INT-BRANCH>>.
 * *Actors:*
 ** <<DEVELOPER>>
 
+[#DEV-INT-SYNC-FREQUENCY, reftext="DEV-INT-SYNC-FREQUENCY", .req]
+DEV-INT-SYNC-FREQUENCY:: _DEV-INT-SYNC frequency_
++
+--
+A <<DEVELOPER>>
+SHOULD regularly operate <<DEV-INT-SYNC>>s
+of their <<DEV-BRANCH>>
+with the related <<INT-BRANCH>>.
+--
++
+* *Version:* 0.1
+* *Actors:*
+** <<DEVELOPER>>
+
 [#DEV-INT-SYNC-MERGE, reftext="DEV-INT-SYNC-MERGE", .req]
 DEV-INT-SYNC-MERGE:: _DEV-INT-SYNC as a simple merge_
 +
@@ -565,6 +579,12 @@ a|
 
 |<<DEV-BRANCH-START>>
 |_DEV-BRANCH start_
+|0.1
+a|
+* <<DEVELOPER>>
+
+|<<DEV-INT-SYNC-FREQUENCY>>
+|_DEV-INT-SYNC frequency_
 |0.1
 a|
 * <<DEVELOPER>>
