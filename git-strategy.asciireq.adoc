@@ -198,62 +198,6 @@ The requirements of the git strategy are listed below.
 
 === Branch names
 
-[#DEV-BRANCH-NAMING, reftext="DEV-BRANCH-NAMING", .req]
-DEV-BRANCH-NAMING:: _DEV-BRANCH naming pattern_
-+
---
-The name of a <<DEV-BRANCH>>
-MUST follow the `<type>/<issue>/<slug>` pattern:
-
-* `<type>`: the type of the work, as of <<DEV-BRANCH-TYPE>>;
-* `<issue>`: the number of the <<GITHUB>> issue addressed by the worK;
-* `<slug>`: a short description of the work in <<KEBAB-CASE>>.
-
-The name MAY additionally start
-with the prefix defined by <<TOPIC-PREFIX>>.
---
-+
-* *Version:* 0.1
-* *Actors:*
-** <<DEVELOPER>>
-
-[#dev-branch-naming-example, example]
-.Development branch example
-====
-`feature/1/init-git-strategy`
-====
-
-About branch types,
-many resources exist
-like <<CONVENTIONAL-BRANCH>> for instance.
-The following requirement takes inspiration
-from various industry sources,
-focused on what we believe is useful to track
-from the project management point of view.
-
-[#DEV-BRANCH-TYPE, reftext="DEV-BRANCH-TYPE", .req]
-DEV-BRANCH-TYPE:: _DEV-BRANCH name types_
-+
---
-The `<type>` part of a <<DEV-BRANCH>> name
-(as of <<DEV-BRANCH-NAMING>>)
-SHOULD be one of the following types:
-
-* `feature`: new feature development;
-* `bugfix`: bug fixing;
-* `hotfix`: emergency bug fixing;
-* `doc`: documentation;
-* `spec`: specification;
-* `design`: design;
-* `refactoring`: refactoring;
-* `test`: test writing or fixing;
-* `chore`: other non-code tasks.
---
-+
-* *Version:* 0.1
-* *Actors:*
-** <<DEVELOPER>>
-
 [#INT-BRANCH-NAMING, reftext="INT-BRANCH-NAMING", .req]
 INT-BRANCH-NAMING:: _INT-BRANCH naming pattern_
 +
@@ -338,6 +282,62 @@ DEV-BRANCH-START:: _DEV-BRANCH start_
 --
 A <<DEV-BRANCH>>
 MUST start from a base <<INT-BRANCH>>.
+--
++
+* *Version:* 0.1
+* *Actors:*
+** <<DEVELOPER>>
+
+[#DEV-BRANCH-NAMING, reftext="DEV-BRANCH-NAMING", .req]
+DEV-BRANCH-NAMING:: _DEV-BRANCH naming pattern_
++
+--
+The name of a <<DEV-BRANCH>>
+MUST follow the `<type>/<issue>/<slug>` pattern:
+
+* `<type>`: the type of the work, as of <<DEV-BRANCH-TYPE>>;
+* `<issue>`: the number of the <<GITHUB>> issue addressed by the worK;
+* `<slug>`: a short description of the work in <<KEBAB-CASE>>.
+
+The name MAY additionally start
+with the prefix defined by <<TOPIC-PREFIX>>.
+--
++
+* *Version:* 0.1
+* *Actors:*
+** <<DEVELOPER>>
+
+[#dev-branch-naming-example, example]
+.Development branch example
+====
+`feature/1/init-git-strategy`
+====
+
+About branch types,
+many resources exist
+like <<CONVENTIONAL-BRANCH>> for instance.
+The following requirement takes inspiration
+from various industry sources,
+focused on what we believe is useful to track
+from the project management point of view.
+
+[#DEV-BRANCH-TYPE, reftext="DEV-BRANCH-TYPE", .req]
+DEV-BRANCH-TYPE:: _DEV-BRANCH name types_
++
+--
+The `<type>` part of a <<DEV-BRANCH>> name
+(as of <<DEV-BRANCH-NAMING>>)
+SHOULD be one of the following types:
+
+* `feature`: new feature development;
+* `bugfix`: bug fixing;
+* `hotfix`: emergency bug fixing;
+* `doc`: documentation;
+* `spec`: specification;
+* `design`: design;
+* `refactoring`: refactoring;
+* `test`: test writing or fixing;
+* `chore`: other non-code tasks.
 --
 +
 * *Version:* 0.1
@@ -547,18 +547,6 @@ h|Title
 h|Version
 h|Actors
 
-|<<DEV-BRANCH-NAMING>>
-|_DEV-BRANCH naming pattern_
-|0.1
-a|
-* <<DEVELOPER>>
-
-|<<DEV-BRANCH-TYPE>>
-|_DEV-BRANCH name types_
-|0.1
-a|
-* <<DEVELOPER>>
-
 |<<INT-BRANCH-NAMING>>
 |_INT-BRANCH naming pattern_
 |0.1
@@ -579,6 +567,18 @@ a|
 
 |<<DEV-BRANCH-START>>
 |_DEV-BRANCH start_
+|0.1
+a|
+* <<DEVELOPER>>
+
+|<<DEV-BRANCH-NAMING>>
+|_DEV-BRANCH naming pattern_
+|0.1
+a|
+* <<DEVELOPER>>
+
+|<<DEV-BRANCH-TYPE>>
+|_DEV-BRANCH name types_
 |0.1
 a|
 * <<DEVELOPER>>
