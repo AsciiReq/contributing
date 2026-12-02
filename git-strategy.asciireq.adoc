@@ -375,6 +375,25 @@ the operation remains compatible
 with `git bisect`
 when something bad happened.
 
+[#DEV-DELIVERY-PREPARE, reftext="DEV-DELIVERY-PREPARE", .req]
+DEV-DELIVERY-PREPARE:: _DEV-DELIVERY preparation_
++
+--
+In order to be able to proceed
+with a <<DEV-DELIVERY>> (as of <<DEV-DELIVERY-PROCESS>>),
+the following MUST be done beforehand:
+
+* ensure a <<DEV-INT-SYNC>>;
+* sum up the changes in the _changelog_ file;
+* commit using a <<CONVENTIONAL-COMMITS>> message
+  that the <<INTEGRATOR>> can reuse
+  for the <<DEV-DELIVERY-PROCESS>>.
+--
++
+* *Version:* 0.1
+* *Actors:*
+** <<DEVELOPER>>
+
 [#DEV-BRANCH-PRUNING, reftext="DEV-BRANCH-PRUNING", .req]
 DEV-BRANCH-PRUNING:: _DEV-BRANCH pruning_
 +
@@ -711,6 +730,12 @@ a|
 
 |<<DEV-DELIVERY-COMMIT>>
 |_DEV-DELIVERY squash commit message_
+|0.1
+a|
+* <<DEVELOPER>>
+
+|<<DEV-DELIVERY-PREPARE>>
+|_DEV-DELIVERY preparation_
 |0.1
 a|
 * <<DEVELOPER>>
