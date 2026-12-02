@@ -43,8 +43,7 @@ TODO: define the license of this document
 [#purpose]
 === Purpose
 
-The git strategy of the AsciiReq projects
-is described by this document.
+This document defines the git strategy of the AsciiReq projects.
 
 
 [#motivation]
