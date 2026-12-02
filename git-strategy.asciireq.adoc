@@ -105,8 +105,11 @@ use the `Version` and `Actors` attributes,
 following the <<ASCIIREQ>> specification conventions.
 
 
+[#definitions]
+== Definitions
+
 [#actors]
-== Actors
+=== Actors
 
 The following actors are concerned by the git strategy
 of the AsciiReq projects.
@@ -151,7 +154,7 @@ onto a <<RELEASE-BRANCH>>.
 
 
 [#data]
-== Data
+=== Data
 
 The following data are used by the git strategy
 described by this document.
@@ -191,7 +194,7 @@ Possibly integrates various topics.
 
 
 [#actions]
-== Actions
+=== Actions
 
 [WARNING]
 .Action AsciiReq roles
