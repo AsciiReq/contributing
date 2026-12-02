@@ -7,11 +7,11 @@
 :toclevels: 5
 
 
-[#about]
+[#about-section]
 == About this document
 
 
-[#document-identification]
+[#document-identification-section]
 === Identification
 
 [cols="1,5"]
@@ -33,20 +33,20 @@ https://github.com/AsciiReq/contributing/blob/{revnumber}/git-strategy.asciireq.
 |===
 
 
-[#license]
+[#license-section]
 === License
 
 TODO: define the license of this document
 (see AsciiReq/specification#22).
 
 
-[#purpose]
+[#purpose-section]
 === Purpose
 
 This document defines the git strategy of the AsciiReq projects.
 
 
-[#motivation]
+[#motivation-section]
 === Motivation
 
 The AsciiReq projects are developed with <<GIT>>,
@@ -79,7 +79,7 @@ without losing or modifying the history they hold
 in the short term.
 
 
-[#conventions]
+[#conventions-section]
 === Conventions
 
 This document is written as <<ASCIIREQ>> specifications,
@@ -105,10 +105,10 @@ use the `Version` and `Actors` attributes,
 following the <<ASCIIREQ>> specification conventions.
 
 
-[#definitions]
+[#definitions-section]
 == Definitions
 
-[#actors]
+[#actors-section]
 === Actors
 
 The git strategy defined in this document
@@ -163,7 +163,7 @@ when time has passed.
 --
 
 
-[#data]
+[#data-section]
 === Data
 
 The following data are used by the git strategy
@@ -203,7 +203,7 @@ Possibly integrates various topics.
 --
 
 
-[#actions]
+[#actions-section]
 === Actions
 
 [WARNING]
@@ -263,7 +263,7 @@ See <<GIT-MERGE>>, `--squash` option.
 --
 
 
-[#requirements]
+[#requirements-section]
 == Requirements
 
 The requirements of the git strategy are listed below.
@@ -503,6 +503,7 @@ to easily point the latest <<SEMVER>> patch
 for a given _MAJOR_._MINOR_ version.
 
 
+[#multi-topic-repository-section]
 === Multi-topic repository
 
 In case several topics,
@@ -545,7 +546,7 @@ and <<RELEASE-BRANCH-NAMING>>.
 ====
 
 
-[#references]
+[#references-section]
 [appendix]
 == References
 
@@ -638,11 +639,11 @@ See https://semver.org/spec/v2.0.0.html.
 --
 
 
-[#tables]
+[#tables-section]
 [appendix]
 == Tables
 
-[#tables-requirements]
+[#tables-requirements-section]
 === Requirements
 
 [cols="1,3,1,2"]
