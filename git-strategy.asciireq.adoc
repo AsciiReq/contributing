@@ -33,6 +33,13 @@ https://github.com/AsciiReq/contributing/blob/{revnumber}/git-strategy.asciireq.
 |===
 
 
+[#license]
+=== License
+
+TODO: define the license of this document
+(see AsciiReq/specification#22).
+
+
 [#purpose]
 === Purpose
 
@@ -436,13 +443,6 @@ as decided by the <<INTEGRATOR>>.
 * *Version:* 0.1
 * *Actors:*
 ** <<INTEGRATOR>>
-
-
-[#license]
-== License
-
-TODO: define the license of this document
-(see AsciiReq/specification#22).
 
 
 [#references]
