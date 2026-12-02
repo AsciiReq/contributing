@@ -52,37 +52,31 @@ This document defines the git strategy of the AsciiReq projects.
 The AsciiReq projects are developed with <<GIT>>,
 and hosted on <<GITHUB>>.
 
-Managing multiple projects with multiple contributors
-requires a common strategy
-in order to keep the repository histories consistent and readable,
-and to make the contribution workflows predictable.
+The main goal of this strategy
+is the ability to keep the commit tree
+clean and light,
+focused on <<SEMVER>> versions.
 
-The final aim of this strategy
-is a clean and light commit tree,
-with essential commits only,
-i.e. focused on <<SEMVER>> versions.
+*Clean* in the sense of
+commit messages of good quality.
+It's hard to always respect the highest standards
+while pushing commits on a development branch.
+Sometimes things go back and forth,
+and all the details are not relevant
+to keep on the long term.
 
-*Light* means a small number of commits:
-the Linux kernel git repository is a counter example,
-with its very heavy commit tree.
-
-*Clean* means commit messages of good quality:
-development commit messages are sometimes of low quality,
-possibly with private jokes.
+*Light* in the sense of a small number of commits,
+especially for the older history,
+for which only official versions
+are still useful to track.
 
 This is made possible
-by the ability to prune old <<DEV-BRANCH>>es and <<INT-BRANCH>>es,
-without losing or modifying them.
-
-Pull-request based deliveries have the following problems:
-
-* Simple merges on pull-request deliveries
-  create a dependency between the source and destination branch.
-* Squash merges only on pull-request deliveries
-  tend to make the merged branch history being lost immediately.
-* Default commit messages
-  tend to keep all the development messages,
-  heavy, and possibly of low quality.
+by the ability to prune old development
+and integration branches
+when time has passed;
+nevertheless,
+without losing or modifying the history they hold
+in the short term.
 
 
 [#conventions]
