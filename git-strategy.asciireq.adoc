@@ -180,6 +180,15 @@ Branch receiving <<SEMVER>> patches
 for a given _MAJOR_._MINOR_ version.
 --
 
+[#DEFAULT-BRANCH, reftext="DEFAULT-BRANCH", .req-data]
+DEFAULT-BRANCH:: _Default branch_
++
+--
+Defines the default view of the repository.
+
+Possibly integrates various topics.
+--
+
 
 [#actions]
 == Actions
