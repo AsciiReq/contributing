@@ -137,6 +137,14 @@ into a <<RELEASE-BRANCH>>
 with a <<VERSION-RELEASE>>.
 --
 
+[#PUBLISHER, reftext="PUBLISHER", .req-actor]
+PUBLISHER:: _Publisher_
++
+--
+Publishes a <<RELEASE-BRANCH>>
+once it has received a <<VERSION-RELEASE>>.
+--
+
 
 [#data]
 == Data
