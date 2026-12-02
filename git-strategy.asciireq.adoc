@@ -400,9 +400,6 @@ The name of an <<INT-BRANCH>>
 MUST follow the `int/x.y.z` pattern,
 where `x.y.z` is the next <<SEMVER>> version
 to be <<VERSION-RELEASE>>d.
-
-The name MAY additionally start
-with the prefix defined by <<TOPIC-PREFIX>>.
 --
 +
 * *Version:* 0.1
@@ -489,9 +486,6 @@ The name of a <<RELEASE-BRANCH>>
 MUST follow the `x.y` pattern,
 where `x` and `y` are the _MAJOR_ and _MINOR_ parts
 of the <<SEMVER>> version of the branch.
-
-The name MAY additionally start
-with the prefix defined by <<TOPIC-PREFIX>>.
 --
 +
 * *Version:* 0.1
