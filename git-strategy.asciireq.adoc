@@ -154,7 +154,7 @@ onto a <<RELEASE-BRANCH>>.
 == Data
 
 The following data are used by the git strategy
-of the AsciiReq projects.
+described by this document.
 
 [#DEV-BRANCH, reftext="DEV-BRANCH", .req-data]
 DEV-BRANCH:: _Development branch_
