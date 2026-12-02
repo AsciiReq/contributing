@@ -111,8 +111,8 @@ following the <<ASCIIREQ>> specification conventions.
 [#actors]
 === Actors
 
-The following actors are concerned by the git strategy
-of the AsciiReq projects.
+The git strategy defined in this document
+identifies the following actors.
 
 [#DEVELOPER, reftext="DEVELOPER", .req-actor]
 DEVELOPER:: _Developer_
@@ -238,85 +238,8 @@ into its <<RELEASE-BRANCH>>.
 The requirements of the git strategy are listed below.
 
 
-=== Branch names
-
-[#INT-BRANCH-NAMING, reftext="INT-BRANCH-NAMING", .req]
-INT-BRANCH-NAMING:: _INT-BRANCH naming pattern_
-+
---
-The name of an <<INT-BRANCH>>
-MUST follow the `int/x.y.z` pattern,
-where `x.y.z` is the next <<SEMVER>> version
-to be <<VERSION-RELEASE>>d.
-
-The name MAY additionally start
-with the prefix defined by <<TOPIC-PREFIX>>.
---
-+
-* *Version:* 0.1
-* *Actors:*
-** <<INTEGRATOR>>
-
-[#int-branch-naming-example, example]
-.Integration branch example
-====
-`int/0.1.0`
-====
-
-[#RELEASE-BRANCH-NAMING, reftext="RELEASE-BRANCH-NAMING", .req]
-RELEASE-BRANCH-NAMING:: _RELEASE-BRANCH naming pattern_
-+
---
-The name of a <<RELEASE-BRANCH>>
-MUST follow the `x.y` pattern,
-where `x` and `y` are the _MAJOR_ and _MINOR_ parts
-of the <<SEMVER>> version of the branch.
-
-The name MAY additionally start
-with the prefix defined by <<TOPIC-PREFIX>>.
---
-+
-* *Version:* 0.1
-* *Actors:*
-** <<INTEGRATOR>>
-
-[#release-branch-naming-example, example]
-.Release branch example
-====
-`0.1`
-====
-
-Such branch names make it possible
-to easily point the latest <<SEMVER>> patch
-for a given _MAJOR_._MINOR_ version.
-
-[#TOPIC-PREFIX, reftext="TOPIC-PREFIX", .req]
-TOPIC-PREFIX:: _Topic prefix_
-+
---
-<<DEV-BRANCH>>, <<INT-BRANCH>>
-and <<RELEASE-BRANCH>> names
-MUST be prefixed with `<topic>/`,
-where `<topic>` is the topic of the work,
-when several topics exist within a single git repository.
---
-+
-* *Version:* 0.1
-* *Actors:*
-** <<DEVELOPER>>
-** <<INTEGRATOR>>
-
-[#topic-prefix-example, example]
-.Topic prefix examples
-====
-* <<DEV-BRANCH>>: `git/feature/1/init-git-strategy`
-* <<INT-BRANCH>>: `git/int/0.1.0`
-* <<RELEASE-BRANCH>>: `git/0.1`
-====
-
-
-[#dev-branch-lifecycle]
-=== Development branch lifecycle
+[#dev-branch-section]
+=== Development branch
 
 [#DEV-BRANCH-START, reftext="DEV-BRANCH-START", .req]
 DEV-BRANCH-START:: _DEV-BRANCH start_
@@ -478,6 +401,101 @@ as decided by the <<INTEGRATOR>>.
 * *Version:* 0.1
 * *Actors:*
 ** <<INTEGRATOR>>
+
+
+[#int-branch-section]
+=== Integration branch
+
+[#INT-BRANCH-NAMING, reftext="INT-BRANCH-NAMING", .req]
+INT-BRANCH-NAMING:: _INT-BRANCH naming pattern_
++
+--
+The name of an <<INT-BRANCH>>
+MUST follow the `int/x.y.z` pattern,
+where `x.y.z` is the next <<SEMVER>> version
+to be <<VERSION-RELEASE>>d.
+
+The name MAY additionally start
+with the prefix defined by <<TOPIC-PREFIX>>.
+--
++
+* *Version:* 0.1
+* *Actors:*
+** <<INTEGRATOR>>
+
+[#int-branch-naming-example, example]
+.Integration branch example
+====
+`int/0.1.0`
+====
+
+
+[#release-branch-section]
+=== Release branch
+
+[#RELEASE-BRANCH-NAMING, reftext="RELEASE-BRANCH-NAMING", .req]
+RELEASE-BRANCH-NAMING:: _RELEASE-BRANCH naming pattern_
++
+--
+The name of a <<RELEASE-BRANCH>>
+MUST follow the `x.y` pattern,
+where `x` and `y` are the _MAJOR_ and _MINOR_ parts
+of the <<SEMVER>> version of the branch.
+
+The name MAY additionally start
+with the prefix defined by <<TOPIC-PREFIX>>.
+--
++
+* *Version:* 0.1
+* *Actors:*
+** <<PUBLISHER>>
+
+[#release-branch-naming-example, example]
+.Release branch example
+====
+`0.1`
+====
+
+Such branch names make it possible
+to easily point the latest <<SEMVER>> patch
+for a given _MAJOR_._MINOR_ version.
+
+
+=== Multi-topic repository
+
+In case several topics,
+each with their own versioning history,
+are hosted in the same repository,
+the following requirements
+avoid version conflicts,
+and enable the topics sharing the common space.
+
+[#TOPIC-PREFIX, reftext="TOPIC-PREFIX", .req]
+TOPIC-PREFIX:: _Topic prefix_
++
+--
+When several topics exist
+within a single git repository,
+<<DEV-BRANCH>>, <<INT-BRANCH>>
+and <<RELEASE-BRANCH>> names
+MUST be prefixed with `<topic>/`,
+where `<topic>` is the topic of the work,
+.
+--
++
+* *Version:* 0.1
+* *Actors:*
+** <<DEVELOPER>>
+** <<INTEGRATOR>>
+** <<PUBLISHER>>
+
+[#topic-prefix-example, example]
+.Topic prefix examples
+====
+* <<DEV-BRANCH>>: `git/feature/1/init-git-strategy`
+* <<INT-BRANCH>>: `git/int/0.1.0`
+* <<RELEASE-BRANCH>>: `git/0.1`
+====
 
 
 [#references]
