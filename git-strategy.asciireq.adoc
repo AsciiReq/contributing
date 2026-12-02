@@ -57,15 +57,32 @@ requires a common strategy
 in order to keep the repository histories consistent and readable,
 and to make the contribution workflows predictable.
 
-[WARNING]
-.TODO
-====
-Not sure the paragraph above will be the final motivation in the end.
+The final aim of this strategy
+is a clean and light commit tree,
+with essential commits only,
+i.e. focused on <<SEMVER>> versions.
 
-Rather compare with regular git flows,
-and highlight the differences between the strategy described here
-versus the one of other git flows.
-====
+*Light* means a small number of commits:
+the Linux kernel git repository is a counter example,
+with its very heavy commit tree.
+
+*Clean* means commit messages of good quality:
+development commit messages are sometimes of low quality,
+possibly with private jokes.
+
+This is made possible
+by the ability to prune old <<DEV-BRANCH>>es and <<INT-BRANCH>>es,
+without losing or modifying them.
+
+Pull-request based deliveries have the following problems:
+
+* Simple merges on pull-request deliveries
+  create a dependency between the source and destination branch.
+* Squash merges only on pull-request deliveries
+  tend to make the merged branch history being lost immediately.
+* Default commit messages
+  tend to keep all the development messages,
+  heavy, and possibly of low quality.
 
 
 [#conventions]
