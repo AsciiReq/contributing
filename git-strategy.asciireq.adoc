@@ -116,33 +116,37 @@ DEVELOPER:: _Developer_
 +
 --
 Develops a <<DEV-BRANCH>>,
-and delivers it into an <<INT-BRANCH>>
-with a <<DEV-DELIVERY>>.
+and prepares it for a <<DEV-DELIVERY>>
+into an <<INT-BRANCH>>.
 --
 
 [#REVIEWER, reftext="REVIEWER", .req-actor]
 REVIEWER:: _Reviewer_
 +
 --
-Reviews a <<DEV-DELIVERY>>
-before it is integrated into an <<INT-BRANCH>>.
+Reviews a <<DEV-BRANCH>>
+before the <<DEV-DELIVERY>>
+into an <<INT-BRANCH>>.
 --
 
 [#INTEGRATOR, reftext="INTEGRATOR", .req-actor]
 INTEGRATOR:: _Integrator_
 +
 --
-Integrates an <<INT-BRANCH>>
-into a <<RELEASE-BRANCH>>
-with a <<VERSION-RELEASE>>.
+Integrates <<DEV-BRANCH>>es
+into an <<INT-BRANCH>>,
+and proposes a new <<SEMVER>> version
+for a <<VERSION-RELEASE>>
+into a <<RELEASE-BRANCH>>.
 --
 
 [#PUBLISHER, reftext="PUBLISHER", .req-actor]
 PUBLISHER:: _Publisher_
 +
 --
-Publishes a <<RELEASE-BRANCH>>
-once it has received a <<VERSION-RELEASE>>.
+Publishes <<SEMVER>> versions
+from <<INT-BRANCH>>es
+onto a <<RELEASE-BRANCH>>.
 --
 
 
