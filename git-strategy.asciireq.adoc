@@ -438,6 +438,13 @@ as decided by the <<INTEGRATOR>>.
 ** <<INTEGRATOR>>
 
 
+[#license]
+== License
+
+TODO: define the license of this document
+(see AsciiReq/specification#22).
+
+
 [#references]
 [appendix]
 == References
