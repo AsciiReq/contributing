@@ -481,13 +481,18 @@ cannot be deleted anymore.
 %%{init: { 'gitGraph': { 'mainBranchName': 'int/0.1.0' } } }%%
 gitGraph BT:
     commit id: "INT base"
-    branch "feature/1/init-git-strategy"
-    checkout "feature/1/init-git-strategy"
+    branch "feature/1/..."
+    checkout "feature/1/..."
     commit id: "dev commit 1"
     commit id: "dev commit 2"
     checkout "int/0.1.0"
+    commit id: "INT commit"
+    checkout "feature/1/..."
+    merge "int/0.1.0" id: "DEV-INT-SYNC"
+    commit id: "feat: init git strategy"
+    checkout "int/0.1.0"
     commit id: "squash commit" type: HIGHLIGHT
-    checkout "feature/1/init-git-strategy"
+    checkout "feature/1/..."
     merge "int/0.1.0" id: "DELIVERED INTO int/0.1.0"
 ....
 
