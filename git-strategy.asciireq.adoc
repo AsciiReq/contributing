@@ -478,17 +478,17 @@ cannot be deleted anymore.
 
 [{MERMAID}]
 ....
-gitGraph
-    %% main stands for the INT-BRANCH, DEV for the DEV-BRANCH
+%%{init: { 'gitGraph': { 'mainBranchName': 'int/0.1.0' } } }%%
+gitGraph BT:
     commit id: "INT base"
-    branch DEV
-    checkout DEV
+    branch "feature/1/init-git-strategy"
+    checkout "feature/1/init-git-strategy"
     commit id: "dev commit 1"
     commit id: "dev commit 2"
-    checkout main
+    checkout "int/0.1.0"
     commit id: "squash commit" type: HIGHLIGHT
-    checkout DEV
-    merge main id: "DELIVERED INTO INT"
+    checkout "feature/1/init-git-strategy"
+    merge "int/0.1.0" id: "DELIVERED INTO int/0.1.0"
 ....
 
 [#DEV-DELIVERY-PROCESS, reftext="DEV-DELIVERY-PROCESS", .req]
