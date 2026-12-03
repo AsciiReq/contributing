@@ -206,9 +206,21 @@ DEFAULT-BRANCH:: _Default branch_
 --
 Defines the default view of the repository.
 
-Possibly integrates various topics.
+Possibly integrates various <<TOPIC>>s.
 --
 
+[#TOPIC, reftext="TOPIC", .req-data]
+TOPIC:: _Topic_
++
+--
+Subset of files
+evolving with its own <<SEMVER>> logic
+within a git repository.
+
+The notion of _topic_
+makes sense when a single git repository
+hosts several _topics_.
+--
 
 [#actions-section]
 === Actions
