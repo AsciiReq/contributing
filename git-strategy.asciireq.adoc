@@ -253,6 +253,15 @@ Regular `git merge` operation.
 See <<GIT-MERGE>>.
 --
 
+[#REBASE, reftext="REBASE", .req-data]
+REBASE:: _Git rebase_
++
+--
+Regular `git rebase` operation.
+
+See <<GIT-REBASE>>.
+--
+
 [#SQUASH-MERGE, reftext="SQUASH-MERGE", .req-data]
 SQUASH-MERGE:: _Squash-merge_
 +
@@ -357,18 +366,18 @@ DEV-INT-SYNC-PROCESS:: _DEV-INT-SYNC process_
 --
 On a <<DEV-BRANCH>>,
 the <<DEV-INT-SYNC>> action
-MUST be performed as a simple merge
-(as of <<GIT-MERGE>>)
-from its <<INT-BRANCH>> (as of <<DEV-BRANCH-START>>).
+MUST be performed as a <<MERGE>>
+from its base <<INT-BRANCH>> (as of <<DEV-BRANCH-START>>).
 --
 +
 * *Version:* 0.1
 * *Actors:*
 ** <<DEVELOPER>>
 
-Simple merges are used because
-they avoid modifying the current nodes
-on the <<DEV-BRANCH>>.
+Simple <<MERGE>>s are used
+instead of <<REBASE>>s
+because they avoid modifying the current nodes
+of the <<DEV-BRANCH>>.
 
 As a consequence,
 the operation remains compatible
@@ -380,19 +389,34 @@ DEV-DELIVERY-PREPARE:: _DEV-DELIVERY preparation_
 +
 --
 In order to be able to proceed
-with a <<DEV-DELIVERY>> (as of <<DEV-DELIVERY-PROCESS>>),
-the following MUST be done beforehand:
+with a <<DEV-DELIVERY>>,
+the <<DEVELOPER>> MUST beforehand:
 
-* ensure a <<DEV-INT-SYNC>>;
 * sum up the changes in the _changelog_ file;
-* commit using a <<CONVENTIONAL-COMMITS>> message
-  that the <<INTEGRATOR>> can reuse
-  for the <<DEV-DELIVERY-PROCESS>>.
+* ensure a final <<DEV-INT-SYNC>>;
+* push a final commit
+  with a one line <<CONVENTIONAL-COMMITS>> message
+  describing the topic of the <<DEV-BRANCH>>.
 --
 +
 * *Version:* 0.1
 * *Actors:*
 ** <<DEVELOPER>>
+
+The aim of the final commit
+is to provide a commit message
+that the <<INTEGRATOR>> will be able to reuse
+as the <<DEV-DELIVERY-SQUASH-COMMIT-MESSAGE>>
+on the INT-BRANCH>>.
+
+Once the <<DEV-DELIVERY>> is done,
+the <<DEV-BRANCH>> can be kept
+while its history may possibly be useful,
+with <<GIT-BISECT>> for instance.
+
+After a certain amount of time,
+the <<MAINTAINER>> may decide
+to clear old <<DEV-BRANCH>>es.
 
 [#DEV-BRANCH-PRUNING, reftext="DEV-BRANCH-PRUNING", .req]
 DEV-BRANCH-PRUNING:: _DEV-BRANCH pruning_
@@ -604,6 +628,13 @@ GIT:: _Git SCM_
 See https://git-scm.com/.
 --
 
+[#GIT-BISECT, reftext="GIT-BISECT", .req-ref]
+GIT-BISECT:: _``git bisect`` documentation_
++
+--
+See https://git-scm.com/docs/git-bisect.
+--
+
 [#GIT-MERGE, reftext="GIT-MERGE", .req-ref]
 GIT-MERGE:: _``git merge`` documentation_
 +
@@ -611,14 +642,18 @@ GIT-MERGE:: _``git merge`` documentation_
 See https://git-scm.com/docs/git-merge.
 --
 
+[#GIT-REBASE, reftext="GIT-REBASE", .req-ref]
+GIT-REBASE:: _``git rebase`` documentation_
++
+--
+See https://git-scm.com/docs/git-rebase.
+--
+
 [#GITHUB, reftext="GITHUB", .req-ref]
 GITHUB:: _GitHub_
 +
 --
 See https://github.com/.
-
-The AsciiReq projects are hosted on the GitHub platform:
-https://github.com/AsciiReq.
 --
 
 [#KEBAB-CASE, reftext="KEBAB-CASE", .req-ref]
