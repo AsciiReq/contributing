@@ -305,6 +305,17 @@ See <<GIT-MERGE>>, `--squash` option.
 The requirements of the git strategy are listed below.
 
 
+[#semver-versioning-section]
+=== SemVer versioning
+
+[#SEMVER-VERSIONING, reftext="SEMVER-VERSIONING", .req]
+SEMVER-VERSIONING:: _SemVer versioning strategy_
++
+--
+The versioning strategy MUST follow the <<SEMVER>> standard.
+--
+
+
 [#changelog-section]
 === Changelog
 
