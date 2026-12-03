@@ -285,8 +285,11 @@ See <<GIT-MERGE>>, `--squash` option.
 The requirements of the git strategy are listed below.
 
 
+[#branches-section]
+=== Branches
+
 [#dev-branch-section]
-=== Development branch
+==== Development branch (<<DEV-BRANCH>>)
 
 [#DEV-BRANCH-START, reftext="DEV-BRANCH-START", .req]
 DEV-BRANCH-START:: _DEV-BRANCH start_
@@ -353,6 +356,65 @@ SHOULD be one of the following types:
 * *Actors:*
 ** <<DEVELOPER>>
 
+
+[#int-branch-section]
+==== Integration branch (<<INT-BRANCH>>)
+
+[#INT-BRANCH-NAMING, reftext="INT-BRANCH-NAMING", .req]
+INT-BRANCH-NAMING:: _INT-BRANCH naming pattern_
++
+--
+The name of an <<INT-BRANCH>>
+MUST follow the `int/x.y.z` pattern,
+where `x.y.z` is the next <<SEMVER>> version
+to be <<VERSION-RELEASE>>d.
+--
++
+* *Version:* 0.1
+* *Actors:*
+** <<INTEGRATOR>>
+
+[#int-branch-naming-example, example]
+.Integration branch example
+====
+`int/0.1.0`
+====
+
+
+[#release-branch-section]
+==== Release branch (<<RELEASE-BRANCH>>)
+
+[#RELEASE-BRANCH-NAMING, reftext="RELEASE-BRANCH-NAMING", .req]
+RELEASE-BRANCH-NAMING:: _RELEASE-BRANCH naming pattern_
++
+--
+The name of a <<RELEASE-BRANCH>>
+MUST follow the `x.y` pattern,
+where `x` and `y` are the _MAJOR_ and _MINOR_ parts
+of the <<SEMVER>> version of the branch.
+--
++
+* *Version:* 0.1
+* *Actors:*
+** <<PUBLISHER>>
+
+[#release-branch-naming-example, example]
+.Release branch example
+====
+`0.1`
+====
+
+Such branch names make it possible
+to easily point the latest <<SEMVER>> patch
+for a given _MAJOR_._MINOR_ version.
+
+
+[#branch-operations-section]
+=== Branch operations
+
+[#dev-int-sync-section]
+==== Development / integration synchronization (<<DEV-INT-SYNC>>)
+
 [#DEV-INT-SYNC-FREQUENCY, reftext="DEV-INT-SYNC-FREQUENCY", .req]
 DEV-INT-SYNC-FREQUENCY:: _DEV-INT-SYNC frequency_
 +
@@ -407,54 +469,13 @@ MUST be `DEV/INT SYNC FROM <int-branch>`.
 ** <<DEVELOPER>>
 
 Once the <<DEV-DELIVERY>> is done,
-the <<DEV-BRANCH>> can be kept
-while its history may possibly be useful,
+the <<DEV-BRANCH>> can be kept for a while,
+as long as its history may possibly be useful,
 with <<GIT-BISECT>> for instance.
-
-After a certain amount of time,
-the <<MAINTAINER>> may decide
-to clear old <<DEV-BRANCH>>es.
-
-[#DEV-BRANCH-PRUNING, reftext="DEV-BRANCH-PRUNING", .req]
-DEV-BRANCH-PRUNING:: _DEV-BRANCH pruning_
-+
---
-A <<DEV-BRANCH>>
-MAY be pruned,
-when decided by the <<MAINTAINER>>.
---
-+
-* *Version:* 0.1
-* *Actors:*
-** <<MAINTAINER>>
-
-
-[#int-branch-section]
-=== Integration branch
-
-[#INT-BRANCH-NAMING, reftext="INT-BRANCH-NAMING", .req]
-INT-BRANCH-NAMING:: _INT-BRANCH naming pattern_
-+
---
-The name of an <<INT-BRANCH>>
-MUST follow the `int/x.y.z` pattern,
-where `x.y.z` is the next <<SEMVER>> version
-to be <<VERSION-RELEASE>>d.
---
-+
-* *Version:* 0.1
-* *Actors:*
-** <<INTEGRATOR>>
-
-[#int-branch-naming-example, example]
-.Integration branch example
-====
-`int/0.1.0`
-====
 
 
 [#dev-delivery-section]
-=== Development delivery
+==== Development delivery (<<DEV-DELIVERY>>)
 
 The aim of the <<DEV-DELIVERY>> process
 is to reproduce the ability of Clearcase branches,
@@ -592,34 +613,6 @@ int-branch::
 ** <<INTEGRATOR>>
 
 
-[#release-branch-section]
-=== Release branch
-
-[#RELEASE-BRANCH-NAMING, reftext="RELEASE-BRANCH-NAMING", .req]
-RELEASE-BRANCH-NAMING:: _RELEASE-BRANCH naming pattern_
-+
---
-The name of a <<RELEASE-BRANCH>>
-MUST follow the `x.y` pattern,
-where `x` and `y` are the _MAJOR_ and _MINOR_ parts
-of the <<SEMVER>> version of the branch.
---
-+
-* *Version:* 0.1
-* *Actors:*
-** <<PUBLISHER>>
-
-[#release-branch-naming-example, example]
-.Release branch example
-====
-`0.1`
-====
-
-Such branch names make it possible
-to easily point the latest <<SEMVER>> patch
-for a given _MAJOR_._MINOR_ version.
-
-
 [#multi-topic-repository-section]
 === Multi-topic repository
 
@@ -661,6 +654,40 @@ and <<RELEASE-BRANCH-NAMING>>.
 * <<INT-BRANCH>>: `git/int/0.1.0`
 * <<RELEASE-BRANCH>>: `git/0.1`
 ====
+
+
+[#maintenance-section]
+=== Repository maintenance
+
+After a certain amount of time,
+the <<MAINTAINER>> may decide
+to clear old branches.
+
+[#DEV-BRANCH-PRUNING, reftext="DEV-BRANCH-PRUNING", .req]
+DEV-BRANCH-PRUNING:: _DEV-BRANCH pruning_
++
+--
+A <<DEV-BRANCH>>
+MAY be pruned,
+when decided by the <<MAINTAINER>>.
+--
++
+* *Version:* 0.1
+* *Actors:*
+** <<MAINTAINER>>
+
+[#INT-BRANCH-PRUNING, reftext="INT-BRANCH-PRUNING", .req]
+INT-BRANCH-PRUNING:: _INT-BRANCH pruning_
++
+--
+An <<INT-BRANCH>>
+MAY be pruned,
+when decided by the <<MAINTAINER>>.
+--
++
+* *Version:* 0.1
+* *Actors:*
+** <<MAINTAINER>>
 
 
 [#references-section]
