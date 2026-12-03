@@ -471,22 +471,27 @@ cannot be deleted anymore.
 ====
 [{MERMAID}]
 ....
-%%{init: { 'gitGraph': { 'mainBranchName': 'int/0.1.0' } } }%%
-gitGraph BT:
-    commit id: ""
-    branch "feature/1/..."
-    checkout "feature/1/..."
-    commit id: ""
-    commit id: ""
-    checkout "int/0.1.0"
-    commit id: ""
-    checkout "feature/1/..."
-    merge "int/0.1.0" id: "DEV/INT SYNC FROM int/0.1.0"
-    commit id: "feat: init git strategy"
-    checkout "int/0.1.0"
-    commit id: "feat: init git strategy" type: HIGHLIGHT
-    checkout "feature/1/..."
-    merge "int/0.1.0" id: "DELIVERED INTO int/0.1.0"
+---
+config:
+  theme: "base"
+  gitGraph:
+    mainBranchName: "int/0.1.0"
+---
+gitGraph
+
+commit
+  branch "feature/1/init-git-strategy"
+  commit
+  commit
+checkout "int/0.1.0"
+commit
+  checkout "feature/1/init-git-strategy"
+  merge "int/0.1.0" id: "DEV/INT SYNC FROM int/0.1.0"
+  commit id: "feat: init git strategy" type: HIGHLIGHT
+checkout "int/0.1.0"
+commit id: "feat: init git strategy " type: HIGHLIGHT
+  checkout "feature/1/init-git-strategy"
+  merge "int/0.1.0" id: "DELIVERED INTO int/0.1.0"
 ....
 ====
 
