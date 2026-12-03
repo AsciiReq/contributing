@@ -60,7 +60,7 @@ The AsciiReq projects are developed with <<GIT>>,
 and hosted on <<GITHUB>>.
 
 The main goal of this strategy
-is the ability to keep the commit tree
+is the ability to keep the git history
 clean and light,
 focused on <<SEMVER>> versions.
 
@@ -163,7 +163,7 @@ onto a <<RELEASE-BRANCH>>.
 MAINTAINER:: _Maintainer_
 +
 --
-Maintains the commit tree.
+Maintains the git history.
 
 Prunes old <<DEV-BRANCH>>es and <<INT-BRANCH>>es
 when time has passed.
