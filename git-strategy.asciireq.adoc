@@ -320,7 +320,7 @@ MUST follow the `<type>/<issue>/<slug>` pattern:
 ** <<DEVELOPER>>
 
 [#dev-branch-naming-example, example]
-.Development branch example
+.Development branch name example
 ====
 `feature/1/init-git-strategy`
 ====
@@ -375,7 +375,7 @@ to be <<VERSION-RELEASE>>d.
 ** <<INTEGRATOR>>
 
 [#int-branch-naming-example, example]
-.Integration branch example
+.Integration branch name example
 ====
 `int/0.1.0`
 ====
@@ -399,7 +399,7 @@ of the <<SEMVER>> version of the branch.
 ** <<PUBLISHER>>
 
 [#release-branch-naming-example, example]
-.Release branch example
+.Release branch name example
 ====
 `0.1`
 ====
@@ -415,19 +415,31 @@ for a given _MAJOR_._MINOR_ version.
 [#dev-int-sync-section]
 ==== Development / integration synchronization (<<DEV-INT-SYNC>>)
 
-[#DEV-INT-SYNC-FREQUENCY, reftext="DEV-INT-SYNC-FREQUENCY", .req]
-DEV-INT-SYNC-FREQUENCY:: _DEV-INT-SYNC frequency_
-+
---
-A <<DEVELOPER>>
-SHOULD regularly operate <<DEV-INT-SYNC>>s
-of their <<DEV-BRANCH>>
-with the related <<INT-BRANCH>>.
---
-+
-* *Version:* 0.1
-* *Actors:*
-** <<DEVELOPER>>
+[#dev-int-sync-example, example]
+.<<DEV-INT-SYNC>> example
+====
+The following charts demonstrates the typical git graph resulting from a <<DEV-INT-SYNC>> operation.
+
+[{MERMAID}]
+....
+---
+config:
+  theme: "base"
+  gitGraph:
+    mainBranchName: "int/0.1.0"
+---
+gitGraph
+
+commit
+  branch "feature/1/init-git-strategy"
+  commit
+  commit
+checkout "int/0.1.0"
+commit
+  checkout "feature/1/init-git-strategy"
+  merge "int/0.1.0" id: "DEV/INT SYNC FROM int/0.1.0"
+....
+====
 
 [#DEV-INT-SYNC-PROCESS, reftext="DEV-INT-SYNC-PROCESS", .req]
 DEV-INT-SYNC-PROCESS:: _DEV-INT-SYNC process_
@@ -473,6 +485,20 @@ the <<DEV-BRANCH>> can be kept for a while,
 as long as its history may possibly be useful,
 with <<GIT-BISECT>> for instance.
 
+[#DEV-INT-SYNC-FREQUENCY, reftext="DEV-INT-SYNC-FREQUENCY", .req]
+DEV-INT-SYNC-FREQUENCY:: _DEV-INT-SYNC frequency_
++
+--
+A <<DEVELOPER>>
+SHOULD regularly operate <<DEV-INT-SYNC>>s
+of their <<DEV-BRANCH>>
+with the related <<INT-BRANCH>>.
+--
++
+* *Version:* 0.1
+* *Actors:*
+** <<DEVELOPER>>
+
 
 [#dev-delivery-section]
 ==== Development delivery (<<DEV-DELIVERY>>)
@@ -490,6 +516,8 @@ cannot be deleted anymore.
 [#dev-delivery-example, example]
 .<<DEV-DELIVERY>> example
 ====
+The following charts demonstrates the typical git graph resulting from a <<DEV-DELIVERY>> operation.
+
 [{MERMAID}]
 ....
 ---
@@ -504,10 +532,6 @@ commit
   branch "feature/1/init-git-strategy"
   commit
   commit
-checkout "int/0.1.0"
-commit
-  checkout "feature/1/init-git-strategy"
-  merge "int/0.1.0" id: "DEV/INT SYNC FROM int/0.1.0"
   commit id: "feat: init git strategy" type: HIGHLIGHT
 checkout "int/0.1.0"
 commit id: "feat: init git strategy " type: HIGHLIGHT
