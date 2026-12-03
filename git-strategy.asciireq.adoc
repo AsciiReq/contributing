@@ -406,32 +406,6 @@ MUST be `DEV/INT SYNC FROM <int-branch>`.
 * *Actors:*
 ** <<DEVELOPER>>
 
-[#DEV-DELIVERY-PREPARE, reftext="DEV-DELIVERY-PREPARE", .req]
-DEV-DELIVERY-PREPARE:: _DEV-DELIVERY preparation_
-+
---
-In order to be able to proceed
-with a <<DEV-DELIVERY>>,
-beforehand,
-the <<DEVELOPER>> MUST:
-
-* sum up the changes in the _changelog_ file;
-* ensure a final <<DEV-INT-SYNC>>;
-* push a final commit
-  with a one line <<CONVENTIONAL-COMMITS>> message
-  describing the topic of the <<DEV-BRANCH>>.
---
-+
-* *Version:* 0.1
-* *Actors:*
-** <<DEVELOPER>>
-
-The aim of the final commit
-is to provide a commit message
-that the <<INTEGRATOR>> will be able to reuse
-as the <<DEV-DELIVERY-COMMIT-MESSAGE-1>>
-on the <<INT-BRANCH>>.
-
 Once the <<DEV-DELIVERY>> is done,
 the <<DEV-BRANCH>> can be kept
 while its history may possibly be useful,
@@ -478,38 +452,77 @@ to be <<VERSION-RELEASE>>d.
 `int/0.1.0`
 ====
 
-[NOTE]
-====
-The aim of the <<DEV-DELIVERY-PROCESS>>
+
+[#dev-delivery-section]
+=== Development delivery
+
+The aim of the <<DEV-DELIVERY>> process
 is to reproduce the ability of Clearcase branches,
 which could be deleted even though they were merged.
 
-This is impossible with a plain git merge:
+This is impossible with a plain <<MERGE>>:
 the merge commit takes the last commit of the branch as an ancestor,
 so the thread of commits of the branch
 (or of the former branch, even once the branch is pruned)
 cannot be deleted anymore.
-====
 
+[#dev-delivery-example, example]
+.<<DEV-DELIVERY>> example
+====
 [{MERMAID}]
 ....
 %%{init: { 'gitGraph': { 'mainBranchName': 'int/0.1.0' } } }%%
 gitGraph BT:
-    commit id: "INT base"
+    commit id: ""
     branch "feature/1/..."
     checkout "feature/1/..."
-    commit id: "dev commit 1"
-    commit id: "dev commit 2"
+    commit id: ""
+    commit id: ""
     checkout "int/0.1.0"
-    commit id: "INT commit"
+    commit id: ""
     checkout "feature/1/..."
     merge "int/0.1.0" id: "DEV/INT SYNC FROM int/0.1.0"
     commit id: "feat: init git strategy"
     checkout "int/0.1.0"
-    commit id: "squash commit" type: HIGHLIGHT
+    commit id: "feat: init git strategy" type: HIGHLIGHT
     checkout "feature/1/..."
     merge "int/0.1.0" id: "DELIVERED INTO int/0.1.0"
 ....
+====
+
+First of all,
+the <<DEVELOPER>>
+prepares the <<DEV-BRANCH>>
+for the <<DEV-DELIVERY>>.
+
+[#DEV-DELIVERY-PREPARE, reftext="DEV-DELIVERY-PREPARE", .req]
+DEV-DELIVERY-PREPARE:: _DEV-DELIVERY preparation_
++
+--
+In order to be able to proceed
+with a <<DEV-DELIVERY>>,
+beforehand,
+the <<DEVELOPER>> MUST:
+
+* sum up the changes in the _changelog_ file;
+* ensure a final <<DEV-INT-SYNC>>;
+* push a final commit
+  with a one line <<CONVENTIONAL-COMMITS>> message
+  describing the topic of the <<DEV-BRANCH>>.
+--
++
+* *Version:* 0.1
+* *Actors:*
+** <<DEVELOPER>>
+
+The aim of the final commit
+is to provide a commit message
+that the <<INTEGRATOR>> will be able to reuse
+as the <<DEV-DELIVERY-COMMIT-MESSAGE-1>>
+on the <<INT-BRANCH>>.
+
+Then, the <<INTEGRATOR>> proceeds
+with <<DEV-DELIVERY>> operation.
 
 [#DEV-DELIVERY-PROCESS, reftext="DEV-DELIVERY-PROCESS", .req]
 DEV-DELIVERY-PROCESS:: _DEV-DELIVERY process_
