@@ -456,6 +456,34 @@ to be <<VERSION-RELEASE>>d.
 `int/0.1.0`
 ====
 
+[NOTE]
+====
+The aim of the <<DEV-DELIVERY-PROCESS>>
+is to reproduce the ability of Clearcase branches,
+which could be deleted even though they were merged.
+
+This is impossible with a plain git merge:
+the merge commit takes the last commit of the branch as an ancestor,
+so the thread of commits of the branch
+(or of the former branch, even once the branch is pruned)
+cannot be deleted anymore.
+====
+
+[{MERMAID}]
+....
+gitGraph
+    %% main stands for the INT-BRANCH, DEV for the DEV-BRANCH
+    commit id: "INT base"
+    branch DEV
+    checkout DEV
+    commit id: "dev commit 1"
+    commit id: "dev commit 2"
+    checkout main
+    commit id: "squash commit" type: HIGHLIGHT
+    checkout DEV
+    merge main id: "DELIVERED INTO INT"
+....
+
 [#DEV-DELIVERY-PROCESS, reftext="DEV-DELIVERY-PROCESS", .req]
 DEV-DELIVERY-PROCESS:: _DEV-DELIVERY process_
 +
