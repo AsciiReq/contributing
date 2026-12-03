@@ -760,29 +760,55 @@ of the <<SEMVER>> version.
 [#multi-topic-repository-section]
 === Multi-topic repository
 
-In case several topics,
-each with their own versioning history,
+In case several <<TOPIC>>s
 are hosted in the same repository,
 the following requirements
-avoid version conflicts,
-and enable the topics sharing the common space.
+ensure the different <<TOPIC>>s
+can share the common space
+without conflicts.
 
-[#TOPIC-PREFIX, reftext="TOPIC-PREFIX", .req]
-TOPIC-PREFIX:: _Topic prefix_
+[#FS-TOPIC-ISOLATION, reftext="FS-TOPIC-ISOLATION", .req]
+FS-TOPIC-ISOLATION:: _Filesystem topic isolation_
 +
 --
-When several topics exist
-within a single git repository,
-<<DEV-BRANCH>>,
-<<INT-BRANCH>>
-and <<RELEASE-BRANCH>> names
+When a git repository hosts several <<TOPIC>>s,
+each <<TOPIC>> MUST save its files within a separate directory.
+
+This directory is considered as the root directory
+for the <<TOPIC>>.
+
+This requirement amends:
+
+* <<CHANGELOG-LOCATION>>
+--
+
+[#fs-topic-isolation-example, example]
+.Filesystem topic isolation examples
+====
+* <<CHANGELOG>>: `git/CHANGELOG.adoc`
+====
+
+[#GIT-TOPIC-ISOLATION, reftext="GIT-TOPIC-ISOLATION", .req]
+GIT-TOPIC-ISOLATION:: _Git topic isolation_
++
+--
+When a git repository hosts several <<TOPIC>>s,
+the following git item names:
+
+* <<DEV-BRANCH>>es
+* <<INT-BRANCH>>es
+* <<RELEASE-BRANCH>>es
+* <<SEMVER>> tags
+
 MUST be prefixed with `<topic>/`,
 where `<topic>` is the topic of the work.
 
-This requirement respectively amends
-<<DEV-BRANCH-NAMING>>,
-<<INT-BRANCH-NAMING>>
-and <<RELEASE-BRANCH-NAMING>>.
+This requirement amends:
+
+* <<DEV-BRANCH-NAMING>>
+* <<INT-BRANCH-NAMING>>
+* <<RELEASE-BRANCH-NAMING>>
+* <<SEMVER-TAG-NAMING>>
 --
 +
 * *Version:* 0.1
@@ -791,12 +817,13 @@ and <<RELEASE-BRANCH-NAMING>>.
 ** <<INTEGRATOR>>
 ** <<PUBLISHER>>
 
-[#topic-prefix-example, example]
-.Topic prefix examples
+[#git-topic-isolation-example, example]
+.Git topic isolation examples
 ====
 * <<DEV-BRANCH>>: `git/feature/1/init-git-strategy`
 * <<INT-BRANCH>>: `git/int/0.1.0`
 * <<RELEASE-BRANCH>>: `git/0.1`
+* <<SEMVER>> tag: `git/0.1.0`
 ====
 
 
@@ -966,7 +993,7 @@ a|
 a|
 * <<INTEGRATOR>>
 
-|<<TOPIC-PREFIX>>
+|<<GIT-TOPIC-ISOLATION>>
 |_Topic prefix_
 |0.1
 a|
