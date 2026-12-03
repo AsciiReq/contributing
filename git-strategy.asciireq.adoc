@@ -176,6 +176,14 @@ when time has passed.
 The following data are used by the git strategy
 described by this document.
 
+[#CHANGELOG, reftext="CHANGELOG", .req-data]
+CHANGELOG:: _Changelog file_
++
+--
+Changelog file,
+usually at the root of the git repository.
+--
+
 [#DEV-BRANCH, reftext="DEV-BRANCH", .req-data]
 DEV-BRANCH:: _Development branch_
 +
@@ -295,6 +303,18 @@ See <<GIT-MERGE>>, `--squash` option.
 == Requirements
 
 The requirements of the git strategy are listed below.
+
+
+[#changelog-section]
+=== Changelog
+
+[#CHANGELOG-MANDATORY, reftext="CHANGELOG-MANDATORY", .req]
+CHANGELOG-MANDATORY:: _Changelog file mandatory_
++
+--
+The git repository MUST have a `CHANGELOG.md` or `CHANGELOG.adoc` file
+at the root of the repository.
+--
 
 
 [#branches-section]
