@@ -391,6 +391,21 @@ the operation remains compatible
 with `git bisect`
 when something bad happened.
 
+[#DEV-INT-SYNC-COMMIT-MESSAGE, reftext="DEV-INT-SYNC-COMMIT-MESSAGE", .req]
+DEV-INT-SYNC-COMMIT-MESSAGE:: _DEV-INT-SYNC merge commit message_
++
+--
+The message of the <<MERGE>> commit
+created on the <<DEV-BRANCH>>
+by the <<DEV-INT-SYNC>> action
+(as of <<DEV-INT-SYNC-PROCESS>>)
+MUST be `DEV/INT SYNC FROM <int-branch>`.
+--
++
+* *Version:* 0.1
+* *Actors:*
+** <<DEVELOPER>>
+
 [#DEV-DELIVERY-PREPARE, reftext="DEV-DELIVERY-PREPARE", .req]
 DEV-DELIVERY-PREPARE:: _DEV-DELIVERY preparation_
 +
@@ -488,7 +503,7 @@ gitGraph BT:
     checkout "int/0.1.0"
     commit id: "INT commit"
     checkout "feature/1/..."
-    merge "int/0.1.0" id: "DEV-INT-SYNC"
+    merge "int/0.1.0" id: "DEV/INT SYNC FROM int/0.1.0"
     commit id: "feat: init git strategy"
     checkout "int/0.1.0"
     commit id: "squash commit" type: HIGHLIGHT
@@ -794,6 +809,12 @@ a|
 
 |<<DEV-INT-SYNC-PROCESS>>
 |_DEV-INT-SYNC process_
+|0.1
+a|
+* <<DEVELOPER>>
+
+|<<DEV-INT-SYNC-COMMIT-MESSAGE>>
+|_DEV-INT-SYNC merge commit message_
 |0.1
 a|
 * <<DEVELOPER>>
