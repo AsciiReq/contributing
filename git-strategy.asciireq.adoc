@@ -320,12 +320,49 @@ The versioning strategy MUST follow the <<SEMVER>> standard.
 === Changelog
 
 [#CHANGELOG-MANDATORY, reftext="CHANGELOG-MANDATORY", .req]
-CHANGELOG-MANDATORY:: _Changelog file mandatory_
+CHANGELOG-MANDATORY:: _Changelog mandatory_
 +
 --
-The git repository MUST have a `CHANGELOG.md` or `CHANGELOG.adoc` file
+The git repository MUST have a <<CHANGELOG>> file.
+
+The <<INTEGRATOR>> SHOULD create the <<CHANGELOG>> file
+with the first <<INT-BRANCH>>.
+--
++
+* *Version:* 0.1
+* *Actors:*
+** <<INTEGRATOR>>
+
+The creation of the <<CHANGELOG>> file remains RECOMMENDED only,
+in as much as there may be situations
+where this git strategy becomes applicable afterwards,
+on an existing git history,
+with a <<CHANGELOG>> file already existing or not yet.
+
+[#CHANGELOG-NAMING, reftext="CHANGELOG-NAMING", .req]
+CHANGELOG-NAMING:: _Changelog filename_
++
+--
+The name of the <<CHANGELOG>> file
+MUST be `CHANGELOG.md` or `CHANGELOG.adoc`.
+--
++
+* *Version:* 0.1
+* *Actors:*
+** <<INTEGRATOR>>
+
+[#CHANGELOG-LOCATION, reftext="CHANGELOG-LOCATION", .req]
+CHANGELOG-NAMING:: _Changelog location_
++
+--
+The <<CHANGELOG>> file
+MUST be located
 at the root of the repository.
 --
++
+* *Version:* 0.1
+* *Actors:*
+** <<INTEGRATOR>>
 
 
 [#branches-section]
