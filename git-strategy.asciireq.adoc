@@ -575,9 +575,9 @@ commit
   branch "feature/1/init-git-strategy"
   commit
   commit
-  commit id: "feat: init git strategy" type: HIGHLIGHT
+  commit id: "Dev-delivery: ready" type: HIGHLIGHT
 checkout "int/0.1.0"
-commit id: "feat: init git strategy " type: HIGHLIGHT
+commit id: "squash commit" type: HIGHLIGHT
   checkout "feature/1/init-git-strategy"
   merge "int/0.1.0" id: "DELIVERED INTO int/0.1.0"
 ....
@@ -597,25 +597,47 @@ with a <<DEV-DELIVERY>>,
 beforehand,
 the <<DEVELOPER>> MUST:
 
-* sum up the changes in the _changelog_ file;
-* ensure a final <<DEV-INT-SYNC>>;
-* push a final commit
-  with a one line <<CONVENTIONAL-COMMITS>> message
-  describing the topic of the <<DEV-BRANCH>>.
+* sum up in the <<CHANGELOG>>
+  the changes of the <<DEV-BRANCH>>
+  compared with the <<INT-BRANCH>>;
+* ensure the <<DEV-BRANCH>> is a direct descendant
+  of the base <<INT-BRANCH>>;
+** If not, the <<DEVELOPER>> MUST proceed with a <<DEV-INT-SYNC>> operation.
+* push a final <<DEV-DELIVERY-READY-COMMIT>> on the <<DEV-BRANCH>>.
 --
 +
 * *Version:* 0.1
 * *Actors:*
 ** <<DEVELOPER>>
 
-The aim of the final commit
-is to provide a commit message
+Summing up the changes directly in the <<CHANGELOG>> file
+reduces the amount of information to write in commit messages.
+
+[#DEV-DELIVERY-READY-COMMIT, reftext="DEV-DELIVERY-READY-COMMIT", .req]
+DEV-DELIVERY-READY-COMMIT:: _DEV-DELIVERY ready commit_
++
+--
+The <<DEVELOPER>> MUST announce
+the <<DEV-BRANCH>> is ready for the <<DEV-DELIVERY>>
+with a final commit.
+
+The message of this final commit
+MUST follow the <<CONVENTIONAL-COMMITS>> convention,
+with a "Dev-delivery: ready" _footer_.
+--
++
+* *Version:* 0.1
+* *Actors:*
+** <<DEVELOPER>>
+
+The goal of using the <<CONVENTIONAL-COMMITS>> convention
+is to provide a commit message of good quality
 that the <<INTEGRATOR>> will be able to reuse
-as the <<DEV-DELIVERY-COMMIT-MESSAGE-1>>
+as the <<DEV-DELIVERY-SQUASH-COMMIT>> message
 on the <<INT-BRANCH>>.
 
 Then, the <<INTEGRATOR>> proceeds
-with <<DEV-DELIVERY>> operation.
+with the effective <<DEV-DELIVERY>> operation.
 
 [#DEV-DELIVERY-PROCESS, reftext="DEV-DELIVERY-PROCESS", .req]
 DEV-DELIVERY-PROCESS:: _DEV-DELIVERY process_
@@ -638,28 +660,32 @@ MUST be performed as follows:
 between the <<DEV-BRANCH>> and the <<INT-BRANCH>>,
 which makes it possible to prune the <<DEV-BRANCH>> later.
 
-The final <<MERGE>> back
-tracks the <<DEV-DELIVERY>> operation
-between the <<DEV-BRANCH>> and the <<INT-BRANCH>>
-in the git graph.
-
-[#DEV-DELIVERY-COMMIT-MESSAGE-1, reftext="DEV-DELIVERY-COMMIT-MESSAGE-1", .req]
-DEV-DELIVERY-COMMIT-MESSAGE-1:: _DEV-DELIVERY squash commit message_
+[#DEV-DELIVERY-SQUASH-COMMIT, reftext="DEV-DELIVERY-SQUASH-COMMIT", .req]
+DEV-DELIVERY-SQUASH-COMMIT:: _DEV-DELIVERY squash commit_
 +
 --
 The message of the <<SQUASH-MERGE>> commit
 created on the <<INT-BRANCH>>
 by the <<DEV-DELIVERY>> action
 (as of <<DEV-DELIVERY-PROCESS>>)
-MUST follow <<CONVENTIONAL-COMMITS>>.
+SHOULD reuse the final <<DEV-DELIVERY-READY-COMMIT>> message,
+without the "Dev-delivery: ready" _footer_.
+
+Whatever, the message of this commit
+MUST follow the <<CONVENTIONAL-COMMITS>> convention.
 --
 +
 * *Version:* 0.1
 * *Actors:*
 ** <<INTEGRATOR>>
 
-[#DEV-DELIVERY-COMMIT-MESSAGE-2, reftext="DEV-DELIVERY-COMMIT-MESSAGE-2", .req]
-DEV-DELIVERY-COMMIT-MESSAGE-2:: _DEV-DELIVERY merge back commit message_
+The final <<MERGE>> back
+tracks the <<DEV-DELIVERY>> operation
+between the <<DEV-BRANCH>> and the <<INT-BRANCH>>
+in the git graph.
+
+[#DEV-DELIVERY-MERGE-BACK-COMMIT, reftext="DEV-DELIVERY-MERGE-BACK-COMMIT", .req]
+DEV-DELIVERY-MERGE-BACK-COMMIT:: _DEV-DELIVERY merge back commit_
 +
 --
 The message of the <<MERGE>> back commit
