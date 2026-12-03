@@ -390,7 +390,8 @@ DEV-DELIVERY-PREPARE:: _DEV-DELIVERY preparation_
 --
 In order to be able to proceed
 with a <<DEV-DELIVERY>>,
-the <<DEVELOPER>> MUST beforehand:
+beforehand,
+the <<DEVELOPER>> MUST:
 
 * sum up the changes in the _changelog_ file;
 * ensure a final <<DEV-INT-SYNC>>;
@@ -406,8 +407,8 @@ the <<DEVELOPER>> MUST beforehand:
 The aim of the final commit
 is to provide a commit message
 that the <<INTEGRATOR>> will be able to reuse
-as the <<DEV-DELIVERY-SQUASH-COMMIT-MESSAGE>>
-on the INT-BRANCH>>.
+as the <<DEV-DELIVERY-COMMIT-MESSAGE-1>>
+on the <<INT-BRANCH>>.
 
 Once the <<DEV-DELIVERY>> is done,
 the <<DEV-BRANCH>> can be kept
@@ -481,8 +482,8 @@ tracks the <<DEV-DELIVERY>> operation
 between the <<DEV-BRANCH>> and the <<INT-BRANCH>>
 in the git graph.
 
-[#DEV-DELIVERY-SQUASH-COMMIT-MESSAGE, reftext="DEV-DELIVERY-SQUASH-COMMIT-MESSAGE", .req]
-DEV-DELIVERY-SQUASH-COMMIT-MESSAGE:: _DEV-DELIVERY squash commit message_
+[#DEV-DELIVERY-COMMIT-MESSAGE-1, reftext="DEV-DELIVERY-COMMIT-MESSAGE-1", .req]
+DEV-DELIVERY-COMMIT-MESSAGE-1:: _DEV-DELIVERY squash commit message_
 +
 --
 The message of the <<SQUASH-MERGE>> commit
@@ -496,8 +497,8 @@ MUST follow <<CONVENTIONAL-COMMITS>>.
 * *Actors:*
 ** <<INTEGRATOR>>
 
-[#DEV-DELIVERY-BACK-COMMIT-MESSAGE, reftext="DEV-DELIVERY-BACK-COMMIT-MESSAGE", .req]
-DEV-DELIVERY-BACK-COMMIT-MESSAGE:: _DEV-DELIVERY merge back commit message_
+[#DEV-DELIVERY-COMMIT-MESSAGE-2, reftext="DEV-DELIVERY-COMMIT-MESSAGE-2", .req]
+DEV-DELIVERY-COMMIT-MESSAGE-2:: _DEV-DELIVERY merge back commit message_
 +
 --
 The message of the <<MERGE>> back commit
