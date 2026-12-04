@@ -1,0 +1,1067 @@
+= AsciiReq git strategy
+:asciireq-version: https://github.com/AsciiReq/specification/blob/0.1/asciireq-specification.adoc
+:revnumber: 0.1.0
+:revdate: TODO
+:sectnums:
+:toc:
+:toclevels: 5
+// Inspired from https://github.com/orgs/community/discussions/106933#discussioncomment-14246791
+ifdef::env-github[]
+:MERMAID: source, mermaid
+endif::[]
+ifndef::env-github[]
+:MERMAID: mermaid
+endif::[]
+
+
+[#about-section]
+== About this document
+
+
+[#document-identification-section]
+=== Identification
+
+[cols="1,5"]
+|===
+|Name|
+{doctitle}
+
+|Authors|
+link:https://github.com/alxroyer[alxroyer]
+
+|Version|
+{revnumber}
+
+|Date|
+{revdate}
+
+|URL|
+https://github.com/AsciiReq/contributing/blob/{revnumber}/git-strategy.asciireq.adoc
+|===
+
+
+[#license-section]
+=== License
+
+TODO: define the license of this document
+(see AsciiReq/specification#22).
+
+
+[#purpose-section]
+=== Purpose
+
+This document defines the git strategy of the AsciiReq projects.
+
+
+[#motivation-section]
+=== Motivation
+
+The AsciiReq projects are developed with <<GIT>>,
+and hosted on <<GITHUB>>.
+
+The main goal of this strategy
+is the ability to keep the git history
+clean and light,
+focused on <<SEMVER>> versions.
+
+*Clean* in the sense of
+commit messages of good quality.
+It's hard to always respect the highest standards
+while pushing commits on a development branch.
+Sometimes things go back and forth,
+and all the details are not relevant
+to keep on the long term.
+
+*Light* in the sense of a small number of commits,
+especially for the older history,
+for which only official versions
+are still useful to track.
+
+This is made possible
+by the ability to prune old development
+and integration branches
+when time has passed;
+nevertheless,
+without losing or modifying the history they hold
+in the short term.
+
+
+[#conventions-section]
+=== Conventions
+
+This document is written as <<ASCIIREQ>> specifications,
+so that its requirements can be identified, referenced
+and processed by tier tools.
+
+All <<ASCIIREQ>> requirements,
+even though RECOMMENDED or OPTIONAL,
+apply to this document.
+
+This document furthermore uses <<RFC-2119>> and <<RFC-8174>> conventions
+for the understanding of the capitalized keywords
+"MAY",
+"MUST", "MUST NOT",
+"SHALL", "SHALL NOT",
+"SHOULD", "SHOULD NOT",
+"REQUIRED", "RECOMMENDED", and "OPTIONAL".
+
+The version of this document follows <<SEMVER>> rules.
+
+The requirements of this document
+use the `Version` and `Actors` attributes,
+following the <<ASCIIREQ>> specification conventions.
+
+
+[#definitions-section]
+== Definitions
+
+[#actors-section]
+=== Actors
+
+The git strategy defined in this document
+identifies the following actors.
+
+[#DEVELOPER, reftext="DEVELOPER", .req-actor]
+DEVELOPER:: _Developer_
++
+--
+Develops a <<DEV-BRANCH>>,
+and prepares it for a <<DEV-DELIVERY>>
+into an <<INT-BRANCH>>.
+--
+
+[#REVIEWER, reftext="REVIEWER", .req-actor]
+REVIEWER:: _Reviewer_
++
+--
+Reviews a <<DEV-BRANCH>>
+before the <<DEV-DELIVERY>>
+into an <<INT-BRANCH>>.
+--
+
+[#INTEGRATOR, reftext="INTEGRATOR", .req-actor]
+INTEGRATOR:: _Integrator_
++
+--
+Integrates <<DEV-BRANCH>>es
+into an <<INT-BRANCH>>,
+and proposes a new <<SEMVER>> version
+for a <<VERSION-RELEASE>>
+into a <<RELEASE-BRANCH>>.
+--
+
+[#PUBLISHER, reftext="PUBLISHER", .req-actor]
+PUBLISHER:: _Publisher_
++
+--
+Publishes <<SEMVER>> versions
+from <<INT-BRANCH>>es
+onto a <<RELEASE-BRANCH>>.
+--
+
+[#MAINTAINER, reftext="MAINTAINER", .req-actor]
+MAINTAINER:: _Maintainer_
++
+--
+Maintains the git history.
+
+Prunes old <<DEV-BRANCH>>es and <<INT-BRANCH>>es
+when time has passed.
+--
+
+
+[#data-section]
+=== Data
+
+The following data are used by the git strategy
+described by this document.
+
+[#CHANGELOG, reftext="CHANGELOG", .req-data]
+CHANGELOG:: _Changelog file_
++
+--
+Changelog file,
+usually at the root of the git repository.
+--
+
+[#DEV-BRANCH, reftext="DEV-BRANCH", .req-data]
+DEV-BRANCH:: _Development branch_
++
+--
+Branch for a development.
+--
+
+[#INT-BRANCH, reftext="INT-BRANCH", .req-data]
+INT-BRANCH:: _Integration branch_
++
+--
+Integrates <<DEV-BRANCH>>es
+before the <<VERSION-RELEASE>>
+into a <<RELEASE-BRANCH>>.
+--
+
+[#RELEASE-BRANCH, reftext="RELEASE-BRANCH", .req-data]
+RELEASE-BRANCH:: _Release branch_
++
+--
+Branch receiving <<SEMVER>> patches
+for a given _MAJOR_._MINOR_ version.
+--
+
+[#DEFAULT-BRANCH, reftext="DEFAULT-BRANCH", .req-data]
+DEFAULT-BRANCH:: _Default branch_
++
+--
+Defines the default view of the repository.
+
+Possibly integrates various <<TOPIC>>s.
+--
+
+[#TOPIC, reftext="TOPIC", .req-data]
+TOPIC:: _Topic_
++
+--
+Subset of files
+evolving with its own <<SEMVER>> logic
+within a git repository.
+
+The notion of _topic_
+makes sense when a single git repository
+hosts several _topics_.
+--
+
+[#actions-section]
+=== Actions
+
+[WARNING]
+.Action AsciiReq roles
+====
+Meanwhile AsciiReq/specification#23 is fixed,
+let's use `.req-data` roles
+in this section.
+====
+
+The following actions are defined by the git strategy
+of the AsciiReq projects.
+
+[#DEV-INT-SYNC, reftext="DEV-INT-SYNC", .req-data]
+DEV-INT-SYNC:: _Development / integration synchronization_
++
+--
+Synchronization of a <<DEV-BRANCH>>
+with its <<INT-BRANCH>>.
+--
+
+[#DEV-DELIVERY, reftext="DEV-DELIVERY", .req-data]
+DEV-DELIVERY:: _Development delivery_
++
+--
+Delivery of a <<DEV-BRANCH>>
+into an <<INT-BRANCH>>.
+--
+
+[#VERSION-RELEASE, reftext="VERSION-RELEASE", .req-data]
+VERSION-RELEASE:: _Version release_
++
+--
+Delivery of an <<INT-BRANCH>>
+into its <<RELEASE-BRANCH>>.
+--
+
+Let's identify formal actions
+for basic git operations as well.
+
+[#MERGE, reftext="MERGE", .req-data]
+MERGE:: _Regular git merge_
++
+--
+Regular `git merge` operation.
+
+See <<GIT-MERGE>>.
+--
+
+[#REBASE, reftext="REBASE", .req-data]
+REBASE:: _Git rebase_
++
+--
+Regular `git rebase` operation.
+
+See <<GIT-REBASE>>.
+--
+
+[#SQUASH-MERGE, reftext="SQUASH-MERGE", .req-data]
+SQUASH-MERGE:: _Squash-merge_
++
+--
+`git merge --squash` operation.
+
+See <<GIT-MERGE>>, `--squash` option.
+--
+
+
+[#requirements-section]
+== Requirements
+
+The requirements of the git strategy are listed below.
+
+
+[#semver-versioning-section]
+=== SemVer versioning
+
+[#SEMVER-VERSIONING, reftext="SEMVER-VERSIONING", .req]
+SEMVER-VERSIONING:: _SemVer versioning strategy_
++
+--
+The versioning strategy MUST follow the <<SEMVER>> standard.
+--
+
+
+[#changelog-section]
+=== Changelog
+
+[#CHANGELOG-MANDATORY, reftext="CHANGELOG-MANDATORY", .req]
+CHANGELOG-MANDATORY:: _Changelog mandatory_
++
+--
+The git repository MUST have a <<CHANGELOG>> file.
+
+The <<INTEGRATOR>> SHOULD create the <<CHANGELOG>> file
+with the first <<INT-BRANCH>>.
+--
++
+* *Version:* 0.1
+* *Actors:*
+** <<INTEGRATOR>>
+
+The creation of the <<CHANGELOG>> file remains RECOMMENDED only,
+in as much as there may be situations
+where this git strategy becomes applicable afterwards,
+on an existing git history,
+with a <<CHANGELOG>> file already existing or not yet.
+
+[#CHANGELOG-NAMING, reftext="CHANGELOG-NAMING", .req]
+CHANGELOG-NAMING:: _Changelog filename_
++
+--
+The name of the <<CHANGELOG>> file
+MUST be `CHANGELOG.md` or `CHANGELOG.adoc`.
+--
++
+* *Version:* 0.1
+* *Actors:*
+** <<INTEGRATOR>>
+
+[#CHANGELOG-LOCATION, reftext="CHANGELOG-LOCATION", .req]
+CHANGELOG-NAMING:: _Changelog location_
++
+--
+The <<CHANGELOG>> file
+MUST be located
+at the root of the repository.
+--
++
+* *Version:* 0.1
+* *Actors:*
+** <<INTEGRATOR>>
+
+
+[#branches-section]
+=== Branches
+
+[#dev-branch-section]
+==== Development branch (<<DEV-BRANCH>>)
+
+[#DEV-BRANCH-START, reftext="DEV-BRANCH-START", .req]
+DEV-BRANCH-START:: _DEV-BRANCH start_
++
+--
+A <<DEV-BRANCH>>
+MUST start from a base <<INT-BRANCH>>.
+--
++
+* *Version:* 0.1
+* *Actors:*
+** <<DEVELOPER>>
+
+[#DEV-BRANCH-NAMING, reftext="DEV-BRANCH-NAMING", .req]
+DEV-BRANCH-NAMING:: _DEV-BRANCH naming pattern_
++
+--
+The name of a <<DEV-BRANCH>>
+MUST follow the `<type>/<issue>/<slug>` pattern:
+
+* `<type>`: the type of the work, as of <<DEV-BRANCH-TYPE>>;
+* `<issue>`: the number of the <<GITHUB>> issue addressed by the worK;
+* `<slug>`: a short description of the work in <<KEBAB-CASE>>.
+--
++
+* *Version:* 0.1
+* *Actors:*
+** <<DEVELOPER>>
+
+[#dev-branch-naming-example, example]
+.Development branch name example
+====
+`feature/1/init-git-strategy`
+====
+
+About branch types,
+many resources exist
+like <<CONVENTIONAL-BRANCH>> for instance.
+The following requirement takes inspiration
+from various industry sources,
+focused on what we believe is useful to track
+from the project management point of view.
+
+[#DEV-BRANCH-TYPE, reftext="DEV-BRANCH-TYPE", .req]
+DEV-BRANCH-TYPE:: _DEV-BRANCH name types_
++
+--
+The `<type>` part of a <<DEV-BRANCH>> name
+(as of <<DEV-BRANCH-NAMING>>)
+SHOULD be one of the following types:
+
+* `feature`: new feature development;
+* `bugfix`: bug fixing;
+* `hotfix`: emergency bug fixing;
+* `doc`: documentation;
+* `spec`: specification;
+* `design`: design;
+* `refactoring`: refactoring;
+* `test`: test writing or fixing;
+* `chore`: other non-code tasks.
+--
++
+* *Version:* 0.1
+* *Actors:*
+** <<DEVELOPER>>
+
+
+[#int-branch-section]
+==== Integration branch (<<INT-BRANCH>>)
+
+[#INT-BRANCH-NAMING, reftext="INT-BRANCH-NAMING", .req]
+INT-BRANCH-NAMING:: _INT-BRANCH naming pattern_
++
+--
+The name of an <<INT-BRANCH>>
+MUST follow the `int/x.y.z` pattern,
+where `x.y.z` is the next <<SEMVER>> version
+to be <<VERSION-RELEASE>>d.
+--
++
+* *Version:* 0.1
+* *Actors:*
+** <<INTEGRATOR>>
+
+[#int-branch-naming-example, example]
+.Integration branch name example
+====
+`int/0.1.0`
+====
+
+
+[#release-branch-section]
+==== Release branch (<<RELEASE-BRANCH>>)
+
+[#RELEASE-BRANCH-NAMING, reftext="RELEASE-BRANCH-NAMING", .req]
+RELEASE-BRANCH-NAMING:: _RELEASE-BRANCH naming pattern_
++
+--
+The name of a <<RELEASE-BRANCH>>
+MUST follow the `x.y` pattern,
+where `x` and `y` are the _MAJOR_ and _MINOR_ parts
+of the <<SEMVER>> version of the branch.
+--
++
+* *Version:* 0.1
+* *Actors:*
+** <<PUBLISHER>>
+
+[#release-branch-naming-example, example]
+.Release branch name example
+====
+`0.1`
+====
+
+Such branch names make it possible
+to easily point the latest <<SEMVER>> patch
+for a given _MAJOR_._MINOR_ version.
+
+
+[#branch-operations-section]
+=== Branch operations
+
+[#dev-int-sync-section]
+==== Development / integration synchronization (<<DEV-INT-SYNC>>)
+
+[#dev-int-sync-example, example]
+.<<DEV-INT-SYNC>> example
+====
+The following charts demonstrates the typical git graph resulting from a <<DEV-INT-SYNC>> operation.
+
+[{MERMAID}]
+....
+---
+config:
+  theme: "base"
+  gitGraph:
+    mainBranchName: "int/0.1.0"
+---
+gitGraph
+
+commit
+  branch "feature/1/init-git-strategy"
+  commit
+  commit
+checkout "int/0.1.0"
+commit
+  checkout "feature/1/init-git-strategy"
+  merge "int/0.1.0" id: "DEV/INT SYNC FROM int/0.1.0"
+....
+====
+
+[#DEV-INT-SYNC-PROCESS, reftext="DEV-INT-SYNC-PROCESS", .req]
+DEV-INT-SYNC-PROCESS:: _DEV-INT-SYNC process_
++
+--
+On a <<DEV-BRANCH>>,
+the <<DEV-INT-SYNC>> action
+MUST be performed as a <<MERGE>>
+from its base <<INT-BRANCH>> (as of <<DEV-BRANCH-START>>).
+--
++
+* *Version:* 0.1
+* *Actors:*
+** <<DEVELOPER>>
+
+Simple <<MERGE>>s are used
+instead of <<REBASE>>s
+because they avoid modifying the current nodes
+of the <<DEV-BRANCH>>.
+
+As a consequence,
+the operation remains compatible
+with `git bisect`
+when something bad happened.
+
+[#DEV-INT-SYNC-COMMIT-MESSAGE, reftext="DEV-INT-SYNC-COMMIT-MESSAGE", .req]
+DEV-INT-SYNC-COMMIT-MESSAGE:: _DEV-INT-SYNC merge commit message_
++
+--
+The message of the <<MERGE>> commit
+created on the <<DEV-BRANCH>>
+by the <<DEV-INT-SYNC>> action
+(as of <<DEV-INT-SYNC-PROCESS>>)
+MUST be `DEV/INT SYNC FROM <int-branch>`.
+--
++
+* *Version:* 0.1
+* *Actors:*
+** <<DEVELOPER>>
+
+Once the <<DEV-DELIVERY>> is done,
+the <<DEV-BRANCH>> can be kept for a while,
+as long as its history may possibly be useful,
+with <<GIT-BISECT>> for instance.
+
+[#DEV-INT-SYNC-FREQUENCY, reftext="DEV-INT-SYNC-FREQUENCY", .req]
+DEV-INT-SYNC-FREQUENCY:: _DEV-INT-SYNC frequency_
++
+--
+A <<DEVELOPER>>
+SHOULD regularly operate <<DEV-INT-SYNC>>s
+of their <<DEV-BRANCH>>
+with the related <<INT-BRANCH>>.
+--
++
+* *Version:* 0.1
+* *Actors:*
+** <<DEVELOPER>>
+
+
+[#dev-delivery-section]
+==== Development delivery (<<DEV-DELIVERY>>)
+
+The aim of the <<DEV-DELIVERY>> process
+is to keep the ability to delete the <<DEV-BRANCH>>es
+even though they have been merged.
+
+This is impossible with a plain <<MERGE>>:
+the merge commit takes the last commit of the branch as an ancestor,
+so the thread of commits of the branch
+(or of the former branch, even once the branch is pruned)
+cannot be deleted anymore.
+
+Nevertheless,
+using a simple <<SQUASH-MERGE>>
+(without deleting the <<DEV-BRANCH>>)
+would do part of the job,
+but would not track in the git history
+that the <<DEV-BRANCH>> has actually been delivered into its base <<INT-BRANCH>>.
+
+[#dev-delivery-example, example]
+.<<DEV-DELIVERY>> example
+====
+The following charts demonstrates the typical git graph resulting from a <<DEV-DELIVERY>> operation.
+
+[{MERMAID}]
+....
+---
+config:
+  theme: "base"
+  gitGraph:
+    mainBranchName: "int/0.1.0"
+---
+gitGraph
+
+commit
+  branch "feature/1/init-git-strategy"
+  commit
+  commit
+  commit id: "Dev-delivery: ready" type: HIGHLIGHT
+checkout "int/0.1.0"
+commit id: "squash commit" type: HIGHLIGHT
+  checkout "feature/1/init-git-strategy"
+  merge "int/0.1.0" id: "DELIVERED INTO int/0.1.0"
+....
+====
+
+First of all,
+the <<DEVELOPER>>
+prepares the <<DEV-BRANCH>>
+for the <<DEV-DELIVERY>>.
+
+[#DEV-DELIVERY-PREPARE, reftext="DEV-DELIVERY-PREPARE", .req]
+DEV-DELIVERY-PREPARE:: _DEV-DELIVERY preparation_
++
+--
+In order to be able to proceed
+with a <<DEV-DELIVERY>>,
+beforehand,
+the <<DEVELOPER>> MUST:
+
+* sum up in the <<CHANGELOG>>
+  the changes of the <<DEV-BRANCH>>
+  compared with the <<INT-BRANCH>>;
+* ensure the <<DEV-BRANCH>> is a direct descendant
+  of the base <<INT-BRANCH>>;
+** If not, the <<DEVELOPER>> MUST proceed with a <<DEV-INT-SYNC>> operation.
+* push a final <<DEV-DELIVERY-READY-COMMIT>> on the <<DEV-BRANCH>>.
+--
++
+* *Version:* 0.1
+* *Actors:*
+** <<DEVELOPER>>
+
+Summing up the changes directly in the <<CHANGELOG>> file
+reduces the amount of information to write in commit messages.
+
+[#DEV-DELIVERY-READY-COMMIT, reftext="DEV-DELIVERY-READY-COMMIT", .req]
+DEV-DELIVERY-READY-COMMIT:: _DEV-DELIVERY ready commit_
++
+--
+The <<DEVELOPER>> MUST announce
+the <<DEV-BRANCH>> is ready for the <<DEV-DELIVERY>>
+with a final commit.
+
+The message of this final commit
+MUST follow the <<CONVENTIONAL-COMMITS>> convention,
+with a "Dev-delivery: ready" _footer_.
+--
++
+* *Version:* 0.1
+* *Actors:*
+** <<DEVELOPER>>
+
+The goal of using the <<CONVENTIONAL-COMMITS>> convention
+is to provide a commit message of good quality
+that the <<INTEGRATOR>> will be able to reuse
+as the <<DEV-DELIVERY-SQUASH-COMMIT>> message
+on the <<INT-BRANCH>>.
+
+Then, the <<INTEGRATOR>> proceeds
+with the effective <<DEV-DELIVERY>> operation.
+
+[#DEV-DELIVERY-PROCESS, reftext="DEV-DELIVERY-PROCESS", .req]
+DEV-DELIVERY-PROCESS:: _DEV-DELIVERY process_
++
+--
+The <<DEV-DELIVERY>> action
+MUST be performed as follows:
+
+. a <<SQUASH-MERGE>> of the <<DEV-BRANCH>>
+  into the <<INT-BRANCH>>;
+. a <<MERGE>> back
+  from the <<INT-BRANCH>> to the <<DEV-BRANCH>>.
+--
++
+* *Version:* 0.1
+* *Actors:*
+** <<INTEGRATOR>>
+
+<<SQUASH-MERGE>>s avoid creating a dependency
+between the <<DEV-BRANCH>> and the <<INT-BRANCH>>.
+
+[#DEV-DELIVERY-SQUASH-COMMIT, reftext="DEV-DELIVERY-SQUASH-COMMIT", .req]
+DEV-DELIVERY-SQUASH-COMMIT:: _DEV-DELIVERY squash commit_
++
+--
+The message of the <<SQUASH-MERGE>> commit
+created on the <<INT-BRANCH>>
+by the <<DEV-DELIVERY>> action
+(as of <<DEV-DELIVERY-PROCESS>>)
+SHOULD reuse the final <<DEV-DELIVERY-READY-COMMIT>> message,
+without the "Dev-delivery: ready" _footer_.
+
+Whatever, the message of this commit
+MUST follow the <<CONVENTIONAL-COMMITS>> convention.
+--
++
+* *Version:* 0.1
+* *Actors:*
+** <<INTEGRATOR>>
+
+The final <<MERGE>> back
+tracks the <<DEV-DELIVERY>> operation
+between the <<DEV-BRANCH>> and the <<INT-BRANCH>>
+in the git graph.
+
+[#DEV-DELIVERY-MERGE-BACK-COMMIT, reftext="DEV-DELIVERY-MERGE-BACK-COMMIT", .req]
+DEV-DELIVERY-MERGE-BACK-COMMIT:: _DEV-DELIVERY merge back commit_
++
+--
+The message of the <<MERGE>> back commit
+created on the <<DEV-BRANCH>>
+by the <<DEV-DELIVERY>> action
+(as of <<DEV-DELIVERY-PROCESS>>)
+MUST be "DELIVERED INTO <int-branch>"
+
+with:
+
+int-branch::
+    Name of the destination <<INT-BRANCH>>
+    of the <<DEV-DELIVERY>> operation.
+--
++
+* *Version:* 0.1
+* *Actors:*
+** <<INTEGRATOR>>
+
+
+[#tags-section]
+=== Tags
+
+[#SEMVER-TAG-NAMING, reftext="SEMVER-TAG-NAMING", .req]
+SEMVER-TAG-NAMING:: _SemVer tag naming pattern_
++
+--
+The name of the <<SEMVER>> tags
+MUST follow the `x.y.z` pattern:
+where `x`, `y` and `z` are the _MAJOR_, _MINOR_ and _PATCH_ parts
+of the <<SEMVER>> version.
+--
+
+
+[#multi-topic-repository-section]
+=== Multi-topic repository
+
+In case several <<TOPIC>>s
+are hosted in the same repository,
+the following requirements
+ensure the different <<TOPIC>>s
+can share the common space
+without conflicts.
+
+[#FS-TOPIC-ISOLATION, reftext="FS-TOPIC-ISOLATION", .req]
+FS-TOPIC-ISOLATION:: _Filesystem topic isolation_
++
+--
+When a git repository hosts several <<TOPIC>>s,
+each <<TOPIC>> MUST save its files within a separate directory.
+
+This directory is considered as the root directory
+for the <<TOPIC>>.
+
+This requirement amends:
+
+* <<CHANGELOG-LOCATION>>
+--
+
+[#fs-topic-isolation-example, example]
+.Filesystem topic isolation examples
+====
+* <<CHANGELOG>>: `git/CHANGELOG.adoc`
+====
+
+[#GIT-TOPIC-ISOLATION, reftext="GIT-TOPIC-ISOLATION", .req]
+GIT-TOPIC-ISOLATION:: _Git topic isolation_
++
+--
+When a git repository hosts several <<TOPIC>>s,
+the following git item names:
+
+* <<DEV-BRANCH>>es
+* <<INT-BRANCH>>es
+* <<RELEASE-BRANCH>>es
+* <<SEMVER>> tags
+
+MUST be prefixed with `<topic>/`,
+where `<topic>` is the topic of the work.
+
+This requirement amends:
+
+* <<DEV-BRANCH-NAMING>>
+* <<INT-BRANCH-NAMING>>
+* <<RELEASE-BRANCH-NAMING>>
+* <<SEMVER-TAG-NAMING>>
+--
++
+* *Version:* 0.1
+* *Actors:*
+** <<DEVELOPER>>
+** <<INTEGRATOR>>
+** <<PUBLISHER>>
+
+[#git-topic-isolation-example, example]
+.Git topic isolation examples
+====
+* <<DEV-BRANCH>>: `git/feature/1/init-git-strategy`
+* <<INT-BRANCH>>: `git/int/0.1.0`
+* <<RELEASE-BRANCH>>: `git/0.1`
+* <<SEMVER>> tag: `git/0.1.0`
+====
+
+
+[#maintenance-section]
+=== Repository maintenance
+
+After a certain amount of time,
+the <<MAINTAINER>> may decide
+to clear old branches.
+
+[#DEV-BRANCH-PRUNING, reftext="DEV-BRANCH-PRUNING", .req]
+DEV-BRANCH-PRUNING:: _DEV-BRANCH pruning_
++
+--
+A <<DEV-BRANCH>>
+MAY be pruned,
+when decided by the <<MAINTAINER>>.
+--
++
+* *Version:* 0.1
+* *Actors:*
+** <<MAINTAINER>>
+
+[#INT-BRANCH-PRUNING, reftext="INT-BRANCH-PRUNING", .req]
+INT-BRANCH-PRUNING:: _INT-BRANCH pruning_
++
+--
+An <<INT-BRANCH>>
+MAY be pruned,
+when decided by the <<MAINTAINER>>.
+--
++
+* *Version:* 0.1
+* *Actors:*
+** <<MAINTAINER>>
+
+
+[#references-section]
+[appendix]
+== References
+
+[#ASCIIREQ, reftext="ASCIIREQ", .req-ref]
+ASCIIREQ:: _AsciiReq specification_
++
+--
+Specification of the AsciiReq format,
+based upon link:https://asciidoc.org/[AsciiDoc],
+used to write this document.
+
+See https://github.com/AsciiReq/specification.
+--
+
+[#CONVENTIONAL-BRANCH, reftext="CONVENTIONAL-BRANCH", .req-ref]
+CONVENTIONAL-BRANCH:: _Conventional Branch 1.1.0_
++
+--
+See https://conventionalbranch.org/.
+--
+
+[#CONVENTIONAL-COMMITS, reftext="CONVENTIONAL-COMMITS", .req-ref]
+CONVENTIONAL-COMMITS:: _Conventional Commits 1.0.0_
++
+--
+See https://www.conventionalcommits.org/.
+
+The specification is licensed under
+https://creativecommons.org/licenses/by/3.0/[CC BY 3.0].
+--
+
+[#GIT, reftext="GIT", .req-ref]
+GIT:: _Git SCM_
++
+--
+See https://git-scm.com/.
+--
+
+[#GIT-BISECT, reftext="GIT-BISECT", .req-ref]
+GIT-BISECT:: _``git bisect`` documentation_
++
+--
+See https://git-scm.com/docs/git-bisect.
+--
+
+[#GIT-MERGE, reftext="GIT-MERGE", .req-ref]
+GIT-MERGE:: _``git merge`` documentation_
++
+--
+See https://git-scm.com/docs/git-merge.
+--
+
+[#GIT-REBASE, reftext="GIT-REBASE", .req-ref]
+GIT-REBASE:: _``git rebase`` documentation_
++
+--
+See https://git-scm.com/docs/git-rebase.
+--
+
+[#GITHUB, reftext="GITHUB", .req-ref]
+GITHUB:: _GitHub_
++
+--
+See https://github.com/.
+--
+
+[#KEBAB-CASE, reftext="KEBAB-CASE", .req-ref]
+KEBAB-CASE:: _Kebab case_
++
+--
+Letter case in which words are written in lowercase
+and separated by hyphens,
+e.g. `init-git-strategy`.
+
+See https://en.wikipedia.org/wiki/Letter_case#Kebab_case.
+--
+
+[#RFC-2119, reftext="RFC-2119", .req-ref]
+RFC-2119:: _RFC-2119_
++
+--
+RFC 2119: BCP 14: Key words for use in RFCs to Indicate Requirement Levels
+
+See https://www.rfc-editor.org/info/rfc2119/.
+--
+
+[#RFC-8174, reftext="RFC-8174", .req-ref]
+RFC-8174:: _RFC-8174_
++
+--
+RFC 8174: BCP 14: Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words
+
+See https://www.rfc-editor.org/info/rfc8174/.
+--
+
+[#SEMVER, reftext="SEMVER", .req-ref]
+SEMVER:: _Semantic Versioning 2.0.0_
++
+--
+See https://semver.org/spec/v2.0.0.html.
+--
+
+
+[#tables-section]
+[appendix]
+== Tables
+
+[#tables-requirements-section]
+=== Requirements
+
+[cols="1,3,1,2"]
+|===
+4+h|Requirement
+
+h|Identifier
+h|Title
+h|Version
+h|Actors
+
+|<<INT-BRANCH-NAMING>>
+|_INT-BRANCH naming pattern_
+|0.1
+a|
+* <<INTEGRATOR>>
+
+|<<RELEASE-BRANCH-NAMING>>
+|_RELEASE-BRANCH naming pattern_
+|0.1
+a|
+* <<INTEGRATOR>>
+
+|<<GIT-TOPIC-ISOLATION>>
+|_Topic prefix_
+|0.1
+a|
+* <<DEVELOPER>>
+
+|<<DEV-BRANCH-START>>
+|_DEV-BRANCH start_
+|0.1
+a|
+* <<DEVELOPER>>
+
+|<<DEV-BRANCH-NAMING>>
+|_DEV-BRANCH naming pattern_
+|0.1
+a|
+* <<DEVELOPER>>
+
+|<<DEV-BRANCH-TYPE>>
+|_DEV-BRANCH name types_
+|0.1
+a|
+* <<DEVELOPER>>
+
+|<<DEV-INT-SYNC-FREQUENCY>>
+|_DEV-INT-SYNC frequency_
+|0.1
+a|
+* <<DEVELOPER>>
+
+|<<DEV-INT-SYNC-PROCESS>>
+|_DEV-INT-SYNC process_
+|0.1
+a|
+* <<DEVELOPER>>
+
+|<<DEV-INT-SYNC-COMMIT-MESSAGE>>
+|_DEV-INT-SYNC merge commit message_
+|0.1
+a|
+* <<DEVELOPER>>
+
+|<<DEV-DELIVERY-PROCESS>>
+|_DEV-DELIVERY process_
+|0.1
+a|
+* <<DEVELOPER>>
+
+|<<DEV-DELIVERY-COMMIT>>
+|_DEV-DELIVERY squash commit message_
+|0.1
+a|
+* <<DEVELOPER>>
+
+|<<DEV-DELIVERY-PREPARE>>
+|_DEV-DELIVERY preparation_
+|0.1
+a|
+* <<DEVELOPER>>
+
+|<<DEV-BRANCH-PRUNING>>
+|_DEV-BRANCH pruning_
+|0.1
+a|
+* <<INTEGRATOR>>
+|===
