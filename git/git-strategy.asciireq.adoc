@@ -584,14 +584,21 @@ with the related <<INT-BRANCH>>.
 ==== Development delivery (<<DEV-DELIVERY>>)
 
 The aim of the <<DEV-DELIVERY>> process
-is to reproduce the ability of Clearcase branches,
-which could be deleted even though they were merged.
+is to keep the ability to delete the <<DEV-BRANCH>>es
+even though they have been merged.
 
 This is impossible with a plain <<MERGE>>:
 the merge commit takes the last commit of the branch as an ancestor,
 so the thread of commits of the branch
 (or of the former branch, even once the branch is pruned)
 cannot be deleted anymore.
+
+Nevertheless,
+using a simple <<SQUASH-MERGE>>
+(without deleting the <<DEV-BRANCH>>)
+would do part of the job,
+but would not track in the git history
+that the <<DEV-BRANCH>> has actually been delivered into its base <<INT-BRANCH>>.
 
 [#dev-delivery-example, example]
 .<<DEV-DELIVERY>> example
@@ -694,8 +701,7 @@ MUST be performed as follows:
 ** <<INTEGRATOR>>
 
 <<SQUASH-MERGE>>s avoid creating a dependency
-between the <<DEV-BRANCH>> and the <<INT-BRANCH>>,
-which makes it possible to prune the <<DEV-BRANCH>> later.
+between the <<DEV-BRANCH>> and the <<INT-BRANCH>>.
 
 [#DEV-DELIVERY-SQUASH-COMMIT, reftext="DEV-DELIVERY-SQUASH-COMMIT", .req]
 DEV-DELIVERY-SQUASH-COMMIT:: _DEV-DELIVERY squash commit_
