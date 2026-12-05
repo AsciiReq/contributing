@@ -1,0 +1,26 @@
+= Contributing to AsciiReq
+// SPDX-License-Identifier: CC-BY-4.0
+
+Contribution rules for AsciiReq projects.
+
+== Licenses
+
+=== Documentation
+
+link:https://github.com/AsciiReq[AsciiReq] © 2026
+by link:https://github.com/alxroyer[alxroyer]
+is licensed under link:https://creativecommons.org/licenses/by/4.0/[CC BY 4.0].
+
+The full license text is available in
+link:CC-BY-4.0.txt[CC-BY-4.0.txt].
+
+
+=== Software
+
+Copyright (c) 2026 link:https://github.com/alxroyer[alxroyer].
+
+The software is licensed under the
+link:https://opensource.org/license/mit[MIT License].
+
+The full license text is available in
+link:MIT.txt[MIT.txt].

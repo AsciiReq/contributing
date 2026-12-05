@@ -1,0 +1,15 @@
+= Licensing changelog
+:toc:
+
+
+== 2026-12-05
+
+Initialization of the licensing topic.
+
+Changes:
+
+* `CC-BY-4.0.txt` and `MIT.txt` added, copied from
+  link:https://github.com/AsciiReq/license[AsciiReq/license]
+  (dual-licensing scheme: CC BY 4.0 for documents, MIT for software).
+* `README.adoc` added with a `Licenses` section referencing both license files.
+* `licensing/CHANGELOG.adoc` added to track changes of the licensing topic.
