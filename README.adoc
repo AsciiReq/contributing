@@ -17,4 +17,10 @@ link:LICENSES/CC-BY-4.0.txt[LICENSES/CC-BY-4.0.txt].
 
 === Software
 
-TODO
+Copyright (c) 2026 link:https://github.com/alxroyer[alxroyer].
+
+The software is licensed under the
+link:https://opensource.org/license/mit[MIT License].
+
+The full license text is available in
+link:LICENSES/MIT.txt[LICENSES/MIT.txt].
