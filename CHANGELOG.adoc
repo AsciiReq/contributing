@@ -4,4 +4,4 @@
 
 == 2026-12-05
 
-Applied link:https://github.com/AsciiReq/license[licensing] 1.0.0.
+Applied link:https://github.com/AsciiReq/licensing[AsciiReq licensing] 1.0.0.
