@@ -12,7 +12,7 @@ by link:https://github.com/alxroyer[alxroyer]
 is licensed under link:https://creativecommons.org/licenses/by/4.0/[CC BY 4.0].
 
 The full license text is available in
-link:licensing/CC-BY-4.0.txt[licensing/CC-BY-4.0.txt].
+link:LICENSES/CC-BY-4.0.txt[LICENSES/CC-BY-4.0.txt].
 
 
 === Software
@@ -23,4 +23,4 @@ The software is licensed under the
 link:https://opensource.org/license/mit[MIT License].
 
 The full license text is available in
-link:licensing/MIT.txt[licensing/MIT.txt].
+link:LICENSES/MIT.txt[LICENSES/MIT.txt].
