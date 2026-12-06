@@ -764,7 +764,7 @@ int-branch::
 
 
 [#review-section]
-=== Review
+=== Reviews
 
 [#CREATE-REVIEW, reftext="CREATE-REVIEW", .req]
 CREATE-REVIEW:: _Review creation_
@@ -779,13 +779,14 @@ and assign <<REVIEWER>>s to it.
 * *Version:* 0.1
 * *Actors:*
 ** <<DEVELOPER>>
+** <<REVIEWER>>
 
 [#CREATE-REMARK, reftext="CREATE-REMARK", .req]
 CREATE-REMARK:: _Remark creation_
 +
 --
 A <<REVIEWER>>
-MUST be able to create remarks
+MAY create remarks
 within a <<REVIEW>>.
 --
 +
@@ -804,8 +805,6 @@ the <<DEVELOPER>> MUST:
 * reply to the remark in the <<REVIEW>>,
   giving the short commit hash
   of the commit intended to fix the remark.
-
-The <<DEVELOPER>> MUST NOT close the remark.
 --
 +
 * *Version:* 0.1
@@ -817,13 +816,15 @@ VERIFY-REMARK:: _Remark verification_
 +
 --
 Once a remark of a <<REVIEW>> is fixed,
-the <<REVIEWER>> MUST verify the fix
-and MAY close the remark.
+the one that SHOULD verify and close the remark
+SHOULD BE the original <<REVIEWER>>.
 --
 +
 * *Version:* 0.1
 * *Actors:*
 ** <<REVIEWER>>
+** <<DEVELOPER>>
+*** The <<DEVELOPER>> SHOULD NOT close the remark himself.
 
 
 [#tags-section]
