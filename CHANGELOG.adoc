@@ -1,0 +1,7 @@
+= Changelog
+:toc:
+
+
+== 2026-12-05
+
+Applied link:https://github.com/AsciiReq/licensing[AsciiReq licensing] 1.0.0.
