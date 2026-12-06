@@ -851,6 +851,71 @@ ensure the different <<TOPIC>>s
 can share the common space
 without conflicts.
 
+[#COMMON-PREFIX, reftext="COMMON-PREFIX", .req]
+COMMON-PREFIX:: _Common topic branch prefix_
++
+--
+The branches of the _common_ <<TOPIC>>
+MUST be prefixed with `common/`.
+--
++
+* *Version:* 0.1
+* *Actors:*
+** <<MAINTAINER>>
+
+[#common-prefix-example, example]
+.Common topic branch prefix examples
+====
+* `common/main`
+* `common/chore/init-licensing`
+====
+
+[#DEFAULT-BRANCH-NAMING, reftext="DEFAULT-BRANCH-NAMING", .req]
+DEFAULT-BRANCH-NAMING:: _Default branch naming_
++
+--
+The <<DEFAULT-BRANCH>>,
+i.e. the main branch of the repository,
+MUST be named `common/main`.
+--
++
+* *Version:* 0.1
+* *Actors:*
+** <<MAINTAINER>>
+
+[#COMMON-MAIN-DEV, reftext="COMMON-MAIN-DEV", .req]
+COMMON-MAIN-DEV:: _DEV-BRANCH and DEV-DELIVERY on common/main_
++
+--
+A <<DEV-BRANCH>>
+MAY start from `common/main`
+(as of <<DEV-BRANCH-START>>),
+and a <<DEV-DELIVERY>>
+MAY be performed into `common/main`
+(as of <<DEV-DELIVERY-PROCESS>>).
+
+This requirement amends:
+
+* <<DEV-BRANCH-START>>
+--
++
+* *Version:* 0.1
+* *Actors:*
+** <<DEVELOPER>>
+
+[#TOPIC-MERGE-FROM-COMMON, reftext="TOPIC-MERGE-FROM-COMMON", .req]
+TOPIC-MERGE-FROM-COMMON:: _Topic merge from common/main_
++
+--
+The branches of a <<TOPIC>>
+MAY be <<MERGE>>d from `common/main`
+(as of <<MERGE>>).
+--
++
+* *Version:* 0.1
+* *Actors:*
+** <<MAINTAINER>>
+
 [#FS-TOPIC-ISOLATION, reftext="FS-TOPIC-ISOLATION", .req]
 FS-TOPIC-ISOLATION:: _Filesystem topic isolation_
 +
@@ -1166,4 +1231,28 @@ a|
 |0.1
 a|
 * <<REVIEWER>>
+
+|<<COMMON-PREFIX>>
+|_Common topic branch prefix_
+|0.1
+a|
+* <<MAINTAINER>>
+
+|<<DEFAULT-BRANCH-NAMING>>
+|_Default branch naming_
+|0.1
+a|
+* <<MAINTAINER>>
+
+|<<COMMON-MAIN-DEV>>
+|_DEV-BRANCH and DEV-DELIVERY on common/main_
+|0.1
+a|
+* <<DEVELOPER>>
+
+|<<TOPIC-MERGE-FROM-COMMON>>
+|_Topic merge from common/main_
+|0.1
+a|
+* <<MAINTAINER>>
 |===
