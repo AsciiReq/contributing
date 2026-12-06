@@ -236,6 +236,14 @@ makes sense when a single git repository
 hosts several _topics_.
 --
 
+[#REVIEW, reftext="REVIEW", .req-data]
+REVIEW:: _Review_
++
+--
+Formal review of a <<DEV-DELIVERY>>,
+in which <<REVIEWER>>s create remarks.
+--
+
 [#actions-section]
 === Actions
 
@@ -755,6 +763,69 @@ int-branch::
 ** <<INTEGRATOR>>
 
 
+[#review-section]
+=== Review
+
+[#CREATE-REVIEW, reftext="CREATE-REVIEW", .req]
+CREATE-REVIEW:: _Review creation_
++
+--
+Prior to a <<DEV-DELIVERY>>,
+the <<DEVELOPER>>
+SHOULD create a <<REVIEW>>
+and assign <<REVIEWER>>s to it.
+--
++
+* *Version:* 0.1
+* *Actors:*
+** <<DEVELOPER>>
+
+[#CREATE-REMARK, reftext="CREATE-REMARK", .req]
+CREATE-REMARK:: _Remark creation_
++
+--
+A <<REVIEWER>>
+MUST be able to create remarks
+within a <<REVIEW>>.
+--
++
+* *Version:* 0.1
+* *Actors:*
+** <<REVIEWER>>
+
+[#FIX-REMARK, reftext="FIX-REMARK", .req]
+FIX-REMARK:: _Remark fix_
++
+--
+To fix a remark of a <<REVIEW>>,
+the <<DEVELOPER>> MUST:
+
+* fix the remark with a dedicated commit;
+* reply to the remark in the <<REVIEW>>,
+  giving the short commit hash
+  of the commit intended to fix the remark.
+
+The <<DEVELOPER>> MUST NOT close the remark.
+--
++
+* *Version:* 0.1
+* *Actors:*
+** <<DEVELOPER>>
+
+[#VERIFY-REMARK, reftext="VERIFY-REMARK", .req]
+VERIFY-REMARK:: _Remark verification_
++
+--
+Once a remark of a <<REVIEW>> is fixed,
+the <<REVIEWER>> MUST verify the fix
+and MAY close the remark.
+--
++
+* *Version:* 0.1
+* *Actors:*
+** <<REVIEWER>>
+
+
 [#tags-section]
 === Tags
 
@@ -1070,4 +1141,28 @@ a|
 |0.1
 a|
 * <<INTEGRATOR>>
+
+|<<CREATE-REVIEW>>
+|_Review creation_
+|0.1
+a|
+* <<DEVELOPER>>
+
+|<<CREATE-REMARK>>
+|_Remark creation_
+|0.1
+a|
+* <<REVIEWER>>
+
+|<<FIX-REMARK>>
+|_Remark fix_
+|0.1
+a|
+* <<DEVELOPER>>
+
+|<<VERIFY-REMARK>>
+|_Remark verification_
+|0.1
+a|
+* <<REVIEWER>>
 |===
