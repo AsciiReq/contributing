@@ -258,12 +258,24 @@ in this section.
 The following actions are defined by the git strategy
 of the AsciiReq projects.
 
+[#SYNC, reftext="SYNC", .req-data]
+SYNC:: _Synchronization_
++
+--
+Synchronization of a branch with another branch.
+
+<<DEV-INT-SYNC>> is a specific <<SYNC>> action,
+as well as future synchronizations
+for the _common_ <<TOPIC>>.
+--
+
 [#DEV-INT-SYNC, reftext="DEV-INT-SYNC", .req-data]
 DEV-INT-SYNC:: _Development / integration synchronization_
 +
 --
 Synchronization of a <<DEV-BRANCH>>
-with its <<INT-BRANCH>>.
+with its <<INT-BRANCH>>
+(a <<SYNC>>).
 --
 
 [#DELIVERY, reftext="DELIVERY", .req-data]
@@ -550,29 +562,48 @@ commit
 ....
 ====
 
-[#DEV-INT-SYNC-PROCESS, reftext="DEV-INT-SYNC-PROCESS", .req]
-DEV-INT-SYNC-PROCESS:: _DEV-INT-SYNC process_
+[#SYNC-PROCESS, reftext="SYNC-PROCESS", .req]
+SYNC-PROCESS:: _SYNC process_
 +
 --
-On a <<DEV-BRANCH>>,
-the <<DEV-INT-SYNC>> action
+A <<SYNC>> action
 MUST be performed as a <<MERGE>>
-from its base <<INT-BRANCH>> (as of <<DEV-BRANCH-START>>).
+from the reference branch
+into the synchronized branch.
+
+Simple <<MERGE>>s are used
+instead of <<REBASE>>s
+because they avoid modifying the current nodes
+of the synchronized branch.
+
+As a consequence,
+the operation remains compatible
+with `git bisect`
+when something bad happened.
 --
 +
 * *Version:* 0.1
 * *Actors:*
 ** <<DEVELOPER>>
 
-Simple <<MERGE>>s are used
-instead of <<REBASE>>s
-because they avoid modifying the current nodes
-of the <<DEV-BRANCH>>.
+[#DEV-INT-SYNC-PROCESS, reftext="DEV-INT-SYNC-PROCESS", .req]
+DEV-INT-SYNC-PROCESS:: _DEV-INT-SYNC process_
++
+--
+The <<DEV-INT-SYNC>> action
+MUST be performed as a <<SYNC>>
+(as of <<SYNC-PROCESS>>),
+from its base <<INT-BRANCH>> (as of <<DEV-BRANCH-START>>)
+into the <<DEV-BRANCH>>.
 
-As a consequence,
-the operation remains compatible
-with `git bisect`
-when something bad happened.
+This requirement amends:
+
+* <<SYNC-PROCESS>>
+--
++
+* *Version:* 0.1
+* *Actors:*
+** <<DEVELOPER>>
 
 [#DEV-INT-SYNC-COMMIT-MESSAGE, reftext="DEV-INT-SYNC-COMMIT-MESSAGE", .req]
 DEV-INT-SYNC-COMMIT-MESSAGE:: _DEV-INT-SYNC merge commit message_
@@ -1203,6 +1234,12 @@ a|
 
 |<<DEV-INT-SYNC-FREQUENCY>>
 |_DEV-INT-SYNC frequency_
+|0.1
+a|
+* <<DEVELOPER>>
+
+|<<SYNC-PROCESS>>
+|_SYNC process_
 |0.1
 a|
 * <<DEVELOPER>>
