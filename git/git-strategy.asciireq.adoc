@@ -1,4 +1,5 @@
 = AsciiReq git strategy
+// SPDX-License-Identifier: CC-BY-4.0
 :asciireq-version: https://github.com/AsciiReq/specification/blob/0.1/asciireq-specification.adoc
 :revnumber: 0.1.0
 :revdate: TODO
@@ -43,8 +44,13 @@ https://github.com/AsciiReq/contributing/blob/{revnumber}/git-strategy.asciireq.
 [#license-section]
 === License
 
-TODO: define the license of this document
-(see AsciiReq/specification#22).
+AsciiReq © 2026
+by link:https://github.com/alxroyer[alxroyer]
+is licensed under
+link:https://creativecommons.org/licenses/by/4.0/[CC BY 4.0].
+
+The full license text is available in
+link:../LICENSES/CC-BY-4.0.txt[LICENSES/CC-BY-4.0.txt].
 
 
 [#purpose-section]
