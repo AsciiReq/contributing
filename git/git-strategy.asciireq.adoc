@@ -266,12 +266,26 @@ Synchronization of a <<DEV-BRANCH>>
 with its <<INT-BRANCH>>.
 --
 
+[#DELIVERY, reftext="DELIVERY", .req-data]
+DELIVERY:: _Delivery_
++
+--
+Delivery of a branch into another branch.
+
+<<DEV-DELIVERY>> and <<VERSION-RELEASE>>
+are specific <<DELIVERY>> actions,
+as well as future deliveries
+for the _common_ <<TOPIC>>
+or the <<DEFAULT-BRANCH>>.
+--
+
 [#DEV-DELIVERY, reftext="DEV-DELIVERY", .req-data]
 DEV-DELIVERY:: _Development delivery_
 +
 --
 Delivery of a <<DEV-BRANCH>>
-into an <<INT-BRANCH>>.
+into an <<INT-BRANCH>>
+(a <<DELIVERY>>).
 --
 
 [#VERSION-RELEASE, reftext="VERSION-RELEASE", .req-data]
@@ -279,7 +293,8 @@ VERSION-RELEASE:: _Version release_
 +
 --
 Delivery of an <<INT-BRANCH>>
-into its <<RELEASE-BRANCH>>.
+into its <<RELEASE-BRANCH>>
+(a <<DELIVERY>>).
 --
 
 Let's identify formal actions
@@ -697,25 +712,45 @@ on the <<INT-BRANCH>>.
 Then, the <<INTEGRATOR>> proceeds
 with the effective <<DEV-DELIVERY>> operation.
 
-[#DEV-DELIVERY-PROCESS, reftext="DEV-DELIVERY-PROCESS", .req]
-DEV-DELIVERY-PROCESS:: _DEV-DELIVERY process_
+[#DELIVERY-PROCESS, reftext="DELIVERY-PROCESS", .req]
+DELIVERY-PROCESS:: _DELIVERY process_
 +
 --
-The <<DEV-DELIVERY>> action
+A <<DELIVERY>> action
 MUST be performed as follows:
 
-. a <<SQUASH-MERGE>> of the <<DEV-BRANCH>>
-  into the <<INT-BRANCH>>;
+. a <<SQUASH-MERGE>> of the source branch
+  into the destination branch;
 . a <<MERGE>> back
-  from the <<INT-BRANCH>> to the <<DEV-BRANCH>>.
+  from the destination branch to the source branch,
+  with a `DELIVERED INTO <destination-branch>` commit message.
+
+<<SQUASH-MERGE>>s avoid creating a dependency
+between the source and destination branches.
 --
 +
 * *Version:* 0.1
 * *Actors:*
 ** <<INTEGRATOR>>
 
-<<SQUASH-MERGE>>s avoid creating a dependency
-between the <<DEV-BRANCH>> and the <<INT-BRANCH>>.
+[#DEV-DELIVERY-PROCESS, reftext="DEV-DELIVERY-PROCESS", .req]
+DEV-DELIVERY-PROCESS:: _DEV-DELIVERY process_
++
+--
+The <<DEV-DELIVERY>> action
+MUST be performed as a <<DELIVERY>>
+(as of <<DELIVERY-PROCESS>>),
+from the <<DEV-BRANCH>>
+into its base <<INT-BRANCH>>.
+
+This requirement amends:
+
+* <<DELIVERY-PROCESS>>
+--
++
+* *Version:* 0.1
+* *Actors:*
+** <<INTEGRATOR>>
 
 [#DEV-DELIVERY-SQUASH-COMMIT, reftext="DEV-DELIVERY-SQUASH-COMMIT", .req]
 DEV-DELIVERY-SQUASH-COMMIT:: _DEV-DELIVERY squash commit_
@@ -1183,6 +1218,12 @@ a|
 |0.1
 a|
 * <<DEVELOPER>>
+
+|<<DELIVERY-PROCESS>>
+|_DELIVERY process_
+|0.1
+a|
+* <<INTEGRATOR>>
 
 |<<DEV-DELIVERY-PROCESS>>
 |_DEV-DELIVERY process_
