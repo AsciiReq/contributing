@@ -258,24 +258,12 @@ in this section.
 The following actions are defined by the git strategy
 of the AsciiReq projects.
 
-[#SYNC, reftext="SYNC", .req-data]
-SYNC:: _Synchronization_
-+
---
-Synchronization of a branch with another branch.
-
-<<DEV-INT-SYNC>> is a specific <<SYNC>> action,
-as well as future synchronizations
-for the _common_ <<TOPIC>>.
---
-
 [#DEV-INT-SYNC, reftext="DEV-INT-SYNC", .req-data]
 DEV-INT-SYNC:: _Development / integration synchronization_
 +
 --
-Synchronization of a <<DEV-BRANCH>>
-with its <<INT-BRANCH>>
-(a <<SYNC>>).
+<<SYNC>> of a <<DEV-BRANCH>>
+with its reference <<INT-BRANCH>>.
 --
 
 [#DELIVERY, reftext="DELIVERY", .req-data]
@@ -337,6 +325,46 @@ SQUASH-MERGE:: _Squash-merge_
 `git merge --squash` operation.
 
 See <<GIT-MERGE>>, `--squash` option.
+--
+
+
+[#generic-definitions-section]
+=== Generic action definitions
+
+This section defines additional definitions
+for generic actions.
+
+These definitions don't really have a reality,
+and need to be instantiated with actual definitions
+in the sections before.
+
+That's the reason why they are defined
+in a separate section.
+
+[#PARENT-BRANCH, reftext="PARENT-BRANCH", .req-data]
+PARENT-BRANCH:: _Parent branch_
++
+--
+Parent branch
+of a <<CHILD-BRANCH>>.
+--
+
+[#CHILD-BRANCH, reftext="CHILD-BRANCH", .req-data]
+CHILD-BRANCH:: _Child branch_
++
+--
+Child branch
+of a <<PARENT-BRANCH>>.
+--
+
+[#SYNC, reftext="SYNC", .req-data]
+SYNC:: _Generic branch synchronization_
++
+--
+Generic action
+for the synchronization
+of a <<CHILD-BRANCH>>
+with its <<PARENT-BRANCH>>.
 --
 
 
@@ -417,7 +445,7 @@ DEV-BRANCH-START:: _DEV-BRANCH start_
 +
 --
 A <<DEV-BRANCH>>
-MUST start from a base <<INT-BRANCH>>.
+MUST start from an <<INT-BRANCH>> as its <<PARENT-BRANCH>>.
 --
 +
 * *Version:* 0.1
@@ -530,16 +558,33 @@ to easily point the latest <<SEMVER>> patch
 for a given _MAJOR_._MINOR_ version.
 
 
-[#branch-operations-section]
-=== Branch operations
+[#sync-section]
+==== Branch synchronizations
 
-[#dev-int-sync-section]
-==== Development / integration synchronization (<<DEV-INT-SYNC>>)
+It is common in software development industry
+that developers use <<REBASE>>s
+for synchronizing their <<DEV-BRANCH>>
+with the <<INT-BRANCH>>.
+
+But doing so does not guarantee that the <<REBASE>>d commits
+are still functional.
+
+Even though,
+when something goes wrong later
+without obvious reason,
+<<GIT-BISECT>> may not help anymore
+since the history has been rewritten.
+
+That's the reason why
+this git strategy recommends
+<<MERGE>>s instead of <<REBASE>>s
+for branch synchronizations.
 
 [#dev-int-sync-example, example]
-.<<DEV-INT-SYNC>> example
+.<<DEV-INT-SYNC>> commit graph example
 ====
-The following charts demonstrates the typical git graph resulting from a <<DEV-INT-SYNC>> operation.
+The following charts demonstrates the typical commit graph
+resulting from a <<DEV-INT-SYNC>> operation.
 
 [{MERMAID}]
 ....
@@ -558,9 +603,12 @@ commit
 checkout "int/0.1.0"
 commit
   checkout "feature/1/init-git-strategy"
-  merge "int/0.1.0" id: "DEV/INT SYNC FROM int/0.1.0"
+  merge "int/0.1.0" id: "SYNCED FROM int/0.1.0"
 ....
 ====
+
+Branch synchronizations are defined
+with the generic <<SYNC>> operation.
 
 [#SYNC-PROCESS, reftext="SYNC-PROCESS", .req]
 SYNC-PROCESS:: _SYNC process_
@@ -568,62 +616,56 @@ SYNC-PROCESS:: _SYNC process_
 --
 A <<SYNC>> action
 MUST be performed as a <<MERGE>>
-from the reference branch
-into the synchronized branch.
-
-Simple <<MERGE>>s are used
-instead of <<REBASE>>s
-because they avoid modifying the current nodes
-of the synchronized branch.
-
-As a consequence,
-the operation remains compatible
-with `git bisect`
-when something bad happened.
+from the <<PARENT-BRANCH>>
+into the <<CHILD-BRANCH>>.
 --
 +
 * *Version:* 0.1
 * *Actors:*
 ** <<DEVELOPER>>
+
+[#SYNC-COMMIT-MESSAGE, reftext="SYNC-COMMIT-MESSAGE", .req]
+SYNC-COMMIT-MESSAGE:: _SYNC merge commit message_
++
+--
+The message of the <<MERGE>> commit
+created on the <<CHILD-BRANCH>>
+by the <<SYNC>> action
+MUST be "SYNCED FROM <parent-branch>",
+
+with:
+
+parent-branch::
+    Name of the <<PARENT-BRANCH>>.
+--
++
+* *Version:* 0.1
+* *Actors:*
+** <<DEVELOPER>>
+
+The following requirements
+map the generic <<SYNC>> action
+with the actual ones.
 
 [#DEV-INT-SYNC-PROCESS, reftext="DEV-INT-SYNC-PROCESS", .req]
 DEV-INT-SYNC-PROCESS:: _DEV-INT-SYNC process_
 +
 --
 The <<DEV-INT-SYNC>> action
-MUST be performed as a <<SYNC>>
-(as of <<SYNC-PROCESS>>),
-from its base <<INT-BRANCH>> (as of <<DEV-BRANCH-START>>)
-into the <<DEV-BRANCH>>.
-
-This requirement amends:
-
-* <<SYNC-PROCESS>>
+MUST be performed
+by the <<DEVELOPER>>
+as a <<SYNC>>,
+from its reference <<INT-BRANCH>> (<<PARENT-BRANCH>>)
+into the <<DEV-BRANCH>> (<<CHILD-BRANCH>>).
 --
 +
 * *Version:* 0.1
 * *Actors:*
 ** <<DEVELOPER>>
 
-[#DEV-INT-SYNC-COMMIT-MESSAGE, reftext="DEV-INT-SYNC-COMMIT-MESSAGE", .req]
-DEV-INT-SYNC-COMMIT-MESSAGE:: _DEV-INT-SYNC merge commit message_
-+
---
-The message of the <<MERGE>> commit
-created on the <<DEV-BRANCH>>
-by the <<DEV-INT-SYNC>> action
-(as of <<DEV-INT-SYNC-PROCESS>>)
-MUST be `DEV/INT SYNC FROM <int-branch>`.
---
-+
-* *Version:* 0.1
-* *Actors:*
-** <<DEVELOPER>>
-
-Once the <<DEV-DELIVERY>> is done,
-the <<DEV-BRANCH>> can be kept for a while,
-as long as its history may possibly be useful,
-with <<GIT-BISECT>> for instance.
+The following requirement
+intends to avoid complex merges
+in case of long living <<DEV-BRANCH>>es.
 
 [#DEV-INT-SYNC-FREQUENCY, reftext="DEV-INT-SYNC-FREQUENCY", .req]
 DEV-INT-SYNC-FREQUENCY:: _DEV-INT-SYNC frequency_
@@ -658,7 +700,8 @@ using a simple <<SQUASH-MERGE>>
 (without deleting the <<DEV-BRANCH>>)
 would do part of the job,
 but would not track in the git history
-that the <<DEV-BRANCH>> has actually been delivered into its base <<INT-BRANCH>>.
+that the <<DEV-BRANCH>> has actually been delivered
+into its reference <<INT-BRANCH>>.
 
 [#dev-delivery-example, example]
 .<<DEV-DELIVERY>> example
@@ -753,8 +796,7 @@ MUST be performed as follows:
 . a <<SQUASH-MERGE>> of the source branch
   into the destination branch;
 . a <<MERGE>> back
-  from the destination branch to the source branch,
-  with a `DELIVERED INTO <destination-branch>` commit message.
+  from the destination branch to the source branch.
 
 <<SQUASH-MERGE>>s avoid creating a dependency
 between the source and destination branches.
@@ -1045,9 +1087,17 @@ This requirement amends:
 [#maintenance-section]
 === Repository maintenance
 
-After a certain amount of time,
+Once a <<DEV-DELIVERY>> is done,
+the <<DEV-BRANCH>> can be kept for a while,
+as long as its history may possibly be useful,
+particularly for <<GIT-BISECT>> investigations.
+
+Same with <<INT-BRANCH>>es.
+
+Nevertheless,
+after a certain amount of time,
 the <<MAINTAINER>> may decide
-to clear old branches.
+to prune old branches.
 
 [#DEV-BRANCH-PRUNING, reftext="DEV-BRANCH-PRUNING", .req]
 DEV-BRANCH-PRUNING:: _DEV-BRANCH pruning_
@@ -1250,8 +1300,8 @@ a|
 a|
 * <<DEVELOPER>>
 
-|<<DEV-INT-SYNC-COMMIT-MESSAGE>>
-|_DEV-INT-SYNC merge commit message_
+|<<SYNC-COMMIT-MESSAGE>>
+|_SYNC merge commit message_
 |0.1
 a|
 * <<DEVELOPER>>
