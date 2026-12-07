@@ -324,7 +324,7 @@ MERGE:: _Regular git merge_
 --
 Regular `git merge` operation.
 
-See <<GIT-MERGE>>.
+See <<GIT/MERGE>>.
 --
 
 [#REBASE, reftext="REBASE", .req-data]
@@ -333,7 +333,7 @@ REBASE:: _Git rebase_
 --
 Regular `git rebase` operation.
 
-See <<GIT-REBASE>>.
+See <<GIT/REBASE>>.
 --
 
 [#SQUASH-MERGE, reftext="SQUASH-MERGE", .req-data]
@@ -342,7 +342,7 @@ SQUASH-MERGE:: _Squash-merge_
 --
 `git merge --squash` operation.
 
-See <<GIT-MERGE>>, `--squash` option.
+See <<GIT/MERGE>>, `--squash` option.
 --
 
 
@@ -590,7 +590,7 @@ are still functional.
 Even though,
 when something goes wrong later
 without obvious reason,
-<<GIT-BISECT>> may not help anymore
+<<GIT/BISECT>> may not help anymore
 since the history has been rewritten.
 
 That's the reason why
@@ -1108,7 +1108,7 @@ This requirement amends:
 Once a <<DEV-DELIVERY>> is done,
 the <<DEV-BRANCH>> can be kept for a while,
 as long as its history may possibly be useful,
-particularly for <<GIT-BISECT>> investigations.
+particularly for <<GIT/BISECT>> investigations.
 
 Same with <<INT-BRANCH>>es.
 
@@ -1183,22 +1183,22 @@ GIT:: _Git SCM_
 See https://git-scm.com/.
 --
 
-[#GIT-BISECT, reftext="GIT-BISECT", .req-ref]
-GIT-BISECT:: _``git bisect`` documentation_
+[#GIT/BISECT, reftext="GIT/BISECT", .req-ref]
+GIT/BISECT:: _``git bisect`` documentation_
 +
 --
 See https://git-scm.com/docs/git-bisect.
 --
 
-[#GIT-MERGE, reftext="GIT-MERGE", .req-ref]
-GIT-MERGE:: _``git merge`` documentation_
+[#GIT/MERGE, reftext="GIT/MERGE", .req-ref]
+GIT/MERGE:: _``git merge`` documentation_
 +
 --
 See https://git-scm.com/docs/git-merge.
 --
 
-[#GIT-REBASE, reftext="GIT-REBASE", .req-ref]
-GIT-REBASE:: _``git rebase`` documentation_
+[#GIT/REBASE, reftext="GIT/REBASE", .req-ref]
+GIT/REBASE:: _``git rebase`` documentation_
 +
 --
 See https://git-scm.com/docs/git-rebase.
