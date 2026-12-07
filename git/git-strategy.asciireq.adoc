@@ -113,9 +113,27 @@ for the understanding of the capitalized keywords
 
 The version of this document follows <<SEMVER>> rules.
 
-The requirements of this document
-use the `Version` and `Actors` attributes,
-following the <<ASCIIREQ>> specification conventions.
+The AsciiReq attributes for the requirements
+in this document are the following:
+
+Version::
++
+--
+As of <<ASCIIREQ>>, `ASCIIREQ-REQUIREMENT-VERSION`.
+--
+
+Actors::
++
+--
+Actors concerned by the requirement.
+
+_Justified list attribute_ (as of <<ASCIIREQ>>, `ASCIIREQ-ATTRIBUTES-0730`),
+whose items are actors
+given as <<ASCIIREQ>>, `ASCIIREQ-CROSS-REFERENCE`s.
+
+See the <<#actors-section>> section
+for the list of possible actor values.
+--
 
 
 [#definitions-section]
