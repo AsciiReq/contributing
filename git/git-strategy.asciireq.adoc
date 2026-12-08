@@ -94,6 +94,9 @@ See the <<delivery-section>> section for details.
 [#conventions-section]
 === Conventions
 
+[#req-standards-section]
+==== Requirement standards
+
 This document is written as <<ASCIIREQ>> specifications,
 so that its requirements can be identified, referenced
 and processed by tier tools.
@@ -110,7 +113,15 @@ for the understanding of the capitalized keywords
 "SHOULD", "SHOULD NOT",
 "REQUIRED", "RECOMMENDED", and "OPTIONAL".
 
+
+[#doc-versioning-section]
+==== Document versioning
+
 The version of this document follows <<SEMVER>> rules.
+
+
+[#req-attributes-section]
+==== AsciiReq attributes
 
 The AsciiReq attributes for the requirements
 in this document are the following:
