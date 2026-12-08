@@ -242,11 +242,12 @@ Branch receiving <<SEMVER>> patches
 for a given _MAJOR_._MINOR_ version.
 --
 
-[#DEFAULT-BRANCH, reftext="DEFAULT-BRANCH", .req-data]
-DEFAULT-BRANCH:: _Default branch_
+[#MAIN-BRANCH, reftext="MAIN-BRANCH", .req-data]
+MAIN-BRANCH:: _Main branch_
 +
 --
-Defines the default view of the repository.
+Main branch of the repository,
+usually the default branch of the repository.
 
 Possibly integrates various <<TOPIC>>s.
 --
@@ -1209,11 +1210,11 @@ MUST be prefixed with `common/`.
 * `common/chore/init-licensing`
 ====
 
-[#DEFAULT-BRANCH-NAMING, reftext="DEFAULT-BRANCH-NAMING", .req]
-DEFAULT-BRANCH-NAMING:: _Default branch naming_
+[#MAIN-BRANCH-NAMING, reftext="MAIN-BRANCH-NAMING", .req]
+MAIN-BRANCH-NAMING:: _Main branch naming_
 +
 --
-The <<DEFAULT-BRANCH>>,
+The <<MAIN-BRANCH>>,
 i.e. the main branch of the repository,
 MUST be named `common/main`.
 --
