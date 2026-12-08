@@ -1142,6 +1142,19 @@ into the <<INT-BRANCH>> (<<PARENT-BRANCH>>).
 [#review-section]
 === Reviews
 
+[#DEV-INT-SYNC-BEFORE-REVIEW, reftext="DEV-INT-SYNC-BEFORE-REVIEW", .req]
+DEV-INT-SYNC-BEFORE-REVIEW:: _DEV-INT-SYNC before review_
++
+--
+Prior to creating a <<REVIEW>> (as of <<CREATE-REVIEW>>),
+the <<DEVELOPER>>
+SHOULD ensure a <<DEV-INT-SYNC>> if needed.
+--
++
+* *Version:* 0.1
+* *Actors:*
+** <<DEVELOPER>>
+
 [#CREATE-REVIEW, reftext="CREATE-REVIEW", .req]
 CREATE-REVIEW:: _Review creation_
 +
