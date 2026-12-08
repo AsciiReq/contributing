@@ -562,6 +562,18 @@ SHOULD be one of the following types:
 [#int-branch-section]
 ==== Integration branch (<<INT-BRANCH>>)
 
+[#INT-BRANCH-START, reftext="INT-BRANCH-START", .req]
+INT-BRANCH-START:: _INT-BRANCH start_
++
+--
+An <<INT-BRANCH>>
+MUST start from the <<MAIN-BRANCH>> as its <<PARENT-BRANCH>>.
+--
++
+* *Version:* 0.1
+* *Actors:*
+** <<INTEGRATOR>>
+
 [#INT-BRANCH-NAMING, reftext="INT-BRANCH-NAMING", .req]
 INT-BRANCH-NAMING:: _INT-BRANCH naming pattern_
 +
