@@ -304,6 +304,15 @@ DEV-INT-SYNC:: _Development / integration synchronization_
 with its reference <<INT-BRANCH>>.
 --
 
+[#INT-MAIN-SYNC, reftext="INT-MAIN-SYNC", .req-data]
+INT-MAIN-SYNC:: _Integration / main synchronization_
++
+--
+<<SYNC>> of an <<INT-BRANCH>>
+with the <<MAIN-BRANCH>>
+(a <<SYNC>>).
+--
+
 [#DEV-DELIVERY, reftext="DEV-DELIVERY", .req-data]
 DEV-DELIVERY:: _Development delivery_
 +
@@ -317,9 +326,15 @@ into an <<INT-BRANCH>>
 VERSION-RELEASE:: _Version release_
 +
 --
-Delivery of an <<INT-BRANCH>>
-into its <<RELEASE-BRANCH>>
-(a <<DELIVERY>>).
+A <<VERSION-RELEASE>> consists of:
+
+. a <<DELIVERY>>
+  from an <<INT-BRANCH>>
+  to the <<MAIN-BRANCH>>;
+. a tag set on the <<MAIN-BRANCH>>;
+. the alignment of the <<RELEASE-BRANCH>>
+  with the latest tag
+  of the corresponding _MAJOR_._MINOR_ version.
 --
 
 Let's identify formal actions
