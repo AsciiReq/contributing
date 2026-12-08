@@ -1202,6 +1202,19 @@ SHOULD BE the original <<REVIEWER>>.
 ** <<DEVELOPER>>
 *** The <<DEVELOPER>> SHOULD NOT close the <<REMARK>> himself.
 
+[#CLOSE-REVIEW, reftext="CLOSE-REVIEW", .req]
+CLOSE-REVIEW:: _Review closure_
++
+--
+The <<REVIEW>>
+SHOULD be closed
+before the <<DEV-DELIVERY>> can be executed.
+--
++
+* *Version:* 0.1
+* *Actors:*
+** <<REVIEWER>>
+
 
 [#tags-section]
 === Tags
