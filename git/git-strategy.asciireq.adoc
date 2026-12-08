@@ -1142,13 +1142,19 @@ into the <<INT-BRANCH>> (<<PARENT-BRANCH>>).
 [#review-section]
 === Reviews
 
+The following requirement
+intends to provide <<REVIEWERS>>
+with the most up-to-date diff
+of the <<DEV-BRANCH>> compared with the <<INT-BRANCH>>,
+so that they don't loose their time with wrong information.
+
 [#DEV-INT-SYNC-BEFORE-REVIEW, reftext="DEV-INT-SYNC-BEFORE-REVIEW", .req]
 DEV-INT-SYNC-BEFORE-REVIEW:: _DEV-INT-SYNC before review_
 +
 --
-Prior to creating a <<REVIEW>> (as of <<CREATE-REVIEW>>),
+Prior to creating a <<REVIEW>>,
 the <<DEVELOPER>>
-SHOULD ensure a <<DEV-INT-SYNC>> if needed.
+SHOULD proceed with a <<DEV-INT-SYNC>>.
 --
 +
 * *Version:* 0.1
