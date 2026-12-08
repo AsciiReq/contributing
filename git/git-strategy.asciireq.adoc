@@ -276,9 +276,9 @@ in which <<REVIEWER>>s create remarks.
 === Actions
 
 [WARNING]
-.Action AsciiReq roles
+.AsciiReq roles for actions
 ====
-Meanwhile AsciiReq/specification#23 is fixed,
+Waiting for AsciiReq/specification#23 to be fixed,
 let's use `.req-data` roles
 in this section.
 ====
