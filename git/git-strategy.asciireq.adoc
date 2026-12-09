@@ -712,7 +712,7 @@ commit
 Branch synchronizations are defined
 with the generic <<SYNC>> operation.
 
----
+'''
 
 [#SYNC-PROCESS, reftext="SYNC-PROCESS", .req]
 SYNC-PROCESS:: _SYNC process_
@@ -731,7 +731,7 @@ into the <<CHILD-BRANCH>>.
 ** <<INTEGRATOR>>
 *** In case of an <<INT-MAIN-SYNC>>.
 
----
+'''
 
 The following requirement
 details the <<MERGE>> commit
@@ -779,7 +779,7 @@ into the <<DEV-BRANCH>> (<<CHILD-BRANCH>>).
 * *Actors:*
 ** <<DEVELOPER>>
 
----
+'''
 
 The following requirement
 intends to avoid complex merges
@@ -1029,7 +1029,7 @@ checkout "int/0.1.0"
 Branch deliveries are defined
 with the generic <<DELIVERY>> operation.
 
----
+'''
 
 First of all,
 the <<DELIVERER>>
@@ -1070,7 +1070,7 @@ Steps 2 and 3 MAY be merged.
 Summing up the changes directly in the <<CHANGELOG>> file
 reduces the amount of information to write in commit messages.
 
----
+'''
 
 The following requirement
 details the step 3 of <<DELIVERY-PREPARATION>>.
@@ -1106,7 +1106,7 @@ that the <<DELIVEREE>> will be able to reuse
 as the <<DELIVERY-SQUASH-COMMIT>> message
 on the <<PARENT-BRANCH>>.
 
----
+'''
 
 Then, the <<DELIVEREE>> proceeds
 with the effective <<DELIVERY>> operation.
@@ -1133,7 +1133,7 @@ as follows:
 ** <<PUBLISHER>>
 *** In case of a <<VERSION-RELEASE>>.
 
----
+'''
 
 The following requirement
 details the step 1 of <<DELIVERY-PROCESS>>.
@@ -1165,7 +1165,7 @@ in as much as the <<DELIVEREE>>
 still has the authority to adjust the message
 if it does not respect the expected standards of quality.
 
----
+'''
 
 The final <<MERGE>> back
 tracks the <<DELIVERY>> operation
@@ -1352,7 +1352,7 @@ and assign <<REVIEWER>>s to it.
 ** <<DEVELOPER>>
 ** <<REVIEWER>>
 
----
+'''
 
 Having complementary roles
 avoids duplicate jobs between the <<REVIEWER>>s,
@@ -1389,7 +1389,7 @@ the roles are assigned by the <<DEVELOPER>> to the <<REVIEWER>>s,
 or discussed between the <<DEVELOPER>> and the <<REVIEWER>>s.
 It's up to the team to decide of their organization.
 
----
+'''
 
 The requirement after
 intends to provide <<REVIEWER>>s
@@ -1410,7 +1410,7 @@ SHOULD proceed with a <<DEV-INT-SYNC>>.
 * *Actors:*
 ** <<DEVELOPER>>
 
----
+'''
 
 Within a review, remarks can be open.
 
@@ -1427,7 +1427,7 @@ within a <<REVIEW>>.
 * *Actors:*
 ** <<REVIEWER>>
 
----
+'''
 
 The following requirement
 intends to help the <<REVIEWER>>s
@@ -1462,7 +1462,7 @@ clickable on the git platform.
 The recommendation of the short form of the commit hash
 is for readability only.
 
----
+'''
 
 The one who is responsible
 for verifying and closing a <<REMARK>>
@@ -1488,7 +1488,7 @@ The authorship aspect is left apart on purpose:
 the team may decide to share remark verifications
 between the <<REVIEWER>>s.
 
----
+'''
 
 [#CLOSE-REVIEW-CONDITIONS, reftext="CLOSE-REVIEW-CONDITIONS", .req]
 CLOSE-REVIEW-CONDITIONS:: _Review closure conditions_
@@ -1513,7 +1513,7 @@ between the <<DEVELOPER>>, the <<REVIEWER>> or the <<INTEGRATOR>>
 shoud close a review.
 It's up to the team to decide again.
 
----
+'''
 
 The <<DELIVERY>> process defined by this document
 is not supported by git platforms.
@@ -1535,7 +1535,7 @@ MUST NOT use any _merge_ option.
 ** <<REVIEWER>>
 ** <<INTEGRATOR>>
 
----
+'''
 
 The following requirement
 is the direct consequence
