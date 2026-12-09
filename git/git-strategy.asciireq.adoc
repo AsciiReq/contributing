@@ -1142,32 +1142,16 @@ into the <<INT-BRANCH>> (<<PARENT-BRANCH>>).
 [#review-section]
 === Reviews
 
-The following requirement
-intends to provide <<REVIEWERS>>
-with the most up-to-date diff
-of the <<DEV-BRANCH>> compared with the <<INT-BRANCH>>,
-so that they don't loose their time with wrong information.
+Reviews contribute to a higher quality
+of the work being delivered from a <<DEV-BRANCH>>.
 
-[#DEV-INT-SYNC-BEFORE-REVIEW, reftext="DEV-INT-SYNC-BEFORE-REVIEW", .req]
-DEV-INT-SYNC-BEFORE-REVIEW:: _DEV-INT-SYNC before review_
-+
---
-Prior to creating a <<REVIEW>>,
-the <<DEVELOPER>>
-SHOULD proceed with a <<DEV-INT-SYNC>>.
---
-+
-* *Version:* 0.1
-* *Actors:*
-** <<DEVELOPER>>
-
-[#CREATE-REVIEW, reftext="CREATE-REVIEW", .req]
-CREATE-REVIEW:: _Review creation_
+[#OPEN-REVIEW-BEFORE-DELIVERY, reftext="OPEN-REVIEW-BEFORE-DELIVERY", .req]
+OPEN-REVIEW-BEFORE-DELIVERY:: _Review before <<DEV-DELIVERY>>_
 +
 --
 Prior to a <<DEV-DELIVERY>>,
 the <<DEVELOPER>>
-SHOULD create a <<REVIEW>>
+SHOULD open a <<REVIEW>>
 and assign <<REVIEWER>>s to it.
 --
 +
@@ -1176,12 +1160,74 @@ and assign <<REVIEWER>>s to it.
 ** <<DEVELOPER>>
 ** <<REVIEWER>>
 
-[#CREATE-REMARK, reftext="CREATE-REMARK", .req]
-CREATE-REMARK:: _Remark creation_
+---
+
+Having complementary roles
+avoids duplicate jobs between the <<REVIEWER>>s,
+and furthermore ensures a better coverage
+of review axes.
+
+Examples:
+
+* Pair <<DEVELOPER>>,
+* Tester,
+* Quality Assurance,
+* ...
+
+[#REVIEWER-ROLES, reftext="REVIEWER-ROLES", .req]
+REVIEWER-ROLES:: _Reviewer roles_
++
+--
+When assigning several <<REVIEWER>>s
+to a <<REVIEW>>,
+complementary roles SHOULD be assigned
+to each <<REVIEWER>>.
+--
++
+* *Version:* 0.1
+* *Actors:*
+** <<DEVELOPER>>
+** <<REVIEWER>>
+
+This requirement
+is assigned to both <<DEVELOPER>>s and <<REVIEWER>>s
+in as much as this git strategy
+does not restrict whether
+the roles are assigned by the <<DEVELOPER>> to the <<REVIEWER>>s,
+or discussed between the <<DEVELOPER>> and the <<REVIEWER>>s.
+It's up to the team to decide of their organization.
+
+---
+
+The requirement after
+intends to provide <<REVIEWER>>s
+with the most up-to-date diff
+of the <<DEV-BRANCH>> compared with its parent <<INT-BRANCH>>,
+so that they don't loose their time with false information.
+
+[#DEV-INT-SYNC-BEFORE-REVIEW, reftext="DEV-INT-SYNC-BEFORE-REVIEW", .req]
+DEV-INT-SYNC-BEFORE-REVIEW:: _DEV-INT-SYNC before review_
++
+--
+Prior to opening a <<REVIEW>>,
+the <<DEVELOPER>>
+SHOULD proceed with a <<DEV-INT-SYNC>>.
+--
++
+* *Version:* 0.1
+* *Actors:*
+** <<DEVELOPER>>
+
+---
+
+Within a review, remarks can be open.
+
+[#OPEN-REMARK, reftext="OPEN-REMARK", .req]
+OPEN-REMARK:: _Remark opening_
 +
 --
 A <<REVIEWER>>
-MAY create <<REMARK>>s
+MAY open <<REMARK>>s
 within a <<REVIEW>>.
 --
 +
@@ -1189,40 +1235,124 @@ within a <<REVIEW>>.
 * *Actors:*
 ** <<REVIEWER>>
 
+---
+
+The following requirement
+intends to help the <<REVIEWER>>s
+verify the fixes for their remarks,
+focusing on the changes the <<DEVELOPER>> made for it.
+
 [#FIX-REMARK, reftext="FIX-REMARK", .req]
 FIX-REMARK:: _Remark fix_
 +
 --
-To fix a <<REMARK>> of a <<REVIEW>>,
-the <<DEVELOPER>> MUST:
+When fixing a <<REMARK>> of a <<REVIEW>>,
+the <<DEVELOPER>> SHOULD:
 
 * fix the <<REMARK>> with a dedicated commit;
 * reply to the <<REMARK>> in the <<REVIEW>>,
-  giving the short commit hash
+  giving the commit hash
   of the commit intended to fix the <<REMARK>>.
+
+If provided, the commit hash SHOULD be
+in its short form,
+and without formattings around it.
 --
 +
 * *Version:* 0.1
 * *Actors:*
 ** <<DEVELOPER>>
 
-[#VERIFY-REMARK, reftext="VERIFY-REMARK", .req]
-VERIFY-REMARK:: _Remark verification_
+Avoiding formattings around the commit hash
+usually makes commit hash
+clickable on the git platform.
+
+The recommendation of the short form of the commit hash
+is for readability only.
+
+---
+
+The one who is responsible
+for verifying and closing a <<REMARK>>
+is usually the <<REMARK>> author himself/herself.
+
+[#CLOSE-REMARK-CONDITIONS, reftext="CLOSE-REMARK-CONDITIONS", .req]
+CLOSE-REMARK-CONDITIONS:: _Remark closure conditions
 +
 --
-Once a <<REMARK>> of a <<REVIEW>> is fixed,
-the one that SHOULD verify and close the <<REMARK>>
-SHOULD BE the original <<REVIEWER>>.
+Once a <<REMARK>> of a <<REVIEW>>
+is fixed or answered by the <<DEVELOPER>>,
+the one who verifies and closes it
+SHOULD be a <<REVIEWER>>.
 --
 +
 * *Version:* 0.1
 * *Actors:*
 ** <<REVIEWER>>
 ** <<DEVELOPER>>
-*** The <<DEVELOPER>> SHOULD NOT close the <<REMARK>> himself.
+*** The <<DEVELOPER>> SHOULD NOT close the <<REMARK>> himself/herself.
 
-[#CLOSE-REVIEW, reftext="CLOSE-REVIEW", .req]
-CLOSE-REVIEW:: _Review closure_
+The authorship aspect is left apart on purpose:
+the team may decide to share remark verifications
+between the <<REVIEWER>>s.
+
+---
+
+[#CLOSE-REVIEW-CONDITIONS, reftext="CLOSE-REVIEW-CONDITIONS", .req]
+CLOSE-REVIEW-CONDITIONS:: _Review closure conditions_
++
+--
+All <<REMARK>>s SHOULD be closed,
+and all <<REVIEWERS>> SHOULD have approved the <<REVIEW>>
+before the <<REVIEW>> can be closed.
+--
++
+* *Version:* 0.1
+* *Actors:*
+** <<DEVELOPER>>
+** <<REVIEWER>>
+** <<INTEGRATOR>>
+
+Once again,
+for the requirement before and the ones after,
+this git strategy
+does not specify who
+between the <<DEVELOPER>>, the <<REVIEWER>> or the <<INTEGRATOR>>
+shoud close a review.
+It's up to the team to decide again.
+
+---
+
+The <<DELIVERY>> process defined by this document
+is not supported by git platforms.
+That's the reason why the <<DEV-DELIVERY>> operation
+is to be processed separately.
+
+[#CLOSE-REVIEW-NO-MERGE, reftext="CLOSE-REVIEW-NO-MERGE", .req]
+CLOSE-REVIEW-NO-MERGE:: _Review closure_
++
+--
+When closing a <<REVIEW>>,
+the <<DEVELOPER>> or the <<REVIEWER>>
+MUST NOT use any _merge_ option.
+--
++
+* *Version:* 0.1
+* *Actors:*
+** <<DEVELOPER>>
+** <<REVIEWER>>
+** <<INTEGRATOR>>
+
+---
+
+The following requirement
+is the direct consequence
+of <<OPEN-REVIEW-BEFORE-DELIVERY>>,
+but it makes it clear the review should be closed,
+for quality purpose.
+
+[#CLOSE-REVIEW-BEFORE-DELIVERY, reftext="CLOSE-REVIEW-BEFORE-DELIVERY", .req]
+CLOSE-REVIEW-BEFORE-DELIVERY:: _Review closed before <<DEV-DELIVERY>>_
 +
 --
 The <<REVIEW>>
@@ -1232,7 +1362,9 @@ before the <<DEV-DELIVERY>> can be executed.
 +
 * *Version:* 0.1
 * *Actors:*
+** <<DEVELOPER>>
 ** <<REVIEWER>>
+** <<INTEGRATOR>>
 
 
 [#tags-section]
