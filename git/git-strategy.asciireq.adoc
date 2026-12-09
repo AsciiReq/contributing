@@ -1232,7 +1232,6 @@ with:
 review::
     Reference to the <<REVIEW>>,
     e.g. the pull-request number on <<GITHUB>>.
---
 
 This requirement amends:
 
