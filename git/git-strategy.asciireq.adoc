@@ -1277,6 +1277,29 @@ In case the <<RELEASE-BRANCH>>
 is used as the <<MAIN-BRANCH>>,
 step 3 is _de facto_ completed.
 
+[#VERSION-RELEASE-MERGE-BACK-COMMIT, reftext="VERSION-RELEASE-MERGE-BACK-COMMIT", .req]
+VERSION-RELEASE-MERGE-BACK-COMMIT:: _VERSION-RELEASE merge back commit_
++
+--
+The message of the <<MERGE>> back commit
+created on the <<INT-BRANCH>> (<<CHILD-BRANCH>>)
+by the <<VERSION-RELEASE>> action
+MUST be "DELIVERED AS <x.y.z>"
+
+with:
+
+x.y.z::
+    The <<SEMVER>> version being released.
+
+This requirement amends:
+
+* <<DELIVERY-MERGE-BACK-COMMIT>>
+--
++
+* *Version:* 0.1
+* *Actors:*
+** <<PUBLISHER>>
+
 
 [#tags-section]
 === Tags
