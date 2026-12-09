@@ -278,6 +278,15 @@ Formal review of a <<DEV-DELIVERY>>,
 in which <<REVIEWER>>s create <<REMARK>>s.
 --
 
+[#review-naming-examples, example]
+.REVIEW naming examples depending on the git platform
+====
+* GitHub: PR (Pull-Request)
+* GitLab: MR (Merge-Request)
+* BitBucket: PR (Pull-Request)
+* ...
+====
+
 [#REMARK, reftext="REMARK", .req-data]
 REMARK:: _Remark_
 +
