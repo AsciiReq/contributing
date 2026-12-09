@@ -231,15 +231,7 @@ INT-BRANCH:: _Integration branch_
 --
 Integrates <<DEV-BRANCH>>es
 before the <<VERSION-RELEASE>>
-into a <<RELEASE-BRANCH>>.
---
-
-[#RELEASE-BRANCH, reftext="RELEASE-BRANCH", .req-data]
-RELEASE-BRANCH:: _Release branch_
-+
---
-Branch receiving <<SEMVER>> patches
-for a given _MAJOR_._MINOR_ version.
+into a <<MAIN-BRANCH>>.
 --
 
 [#MAIN-BRANCH, reftext="MAIN-BRANCH", .req-data]
@@ -247,9 +239,22 @@ MAIN-BRANCH:: _Main branch_
 +
 --
 Main branch of the repository,
-usually the default branch of the repository.
 
-Possibly integrates various <<TOPIC>>s.
+Usually `master` or `main`.
+
+Usually the default branch of the repository.
+
+May also be a <<RELEASE-BRANCH>>
+in case of several _MAJOR_._MINOR_ versions
+being supported.
+--
+
+[#RELEASE-BRANCH, reftext="RELEASE-BRANCH", .req-data]
+RELEASE-BRANCH:: _Release branch_
++
+--
+Branch following <<SEMVER>> _PATCHES_
+for a given _MAJOR_._MINOR_ version.
 --
 
 [#TOPIC, reftext="TOPIC", .req-data]
@@ -300,17 +305,16 @@ of the AsciiReq projects.
 DEV-INT-SYNC:: _Development / integration synchronization_
 +
 --
-<<SYNC>> of a <<DEV-BRANCH>>
-with its reference <<INT-BRANCH>>.
+Synchronization of a <<DEV-BRANCH>>
+with its parent <<INT-BRANCH>>.
 --
 
 [#INT-MAIN-SYNC, reftext="INT-MAIN-SYNC", .req-data]
 INT-MAIN-SYNC:: _Integration / main synchronization_
 +
 --
-<<SYNC>> of an <<INT-BRANCH>>
-with the <<MAIN-BRANCH>>
-(a <<SYNC>>).
+Synchronization of an <<INT-BRANCH>>
+with its parent <<MAIN-BRANCH>>.
 --
 
 [#DEV-DELIVERY, reftext="DEV-DELIVERY", .req-data]
@@ -318,23 +322,16 @@ DEV-DELIVERY:: _Development delivery_
 +
 --
 Delivery of a <<DEV-BRANCH>>
-into an <<INT-BRANCH>>
-(a <<DELIVERY>>).
+into its parent <<INT-BRANCH>>.
 --
 
 [#VERSION-RELEASE, reftext="VERSION-RELEASE", .req-data]
 VERSION-RELEASE:: _Version release_
 +
 --
-A <<VERSION-RELEASE>> consists of:
-
-. a <<DELIVERY>>
-  from an <<INT-BRANCH>>
-  to the <<MAIN-BRANCH>>;
-. a tag set on the <<MAIN-BRANCH>>;
-. the alignment of the <<RELEASE-BRANCH>>
-  with the latest tag
-  of the corresponding _MAJOR_._MINOR_ version.
+Delivery of a <<SEMVER>> version
+from an <<INT-BRANCH>>
+into its parent <<MAIN-BRANCH>>.
 --
 
 Let's identify formal actions
@@ -506,7 +503,7 @@ at the root of the repository.
 === Branches
 
 [#dev-branch-section]
-==== Development branch (<<DEV-BRANCH>>)
+==== Development branch (DEV-BRANCH)
 
 [#DEV-BRANCH-START, reftext="DEV-BRANCH-START", .req]
 DEV-BRANCH-START:: _DEV-BRANCH start_
@@ -575,7 +572,7 @@ SHOULD be one of the following types:
 
 
 [#int-branch-section]
-==== Integration branch (<<INT-BRANCH>>)
+==== Integration branch (INT-BRANCH)
 
 [#INT-BRANCH-START, reftext="INT-BRANCH-START", .req]
 INT-BRANCH-START:: _INT-BRANCH start_
@@ -595,7 +592,7 @@ INT-BRANCH-NAMING:: _INT-BRANCH naming pattern_
 --
 The name of an <<INT-BRANCH>>
 MUST follow the `int/x.y.z` pattern,
-where `x.y.z` is the next <<SEMVER>> version
+where `x.y.z` is a next <<SEMVER>> version
 to be <<VERSION-RELEASE>>d.
 --
 +
@@ -611,7 +608,7 @@ to be <<VERSION-RELEASE>>d.
 
 
 [#release-branch-section]
-==== Release branch (<<RELEASE-BRANCH>>)
+==== Release branch (RELEASE-BRANCH)
 
 [#RELEASE-BRANCH-NAMING, reftext="RELEASE-BRANCH-NAMING", .req]
 RELEASE-BRANCH-NAMING:: _RELEASE-BRANCH naming pattern_
@@ -641,6 +638,9 @@ for a given _MAJOR_._MINOR_ version.
 [#sync-section]
 ==== Branch synchronizations
 
+[#sync-principle-section]
+===== Principle
+
 It is common in software development industry
 that developers use <<REBASE>>s
 for synchronizing their <<DEV-BRANCH>>
@@ -661,7 +661,7 @@ this git strategy recommends
 for branch synchronizations.
 
 [#dev-int-sync-example, example]
-.<<DEV-INT-SYNC>> commit graph example
+.DEV-INT-SYNC commit graph example
 ====
 The following charts demonstrates the typical commit graph
 resulting from a <<DEV-INT-SYNC>> operation.
@@ -688,8 +688,14 @@ commit
 ....
 ====
 
+
+[#generic-sync-section]
+===== Generic SYNC operation
+
 Branch synchronizations are defined
 with the generic <<SYNC>> operation.
+
+---
 
 [#SYNC-PROCESS, reftext="SYNC-PROCESS", .req]
 SYNC-PROCESS:: _SYNC process_
@@ -705,6 +711,10 @@ into the <<CHILD-BRANCH>>.
 * *Actors:*
 ** <<DEVELOPER>>
 *** In case of a <<DEV-INT-SYNC>>.
+** <<INTEGRATOR>>
+*** In case of an <<INT-MAIN-SYNC>>.
+
+---
 
 The following requirement
 details the <<MERGE>> commit
@@ -729,10 +739,12 @@ parent-branch::
 * *Actors:*
 ** <<DEVELOPER>>
 *** In case of a <<DEV-INT-SYNC>>.
+** <<INTEGRATOR>>
+*** In case of an <<INT-MAIN-SYNC>>.
 
-The following requirements
-map the generic <<SYNC>> action
-with the actual ones.
+
+[#dev-int-sync-section]
+===== DEV-INT-SYNC
 
 [#DEV-INT-SYNC-PROCESS, reftext="DEV-INT-SYNC-PROCESS", .req]
 DEV-INT-SYNC-PROCESS:: _DEV-INT-SYNC process_
@@ -742,13 +754,15 @@ The <<DEV-INT-SYNC>> action
 MUST be performed
 by the <<DEVELOPER>>
 as a <<SYNC>>,
-from its reference <<INT-BRANCH>> (<<PARENT-BRANCH>>)
+from its parent <<INT-BRANCH>> (<<PARENT-BRANCH>>)
 into the <<DEV-BRANCH>> (<<CHILD-BRANCH>>).
 --
 +
 * *Version:* 0.1
 * *Actors:*
 ** <<DEVELOPER>>
+
+---
 
 The following requirement
 intends to avoid complex merges
@@ -769,8 +783,31 @@ with the related <<INT-BRANCH>>.
 ** <<DEVELOPER>>
 
 
+[#int-main-sync-section]
+===== INT-MAIN-SYNC
+
+[#INT-MAIN-SYNC-PROCESS, reftext="INT-MAIN-SYNC-PROCESS", .req]
+INT-MAIN-SYNC-PROCESS:: _INT-MAIN-SYNC process_
++
+--
+The <<INT-MAIN-SYNC>> action
+MUST be performed
+as a <<SYNC>>,
+by the <<INTEGRATOR>>
+from its parent <<MAIN-BRANCH>> (<<PARENT-BRANCH>>)
+into the <<INT-BRANCH>> (<<CHILD-BRANCH>>).
+--
++
+* *Version:* 0.1
+* *Actors:*
+** <<INTEGRATOR>>
+
+
 [#delivery-section]
 ==== Branch deliveries
+
+[#delivery-principle-section]
+===== Principle
 
 Git platforms (such as <<GITHUB>>)
 generally propose three delivery methods,
@@ -968,8 +1005,14 @@ checkout "int/0.1.0"
 ....
 ====
 
+
+[#generic-delivery-section]
+===== Generic DELIVERY operation
+
 Branch deliveries are defined
 with the generic <<DELIVERY>> operation.
+
+---
 
 First of all,
 the <<DELIVERER>>
@@ -1004,9 +1047,13 @@ Steps 2 and 3 MAY be merged.
 * *Actors:*
 ** <<DEVELOPER>>
 *** In case of a <<DEV-DELIVERY>>.
+** <<INTEGRATOR>>
+*** In case of a <<VERSION-RELEASE>>.
 
 Summing up the changes directly in the <<CHANGELOG>> file
 reduces the amount of information to write in commit messages.
+
+---
 
 The following requirement
 details the step 3 of <<DELIVERY-PREPARATION>>.
@@ -1033,12 +1080,16 @@ parent-branch::
 * *Actors:*
 ** <<DEVELOPER>>
 *** In case of a <<DEV-DELIVERY>>.
+** <<INTEGRATOR>>
+*** In case of a <<VERSION-RELEASE>>.
 
 The goal of using the <<CONVENTIONAL-COMMITS>> convention
 is to provide a commit message of good quality
 that the <<DELIVEREE>> will be able to reuse
 as the <<DELIVERY-SQUASH-COMMIT>> message
 on the <<PARENT-BRANCH>>.
+
+---
 
 Then, the <<DELIVEREE>> proceeds
 with the effective <<DELIVERY>> operation.
@@ -1062,6 +1113,10 @@ as follows:
 * *Actors:*
 ** <<INTEGRATOR>>
 *** In case of a <<DEV-DELIVERY>>.
+** <<PUBLISHER>>
+*** In case of a <<VERSION-RELEASE>>.
+
+---
 
 The following requirement
 details the step 1 of <<DELIVERY-PROCESS>>.
@@ -1084,12 +1139,16 @@ MUST follow the <<CONVENTIONAL-COMMITS>> convention.
 * *Actors:*
 ** <<INTEGRATOR>>
 *** In case of a <<DEV-DELIVERY>>.
+** <<PUBLISHER>>
+*** In case of a <<VERSION-RELEASE>>.
 
 The reuse of the <<DELIVERY-READY-COMMIT>> message
 is just a RECOMMENDATION
 in as much as the <<DELIVEREE>>
 still has the authority to adjust the message
 if it does not respect the expected standards of quality.
+
+---
 
 The final <<MERGE>> back
 tracks the <<DELIVERY>> operation
@@ -1115,10 +1174,12 @@ child-branch::
 * *Actors:*
 ** <<INTEGRATOR>>
 *** In case of a <<DEV-DELIVERY>>.
+** <<PUBLISHER>>
+*** In case of a <<VERSION-RELEASE>>.
 
-The following requirements
-map the generic <<DELIVERY>> action
-with the actual ones.
+
+[#dev-delivery-section]
+===== DEV-DELIVERY
 
 [#DEV-DELIVERY-PROCESS, reftext="DEV-DELIVERY-PROCESS", .req]
 DEV-DELIVERY-PROCESS:: _DEV-DELIVERY process_
@@ -1126,9 +1187,9 @@ DEV-DELIVERY-PROCESS:: _DEV-DELIVERY process_
 --
 The <<DEV-DELIVERY>> action
 MUST be performed
+as a <<DELIVERY>>
 between the <<DEVELOPER>> (<<DELIVERER>>)
 and the <<INTEGRATOR>> (<<DELIVEREE>>)
-as a <<DELIVERY>>
 from the <<DEV-BRANCH>> (<<CHILD-BRANCH>>)
 into the <<INT-BRANCH>> (<<PARENT-BRANCH>>).
 --
@@ -1137,6 +1198,43 @@ into the <<INT-BRANCH>> (<<PARENT-BRANCH>>).
 * *Actors:*
 ** <<DEVELOPER>>
 ** <<INTEGRATOR>>
+
+See <<dev-int-sync-example>>.
+
+
+[#version-release-section]
+===== VERSION-RELEASE
+
+[#VERSION-RELEASE-PROCESS, reftext="VERSION-RELEASE-PROCESS", .req]
+VERSION-RELEASE-PROCESS:: _VERSION-RELEASE process_
++
+--
+The <<VERSION-RELEASE>> action
+MUST be performed as following:
+
+. <<DELIVERY>>
+  between the <<INTEGRATOR>> (<<DELIVERER>>)
+  and the <<PUBLISHER>> (<<DELIVEREE>>)
+  from the <<DEV-BRANCH>> (<<CHILD-BRANCH>>)
+  into the <<INT-BRANCH>> (<<PARENT-BRANCH>>).
+
+. Creation of a <<SEMVER>> tag
+  on the <<DELIVERY-SQUASH-COMMIT>>
+  on the <<MAIN-BRANCH>>.
+
+. Alignment of the <<RELEASE-BRANCH>>,
+  tracking the corresponding _MAJOR_._MINOR_ versions,
+  with the tag created just before.
+--
++
+* *Version:* 0.1
+* *Actors:*
+** <<INTEGRATOR>>
+** <<PUBLISHER>>
+
+In case the <<RELEASE-BRANCH>>
+is used as the <<MAIN-BRANCH>>,
+step 3 is _de facto_ completed.
 
 
 [#review-section]
@@ -1379,6 +1477,22 @@ MUST follow the `x.y.z` pattern:
 where `x`, `y` and `z` are the _MAJOR_, _MINOR_ and _PATCH_ parts
 of the <<SEMVER>> version.
 --
++
+* *Version:* 0.1
+* *Actors:*
+** <<PUBLISHER>>
+
+[#SEMVER-TAG-LOCATION, reftext="SEMVER-TAG-LOCATION", .req]
+SEMVER-TAG-LOCATION:: _SemVer tag location_
++
+--
+<<SEMVER>> tags
+SHOULD be set on <<MAIN-BRANCH>>es.
+--
++
+* *Version:* 0.1
+* *Actors:*
+** <<PUBLISHER>>
 
 
 [#multi-topic-repository-section]
