@@ -274,18 +274,18 @@ hosts several _topics_.
 REVIEW:: _Review_
 +
 --
-Formal review of a <<DEV-DELIVERY>>,
+Review of a <<DEV-BRANCH>>
+before a <<DEV-DELIVERY>>,
 in which <<REVIEWER>>s create <<REMARK>>s.
---
 
-[#review-naming-examples, example]
-.REVIEW naming examples depending on the git platform
-====
+Depending on the git platform,
+such reviews take different names:
+
 * GitHub: PR (Pull-Request)
 * GitLab: MR (Merge-Request)
 * BitBucket: PR (Pull-Request)
 * ...
-====
+--
 
 [#REMARK, reftext="REMARK", .req-data]
 REMARK:: _Remark_
@@ -294,15 +294,16 @@ REMARK:: _Remark_
 Formal remark
 created by a <<REVIEWER>>
 within a <<REVIEW>>.
+
+Depending on the git platform,
+such remarke take different names:
+
+* GitHub: comments
+* GitLab: threads
+* BitBucket: comments and tasks
+* ...
 --
 
-[#remark-naming-examples, example]
-.REMARK naming examples depending on the git platform
-====
-* GitHub: comment
-* GitLab: thread
-* ...
-====
 
 [#actions-section]
 === Actions
