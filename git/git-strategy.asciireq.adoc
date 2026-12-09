@@ -1237,6 +1237,36 @@ is used as the <<MAIN-BRANCH>>,
 step 3 is _de facto_ completed.
 
 
+[#tags-section]
+=== Tags
+
+[#SEMVER-TAG-NAMING, reftext="SEMVER-TAG-NAMING", .req]
+SEMVER-TAG-NAMING:: _SemVer tag naming pattern_
++
+--
+The name of the <<SEMVER>> tags
+MUST follow the `x.y.z` pattern:
+where `x`, `y` and `z` are the _MAJOR_, _MINOR_ and _PATCH_ parts
+of the <<SEMVER>> version.
+--
++
+* *Version:* 0.1
+* *Actors:*
+** <<PUBLISHER>>
+
+[#SEMVER-TAG-LOCATION, reftext="SEMVER-TAG-LOCATION", .req]
+SEMVER-TAG-LOCATION:: _SemVer tag location_
++
+--
+<<SEMVER>> tags
+SHOULD be set on <<MAIN-BRANCH>>es.
+--
++
+* *Version:* 0.1
+* *Actors:*
+** <<PUBLISHER>>
+
+
 [#review-section]
 === Reviews
 
@@ -1463,36 +1493,6 @@ before the <<DEV-DELIVERY>> can be executed.
 ** <<DEVELOPER>>
 ** <<REVIEWER>>
 ** <<INTEGRATOR>>
-
-
-[#tags-section]
-=== Tags
-
-[#SEMVER-TAG-NAMING, reftext="SEMVER-TAG-NAMING", .req]
-SEMVER-TAG-NAMING:: _SemVer tag naming pattern_
-+
---
-The name of the <<SEMVER>> tags
-MUST follow the `x.y.z` pattern:
-where `x`, `y` and `z` are the _MAJOR_, _MINOR_ and _PATCH_ parts
-of the <<SEMVER>> version.
---
-+
-* *Version:* 0.1
-* *Actors:*
-** <<PUBLISHER>>
-
-[#SEMVER-TAG-LOCATION, reftext="SEMVER-TAG-LOCATION", .req]
-SEMVER-TAG-LOCATION:: _SemVer tag location_
-+
---
-<<SEMVER>> tags
-SHOULD be set on <<MAIN-BRANCH>>es.
---
-+
-* *Version:* 0.1
-* *Actors:*
-** <<PUBLISHER>>
 
 
 [#multi-topic-repository-section]
