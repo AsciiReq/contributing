@@ -1218,6 +1218,31 @@ into the <<INT-BRANCH>> (<<PARENT-BRANCH>>).
 
 See <<dev-int-sync-example>>.
 
+[#READY-TO-DELIVER-FOOTER, reftext="READY-TO-DELIVER-FOOTER", .req]
+READY-TO-DELIVER-FOOTER:: _Ready-to-deliver footer_
++
+--
+For a <<DEV-DELIVERY>>,
+the _footer_ of the final <<DELIVERY-READY-COMMIT>> message
+MUST announce the <<REVIEW>> that has been led,
+as "Ready-to-deliver: <review>"
+
+with:
+
+review::
+    Reference to the <<REVIEW>>,
+    e.g. the pull-request number on <<GITHUB>>.
+--
+
+This requirement amends:
+
+* <<DELIVERY-READY-COMMIT>>
+--
++
+* *Version:* 0.1
+* *Actors:*
+** <<DEVELOPER>>
+
 
 [#version-release-section]
 ===== VERSION-RELEASE
@@ -1510,6 +1535,22 @@ before the <<DEV-DELIVERY>> can be executed.
 ** <<DEVELOPER>>
 ** <<REVIEWER>>
 ** <<INTEGRATOR>>
+
+[#ANNOUNCE-REVIEW, reftext="ANNOUNCE-REVIEW", .req]
+ANNOUNCE-REVIEW:: _Review announcement_
++
+--
+Before proposing a <<DEV-DELIVERY>>,
+the <<DEVELOPER>> MUST announce
+the <<REVIEW>> that has been led
+in the final <<DELIVERY-READY-COMMIT>> message,
+with a <<CONVENTIONAL-COMMITS>> _footer_
+(as of <<READY-TO-DELIVER-FOOTER>>).
+--
++
+* *Version:* 0.1
+* *Actors:*
+** <<DEVELOPER>>
 
 
 [#multi-topic-repository-section]
