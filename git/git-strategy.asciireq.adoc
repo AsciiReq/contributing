@@ -296,6 +296,14 @@ created by a <<REVIEWER>>
 within a <<REVIEW>>.
 --
 
+[#remark-naming-examples, example]
+.REMARK naming examples depending on the git platform
+====
+* GitHub: comment
+* GitLab: thread
+* ...
+====
+
 [#actions-section]
 === Actions
 
