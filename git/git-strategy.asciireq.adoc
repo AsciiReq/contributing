@@ -832,9 +832,8 @@ into the <<DEV-BRANCH>> (<<CHILD-BRANCH>>).
 
 '''
 
-The following requirement
-intends to avoid complex merges
-in case of long living <<DEV-BRANCH>>es.
+In case of long living <<DEV-BRANCH>>es,
+avoid complex merges.
 
 [#DEV-INT-SYNC-FREQUENCY, reftext="DEV-INT-SYNC-FREQUENCY", .req]
 DEV-INT-SYNC-FREQUENCY:: _DEV-INT-SYNC frequency_
@@ -849,6 +848,13 @@ with the related <<INT-BRANCH>>.
 * *Version:* 0.1
 * *Actors:*
 ** <<DEVELOPER>>
+
+What should be understood as "regularly"
+is not detailed here.
+The aim of this requirement
+is to remind the general good practice,
+and to tell it should be executed
+with simple <<DEV-INT-SYNC>>s.
 
 
 [#int-main-sync-section]
