@@ -1296,21 +1296,21 @@ For <<DEV-DELIVERY>>es,
 the <<PARENT-BRANCH>>
 should normally be an <<INT-BRANCH>>.
 
-[#REVIEW-FOOTER, reftext="REVIEW-FOOTER", .req]
-REVIEW-FOOTER:: _Review footer_
+[#REVIEW-ANNOUNCE, reftext="REVIEW-ANNOUNCE", .req]
+REVIEW-ANNOUNCE:: _DEV-DELIVERY review announce_
 +
 --
 For a <<DEV-DELIVERY>>,
-the message of the <<DELIVERY-READY-COMMIT>>
+the message of the <<DELIVERY-READY-COMMIT>>(s)
 SHOULD announce the <<REVIEW>> that has been led,
-with a "Ready-to-deliver: <review>"
-<<CONVENTIONAL-COMMITS>> _footer_,
+with a <<REVIEW-FOOTER>>.
+
+The <<REVIEW-FOOTER>> MUST be "Review: <review>",
 
 with:
 
 review::
-    Reference to the <<REVIEW>>,
-    e.g. the pull-request number on <<GITHUB>>.
+    Reference to the <<REVIEW>>.
 
 This requirement completes:
 
@@ -1320,11 +1320,33 @@ This requirement completes:
 * *Version:* 0.1
 * *Actors:*
 ** <<DEVELOPER>>
+
+Examples of <<REVIEW>> references:
+
+* URL of the <<REVIEW>>,
+* Pull-request number on <<GITHUB>>,
+* ...
+
+[#REVIEW-CONTROL, reftext="REVIEW-CONTROL", .req]
+REVIEW-CONTROL:: _DEV-DELIVERY review control_
++
+--
+Before accepting a <<DELIVERY>>,
+the <<INTEGRATOR>> MAY control
+that a <<REVIEW>> has actually been led
+from the <<REVIEW-FOOTER>>
+in the <<DELIVERY-READY-COMMIT>> message.
+
+If the <<REVIEW>> is missing,
+the <<INTEGRATOR>> MAY refuse the <<DEV-DELIVERY>>.
+--
+* *Version:* 0.1
+* *Actors:*
 ** <<INTEGRATOR>>
 
-TODO: The <<INTEGRATOR>> MAY control
-that a <<REVIEW>> has actually been led
-before the <<DELIVERY>>.
+The main interest of this requirement
+is to demonstrate the basic use case
+for the <<REVIEW-FOOTER>>.
 
 
 [#version-release-section]
