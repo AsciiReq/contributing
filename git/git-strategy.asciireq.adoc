@@ -1124,6 +1124,9 @@ Steps 2 and 3 MAY be merged.
 ** <<INTEGRATOR>>
 *** In case of a <<VERSION-RELEASE>>.
 
+TODO: Refine the relative role each actor plays
+in the `Actors` allocation justifications.
+
 Summing up the changes directly in the <<CHANGELOG>> file
 reduces the amount of information to write in commit messages.
 
@@ -1132,22 +1135,18 @@ reduces the amount of information to write in commit messages.
 The following requirement
 details the step 3 of <<DELIVERY-PREPARATION>>.
 
-[#DELIVERY-READY-COMMIT, reftext="DELIVERY-READY-COMMIT", .req]
-DELIVERY-READY-COMMIT:: _DELIVERY ready commit_
+[#DELIVERY-READY-COMMIT-MESSAGE, reftext="DELIVERY-READY-COMMIT-MESSAGE", .req]
+DELIVERY-READY-COMMIT-MESSAGE:: _DELIVERY ready commit_
 +
 --
 The <<DELIVERER>> MUST announce
 the <<CHILD-BRANCH>> is ready for <<DELIVERY>>
-with a final commit.
+with a <<DELIVERY-READY-COMMIT>>.
 
-The message of this final commit
-MUST follow the <<CONVENTIONAL-COMMITS>> convention,
-with a "Delivery: ready to deliver into <parent-branch>" _footer_,
+The message of this <<DELIVERY-READY-COMMIT>>
+MUST follow the <<CONVENTIONAL-COMMITS>> convention.
 
-with:
-
-parent-branch::
-    Name of the <<PARENT-BRANCH>>.
+It MUST contain a <<DELIVERY-READY-FOOTER>>.
 --
 +
 * *Version:* 0.1
@@ -1162,6 +1161,10 @@ is to provide a commit message of good quality
 that the <<DELIVEREE>> will be able to reuse
 as the <<DELIVERY-SQUASH-COMMIT>> message
 on the <<PARENT-BRANCH>>.
+
+The <<DELIVERY-READY-FOOTER>>
+identifies the commit
+as a <<DELIVERY-READY-COMMIT>>.
 
 '''
 
@@ -1275,14 +1278,33 @@ into the <<INT-BRANCH>> (<<PARENT-BRANCH>>).
 
 See <<dev-int-sync-example>>.
 
-[#READY-TO-DELIVER-FOOTER, reftext="READY-TO-DELIVER-FOOTER", .req]
-READY-TO-DELIVER-FOOTER:: _Ready-to-deliver footer_
+[#DEV-DELIVERY-READY-FOOTER, reftext="DEV-DELIVERY-READY-FOOTER", .req]
+DEV-DELIVERY-READY-FOOTER:: _DEV-DELIVERY ready footer_
++
+--
+The <<DELIVERY-READY-FOOTER>>
+for a <<DEV-DELIVERY>>
+MUST be "Delivery: ready to deliver into <parent-branch>",
+
+with:
+
+parent-branch::
+    Name of the <<PARENT-BRANCH>>.
+--
+
+For <<DEV-DELIVERY>>es,
+the <<PARENT-BRANCH>>
+should normally be an <<INT-BRANCH>>.
+
+[#REVIEW-FOOTER, reftext="REVIEW-FOOTER", .req]
+REVIEW-FOOTER:: _Review footer_
 +
 --
 For a <<DEV-DELIVERY>>,
-the _footer_ of the final <<DELIVERY-READY-COMMIT>> message
-MUST announce the <<REVIEW>> that has been led,
-as "Ready-to-deliver: <review>"
+the message of the <<DELIVERY-READY-COMMIT>>
+SHOULD announce the <<REVIEW>> that has been led,
+with a "Ready-to-deliver: <review>"
+<<CONVENTIONAL-COMMITS>> _footer_,
 
 with:
 
@@ -1290,14 +1312,19 @@ review::
     Reference to the <<REVIEW>>,
     e.g. the pull-request number on <<GITHUB>>.
 
-This requirement amends:
+This requirement completes:
 
-* <<DELIVERY-READY-COMMIT>>
+* <<DELIVERY-READY-COMMIT-MESSAGE>>
 --
 +
 * *Version:* 0.1
 * *Actors:*
 ** <<DEVELOPER>>
+** <<INTEGRATOR>>
+
+TODO: The <<INTEGRATOR>> MAY control
+that a <<REVIEW>> has actually been led
+before the <<DELIVERY>>.
 
 
 [#version-release-section]
