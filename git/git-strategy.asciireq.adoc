@@ -462,6 +462,34 @@ and integrates it into the <<PARENT-BRANCH>>
 in a generic <<DELIVERY>>.
 --
 
+[#DELIVERY-READY-COMMIT, reftext="DELIVERY-READY-COMMIT", .req-data]
+DELIVERY-READY-COMMIT:: _Delivery ready commit_
++
+--
+Commit on a <<CHILD-BRANCH>>
+marking the latter
+as ready for <<DELIVERY>>.
+--
+
+[#DELIVERY-READY-FOOTER, reftext="DELIVERY-READY-FOOTER", .req-actor]
+DELIVERY-READY-FOOTER:: _Delivery ready footer_
++
+--
+<<CONVENTIONAL-COMMIT>> footer
+marking a <<CHILD-BRANCH>>
+as ready for <<DELIVERY>>.
+--
+
+[#REVIEW-FOOTER, reftext="REVIEW-FOOTER", .req-actor]
+REVIEW-FOOTER:: _Review footer_
++
+--
+<<CONVENTIONAL-COMMIT>> footer
+giving the <<REVIEW>> conducted
+before the <<DELIVERY>>
+of a <<CHILD-BRANCH>>.
+--
+
 
 [#requirements-section]
 == Requirements
