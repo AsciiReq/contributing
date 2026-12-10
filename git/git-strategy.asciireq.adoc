@@ -471,7 +471,7 @@ marking the latter
 as ready for <<DELIVERY>>.
 --
 
-[#DELIVERY-READY-FOOTER, reftext="DELIVERY-READY-FOOTER", .req-actor]
+[#DELIVERY-READY-FOOTER, reftext="DELIVERY-READY-FOOTER", .req-data]
 DELIVERY-READY-FOOTER:: _Delivery ready footer_
 +
 --
@@ -480,7 +480,7 @@ marking a <<CHILD-BRANCH>>
 as ready for <<DELIVERY>>.
 --
 
-[#REVIEW-FOOTER, reftext="REVIEW-FOOTER", .req-actor]
+[#REVIEW-FOOTER, reftext="REVIEW-FOOTER", .req-data]
 REVIEW-FOOTER:: _Review footer_
 +
 --
@@ -488,6 +488,16 @@ REVIEW-FOOTER:: _Review footer_
 giving the <<REVIEW>> conducted
 before the <<DELIVERY>>
 of a <<CHILD-BRANCH>>.
+--
+
+[#DELIVERED-MESSAGE, reftext="DELIVERED-MESSAGE", .req-data]
+DELIVERED-MESSAGE:: _Delivered message_
++
+--
+Commit message
+stating that the <<DELIVERY>>
+of a <<CHILD-BRANCH>>
+has been proceeded.
 --
 
 
