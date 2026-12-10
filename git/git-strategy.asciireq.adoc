@@ -389,12 +389,24 @@ See <<GIT/MERGE>>, `--squash` option.
 This section defines additional definitions
 for generic actions.
 
-These definitions don't really have a reality,
-and need to be instantiated with actual definitions
-in the sections before.
+Actors defined in this section
+are relative positions,
+and need to be assigned
+with actual actors
+from <<actors-section>>.
 
-That's the reason why they are defined
-in a separate section.
+Defining these relative actors
+out of <<actors-section>>
+also make it clear
+which actors can actually be assigned
+in the `Actors` requirement attribute
+defined in <<req-attributes-section>>.
+
+Same with their related branches:
+the ones defined here
+need to be mapped
+with the ones
+from <<data-section>>.
 
 [#PARENT-BRANCH, reftext="PARENT-BRANCH", .req-data]
 PARENT-BRANCH:: _Parent branch_
