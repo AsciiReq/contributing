@@ -1803,8 +1803,8 @@ MAY be <<MERGE>>d from `common/main`
 * *Actors:*
 ** <<MAINTAINER>>
 
-[#REQ-FS-TOPIC-ISOLATION, reftext="REQ-FS-TOPIC-ISOLATION", .req]
-REQ-FS-TOPIC-ISOLATION:: _Filesystem topic isolation_
+[#REQ-DIR-TOPIC-ISOLATION, reftext="REQ-DIR-TOPIC-ISOLATION", .req]
+REQ-DIR-TOPIC-ISOLATION:: _Filesystem topic isolation_
 +
 --
 When a git repository hosts several <<TOPIC>>s,
