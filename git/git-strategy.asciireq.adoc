@@ -1307,18 +1307,14 @@ REQ-REVIEW-ANNOUNCE:: _DEV-DELIVERY review announce_
 For a <<DEV-DELIVERY>>,
 the message of the <<DELIVERY-READY-COMMIT>>(s)
 SHOULD announce the <<REVIEW>> that has been led,
-with a <<REVIEW-FOOTER>>.
+with one or more <<REVIEW-FOOTER>>s.
 
-The <<REVIEW-FOOTER>> MUST be "Review: <review>",
+A <<REVIEW-FOOTER>> MUST be "Review: <review>",
 
 with:
 
 review::
     Reference to the <<REVIEW>>.
-
-This requirement completes:
-
-* <<REQ-DELIVERY-READY-COMMIT>>
 --
 +
 * *Version:* 0.1
@@ -1471,11 +1467,12 @@ avoids duplicate jobs between the <<REVIEWER>>s,
 and furthermore ensures a better coverage
 of review axes.
 
-Examples:
+Examples of <<REVIEWER>> roles:
 
 * Pair <<DEVELOPER>>,
+* <<INTEGRATOR>>
 * Tester,
-* Quality Assurance,
+* Quality Assurance Manager,
 * ...
 
 [#REQ-REVIEWER-ROLES, reftext="REQ-REVIEWER-ROLES", .req]
@@ -1515,7 +1512,7 @@ REQ-REVIEW-SYNC:: _SYNC before review_
 --
 Prior to opening a <<REVIEW>>,
 the <<DEVELOPER>>
-SHOULD proceed with a <<DEV-INT-SYNC>>.
+MUST proceed with a <<DEV-INT-SYNC>>.
 --
 +
 * *Version:* 0.1
@@ -1670,21 +1667,9 @@ before the <<DEV-DELIVERY>> can be executed.
 ** <<REVIEWER>>
 ** <<INTEGRATOR>>
 
-[#REQ-ANNOUNCE-REVIEW, reftext="REQ-ANNOUNCE-REVIEW", .req]
-REQ-ANNOUNCE-REVIEW:: _Review announcement_
-+
---
-Before proposing a <<DEV-DELIVERY>>,
-the <<DEVELOPER>> MUST announce
-the <<REVIEW>> that has been led
-in the final <<DELIVERY-READY-COMMIT>> message,
-with a <<CONVENTIONAL-COMMITS>> _footer_
-(as of <<READY-TO-DELIVER-FOOTER>>).
---
-+
-* *Version:* 0.1
-* *Actors:*
-** <<DEVELOPER>>
+Once the review is done,
+see <<REQ-REVIEW-ANNOUNCE>>
+for its announce in the <<DEV-DELIVERY>> process.
 
 
 [#multi-topic-repository-section]
