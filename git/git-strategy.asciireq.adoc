@@ -479,7 +479,7 @@ as ready for <<DELIVERY>>.
 DELIVERY-READY-FOOTER:: _Delivery ready footer_
 +
 --
-<<CONVENTIONAL-COMMIT>> footer
+<<CONVENTIONAL-COMMITS>> footer
 marking a <<CHILD-BRANCH>>
 as ready for <<DELIVERY>>.
 --
@@ -488,7 +488,7 @@ as ready for <<DELIVERY>>.
 REVIEW-FOOTER:: _Review footer_
 +
 --
-<<CONVENTIONAL-COMMIT>> footer
+<<CONVENTIONAL-COMMITS>> footer
 giving the <<REVIEW>> conducted
 before the <<DELIVERY>>
 of a <<CHILD-BRANCH>>.
@@ -1344,6 +1344,7 @@ in the <<DELIVERY-READY-COMMIT>> message.
 If the <<REVIEW>> is missing,
 the <<INTEGRATOR>> MAY refuse the <<DEV-DELIVERY>>.
 --
++
 * *Version:* 0.1
 * *Actors:*
 ** <<INTEGRATOR>>
@@ -1606,7 +1607,7 @@ REQ-CLOSE-REVIEW-CONDITIONS:: _Review closure conditions_
 +
 --
 All <<REMARK>>s SHOULD be closed,
-and all <<REVIEWERS>> SHOULD have approved the <<REVIEW>>
+and all <<REVIEWER>>s SHOULD have approved the <<REVIEW>>
 before the <<REVIEW>> can be closed.
 --
 +
