@@ -799,7 +799,10 @@ REQ-SYNC-COMMIT:: _Generic SYNC merge commit_
 The message of the <<MERGE>> commit
 created on the <<CHILD-BRANCH>>
 by the <<SYNC>> action
-MUST be "SYNCED FROM <parent-branch>",
+MUST be
+
+[quote]
+SYNCED FROM <parent-branch>
 
 with:
 
@@ -1263,12 +1266,7 @@ REQ-DELIVERY-MERGE-BACK-COMMIT:: _DELIVERY merge back commit_
 The message of the <<MERGE>> back commit
 created on the <<CHILD-BRANCH>>
 by the <<DELIVERY>> action
-MUST be "DELIVERED INTO <child-branch>"
-
-with:
-
-child-branch::
-    Name of the destination <<CHILD-BRANCH>>.
+MUST be <<DELIVERED-MESSAGE>>.
 --
 +
 * *Version:* 0.1
@@ -1306,19 +1304,18 @@ See <<dev-int-sync-example>>.
 REQ-DEV-DELIVERY-READY-FOOTER:: _DEV-DELIVERY ready footer_
 +
 --
-The <<DELIVERY-READY-FOOTER>>
-for a <<DEV-DELIVERY>>
-MUST be "Delivery: ready to deliver into <parent-branch>",
+For a <<DEV-DELIVERY>>,
+the <<DELIVERY-READY-FOOTER>>
+MUST be
+
+[quote]
+Delivery: ready to deliver into <int-branch>
 
 with:
 
-parent-branch::
-    Name of the <<PARENT-BRANCH>>.
+int-branch::
+    Name of the <<INT-BRANCH>>.
 --
-
-For <<DEV-DELIVERY>>es,
-the <<PARENT-BRANCH>>
-should normally be an <<INT-BRANCH>>.
 
 [#REQ-REVIEW-ANNOUNCE, reftext="REQ-REVIEW-ANNOUNCE", .req]
 REQ-REVIEW-ANNOUNCE:: _DEV-DELIVERY review announce_
@@ -1329,7 +1326,10 @@ the message of the <<DELIVERY-READY-COMMIT>>(s)
 SHOULD announce the <<REVIEW>> that has been led,
 with one or more <<REVIEW-FOOTER>>s.
 
-A <<REVIEW-FOOTER>> MUST be "Review: <review>",
+A <<REVIEW-FOOTER>> MUST be
+
+[quote]
+Review: <review>
 
 with:
 
@@ -1368,6 +1368,26 @@ the <<INTEGRATOR>> MAY refuse the <<DEV-DELIVERY>>.
 The main interest of this requirement
 is to demonstrate the basic use case
 for the <<REVIEW-FOOTER>>.
+
+[#REQ-DEV-DELIVERED-MESSAGE, reftext="REQ-DEV-DELIVERED-MESSAGE", .req]
+REQ-DEV-DELIVERED-MESSAGE:: _DEV-DELIVERY delivered message_
++
+--
+For a <<DEV-DELIVERY>>,
+the <<DELIVERED-MESSAGE>> MUST be
+
+[quote]
+DELIVERED INTO <int-branch>
+
+with:
+
+int-branch::
+    Name of the <<INT-BRANCH>>.
+--
++
+* *Version:* 0.1
+* *Actors:*
+** <<DEVELOPER>>
 
 
 [#version-release-section]
@@ -1409,9 +1429,12 @@ step 3 is _de facto_ completed.
 REQ-VERSION-RELEASE-READY-FOOTER:: _VERSION-RELEASE ready footer_
 +
 --
-The <<DELIVERY-READY-FOOTER>>
-for a <<VERSION-RELEASE>>
-MUST be "Delivery: ready to deliver as <x.y.z>",
+For a <<VERSION-RELEASE>>,
+the <<DELIVERY-READY-FOOTER>>
+MUST be
+
+[quote]
+Delivery: ready to deliver as <x.y.z>
 
 with:
 
@@ -1426,16 +1449,15 @@ REQ-VERSION-RELEASE-MERGE-BACK-COMMIT:: _VERSION-RELEASE merge back commit_
 The message of the <<MERGE>> back commit
 created on the <<INT-BRANCH>> (<<CHILD-BRANCH>>)
 by the <<VERSION-RELEASE>> action
-MUST be "DELIVERED AS <x.y.z>"
+MUST be
+
+[quote]
+DELIVERED AS <x.y.z>
 
 with:
 
 x.y.z::
     The <<SEMVER>> version being released.
-
-This requirement amends:
-
-* <<REQ-DELIVERY-MERGE-BACK-COMMIT>>
 --
 +
 * *Version:* 0.1
