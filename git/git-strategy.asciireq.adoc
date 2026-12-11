@@ -1108,15 +1108,19 @@ the <<DELIVERER>> MUST:
 
 . ensure the <<CHILD-BRANCH>> is a direct descendant
   of the <<PARENT-BRANCH>>;
+
 ** If not, the <<DELIVERER>> MUST proceed
    with a <<SYNC>> operation
-   from the <<PARENT-BRANCH>>
-   to the <<CHILD-BRANCH>>.
+   of the <<CHILD-BRANCH>>
+   with its <<PARENT-BRANCH>>.
+
 . sum up in the <<CHANGELOG>>
   the changes of the <<CHILD-BRANCH>>
   compared with the <<PARENT-BRANCH>>;
-. push a final <<DELIVERY-READY-COMMIT>>
-  on the <<CHILD-BRANCH>>.
+
+. announce the <<CHILD-BRANCH>>
+  is ready for <<DELIVERY>>
+  with a final <<DELIVERY-READY-COMMIT>> on it.
 
 Steps 2 and 3 MAY be merged.
 --
@@ -1143,10 +1147,6 @@ details the step 3 of <<REQ-DELIVERY-PREPARATION>>.
 REQ-DELIVERY-READY-COMMIT:: _DELIVERY ready commit_
 +
 --
-The <<DELIVERER>> MUST announce
-the <<CHILD-BRANCH>> is ready for <<DELIVERY>>
-with a <<DELIVERY-READY-COMMIT>>.
-
 The message of this <<DELIVERY-READY-COMMIT>>
 MUST follow the <<CONVENTIONAL-COMMITS>> convention.
 
@@ -1160,15 +1160,34 @@ It MUST contain a <<DELIVERY-READY-FOOTER>>.
 ** <<INTEGRATOR>>
 *** In case of a <<VERSION-RELEASE>>.
 
-The goal of using the <<CONVENTIONAL-COMMITS>> convention
+The interest of using the <<CONVENTIONAL-COMMITS>> convention
 is to provide a commit message of good quality
 that the <<DELIVEREE>> will be able to reuse
-as the <<DELIVERY-SQUASH-COMMIT>> message
-on the <<PARENT-BRANCH>>.
+for the message of the <<DELIVERY>> commit
+on the <<PARENT-BRANCH>>
+specified by <<REQ-DELIVERY-SQUASH-COMMIT>>.
+
+<<CONVENTIONAL-COMMITS>> also provide a way
+to control whether the modifications
+are still compatible with the next version planned,
+or whether _MINOR_ or _MAJOR_ <<SEMVER>> versions
+should be bumped.
 
 The <<DELIVERY-READY-FOOTER>>
 identifies the commit
 as a <<DELIVERY-READY-COMMIT>>.
+
+The <<DELIVERY-READY-FOOTER>> message
+depends on the actual <<DELIVERY>> operation executed,
+therefore it is defined in the dedicated
+<<dev-delivery-section>> and <<version-release-section>> sections.
+
+Having specialized <<DELIVERY-READY-FOOTER>> messages
+may be useful for the communication
+between the <<DELIVERER>> and the <<DELIVEREE>>,
+especially when talking about <<VERSION-RELEASE>>s,
+and the target version being released
+(not applicable for <<DEV-DELIVERY>>es).
 
 '''
 
@@ -1186,6 +1205,7 @@ as follows:
 
 . a <<SQUASH-MERGE>> of the <<CHILD-BRANCH>>
   into the <<PARENT-BRANCH>>;
+
 . a <<MERGE>> back
   from the <<PARENT-BRANCH>> to the <<CHILD-BRANCH>>.
 --
@@ -1210,7 +1230,7 @@ The message of the <<SQUASH-MERGE>> commit
 created on the <<PARENT-BRANCH>>
 by the <<DELIVERY>> action
 SHOULD reuse the final <<DELIVERY-READY-COMMIT>> message,
-without the "Delivery: ready to deliver into <parent-branch>" _footer_.
+without the <<DELIVERY-READY-FOOTER>> if any.
 
 The message of this commit
 MUST follow the <<CONVENTIONAL-COMMITS>> convention.
@@ -1384,6 +1404,20 @@ MUST be performed as following:
 In case the <<RELEASE-BRANCH>>
 is used as the <<MAIN-BRANCH>>,
 step 3 is _de facto_ completed.
+
+[#REQ-VERSION-RELEASE-READY-FOOTER, reftext="REQ-VERSION-RELEASE-READY-FOOTER", .req]
+REQ-VERSION-RELEASE-READY-FOOTER:: _VERSION-RELEASE ready footer_
++
+--
+The <<DELIVERY-READY-FOOTER>>
+for a <<VERSION-RELEASE>>
+MUST be "Delivery: ready to deliver as <x.y.z>",
+
+with:
+
+x.y.z::
+    The <<SEMVER>> version being released.
+--
 
 [#REQ-VERSION-RELEASE-MERGE-BACK-COMMIT, reftext="REQ-VERSION-RELEASE-MERGE-BACK-COMMIT", .req]
 REQ-VERSION-RELEASE-MERGE-BACK-COMMIT:: _VERSION-RELEASE merge back commit_
@@ -1667,7 +1701,7 @@ before the <<DEV-DELIVERY>> can be executed.
 ** <<REVIEWER>>
 ** <<INTEGRATOR>>
 
-Once the review is done,
+Once a review is done,
 see <<REQ-REVIEW-ANNOUNCE>>
 for its announce in the <<DEV-DELIVERY>> process.
 
