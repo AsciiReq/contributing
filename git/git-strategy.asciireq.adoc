@@ -113,6 +113,10 @@ for the understanding of the capitalized keywords
 "SHOULD", "SHOULD NOT",
 "REQUIRED", "RECOMMENDED", and "OPTIONAL".
 
+Requirement identifiers
+start with the "REQ-" prefix,
+in order to identify them per se.
+
 
 [#doc-versioning-section]
 ==== Document versioning
@@ -510,8 +514,8 @@ The requirements of the git strategy are listed below.
 [#semver-versioning-section]
 === SemVer versioning
 
-[#SEMVER-VERSIONING, reftext="SEMVER-VERSIONING", .req]
-SEMVER-VERSIONING:: _SemVer versioning strategy_
+[#REQ-SEMVER-VERSIONING, reftext="REQ-SEMVER-VERSIONING", .req]
+REQ-SEMVER-VERSIONING:: _SemVer versioning strategy_
 +
 --
 The versioning strategy MUST follow the <<SEMVER>> standard.
@@ -521,8 +525,8 @@ The versioning strategy MUST follow the <<SEMVER>> standard.
 [#changelog-section]
 === Changelog
 
-[#CHANGELOG-MANDATORY, reftext="CHANGELOG-MANDATORY", .req]
-CHANGELOG-MANDATORY:: _Changelog mandatory_
+[#REQ-CHANGELOG-MANDATORY, reftext="REQ-CHANGELOG-MANDATORY", .req]
+REQ-CHANGELOG-MANDATORY:: _Changelog mandatory_
 +
 --
 The git repository MUST have a <<CHANGELOG>> file.
@@ -541,8 +545,8 @@ where this git strategy becomes applicable afterwards,
 on an existing git history,
 with a <<CHANGELOG>> file already existing or not yet.
 
-[#CHANGELOG-NAMING, reftext="CHANGELOG-NAMING", .req]
-CHANGELOG-NAMING:: _Changelog filename_
+[#REQ-CHANGELOG-NAMING, reftext="REQ-CHANGELOG-NAMING", .req]
+REQ-CHANGELOG-NAMING:: _Changelog filename_
 +
 --
 The name of the <<CHANGELOG>> file
@@ -553,8 +557,8 @@ MUST be `CHANGELOG.md` or `CHANGELOG.adoc`.
 * *Actors:*
 ** <<INTEGRATOR>>
 
-[#CHANGELOG-LOCATION, reftext="CHANGELOG-LOCATION", .req]
-CHANGELOG-NAMING:: _Changelog location_
+[#REQ-CHANGELOG-LOCATION, reftext="REQ-CHANGELOG-LOCATION", .req]
+REQ-CHANGELOG-LOCATION:: _Changelog location_
 +
 --
 The <<CHANGELOG>> file
@@ -573,8 +577,8 @@ at the root of the repository.
 [#dev-branch-section]
 ==== Development branch (DEV-BRANCH)
 
-[#DEV-BRANCH-START, reftext="DEV-BRANCH-START", .req]
-DEV-BRANCH-START:: _DEV-BRANCH start_
+[#REQ-DEV-BRANCH-START, reftext="REQ-DEV-BRANCH-START", .req]
+REQ-DEV-BRANCH-START:: _DEV-BRANCH start_
 +
 --
 A <<DEV-BRANCH>>
@@ -585,14 +589,14 @@ MUST start from an <<INT-BRANCH>> as its <<PARENT-BRANCH>>.
 * *Actors:*
 ** <<DEVELOPER>>
 
-[#DEV-BRANCH-NAMING, reftext="DEV-BRANCH-NAMING", .req]
-DEV-BRANCH-NAMING:: _DEV-BRANCH naming pattern_
+[#REQ-DEV-BRANCH-NAMING, reftext="REQ-DEV-BRANCH-NAMING", .req]
+REQ-DEV-BRANCH-NAMING:: _DEV-BRANCH naming pattern_
 +
 --
 The name of a <<DEV-BRANCH>>
 MUST follow the `<type>/<issue>/<slug>` pattern:
 
-* `<type>`: the type of the work, as of <<DEV-BRANCH-TYPE>>;
+* `<type>`: the type of the work, as of <<REQ-DEV-BRANCH-TYPE>>;
 * `<issue>`: the number of the <<GITHUB>> issue addressed by the worK;
 * `<slug>`: a short description of the work in <<KEBAB-CASE>>.
 --
@@ -615,12 +619,12 @@ from various industry sources,
 focused on what we believe is useful to track
 from the project management point of view.
 
-[#DEV-BRANCH-TYPE, reftext="DEV-BRANCH-TYPE", .req]
-DEV-BRANCH-TYPE:: _DEV-BRANCH name types_
+[#REQ-DEV-BRANCH-TYPE, reftext="REQ-DEV-BRANCH-TYPE", .req]
+REQ-DEV-BRANCH-TYPE:: _DEV-BRANCH name types_
 +
 --
 The `<type>` part of a <<DEV-BRANCH>> name
-(as of <<DEV-BRANCH-NAMING>>)
+(as of <<REQ-DEV-BRANCH-NAMING>>)
 SHOULD be one of the following types:
 
 * `feature`: new feature development;
@@ -642,8 +646,8 @@ SHOULD be one of the following types:
 [#int-branch-section]
 ==== Integration branch (INT-BRANCH)
 
-[#INT-BRANCH-START, reftext="INT-BRANCH-START", .req]
-INT-BRANCH-START:: _INT-BRANCH start_
+[#REQ-INT-BRANCH-START, reftext="REQ-INT-BRANCH-START", .req]
+REQ-INT-BRANCH-START:: _INT-BRANCH start_
 +
 --
 An <<INT-BRANCH>>
@@ -654,8 +658,8 @@ MUST start from a <<MAIN-BRANCH>> as its <<PARENT-BRANCH>>.
 * *Actors:*
 ** <<INTEGRATOR>>
 
-[#INT-BRANCH-NAMING, reftext="INT-BRANCH-NAMING", .req]
-INT-BRANCH-NAMING:: _INT-BRANCH naming pattern_
+[#REQ-INT-BRANCH-NAMING, reftext="REQ-INT-BRANCH-NAMING", .req]
+REQ-INT-BRANCH-NAMING:: _INT-BRANCH naming pattern_
 +
 --
 The name of an <<INT-BRANCH>>
@@ -678,8 +682,8 @@ to be <<VERSION-RELEASE>>d.
 [#release-branch-section]
 ==== Release branch (RELEASE-BRANCH)
 
-[#RELEASE-BRANCH-NAMING, reftext="RELEASE-BRANCH-NAMING", .req]
-RELEASE-BRANCH-NAMING:: _RELEASE-BRANCH naming pattern_
+[#REQ-RELEASE-BRANCH-NAMING, reftext="REQ-RELEASE-BRANCH-NAMING", .req]
+REQ-RELEASE-BRANCH-NAMING:: _RELEASE-BRANCH naming pattern_
 +
 --
 The name of a <<RELEASE-BRANCH>>
@@ -765,8 +769,8 @@ with the generic <<SYNC>> operation.
 
 '''
 
-[#SYNC-PROCESS, reftext="SYNC-PROCESS", .req]
-SYNC-PROCESS:: _SYNC process_
+[#REQ-SYNC-PROCESS, reftext="REQ-SYNC-PROCESS", .req]
+REQ-SYNC-PROCESS:: _Generic SYNC process_
 +
 --
 A <<SYNC>> action
@@ -786,10 +790,10 @@ into the <<CHILD-BRANCH>>.
 
 The following requirement
 details the <<MERGE>> commit
-of the <<SYNC-PROCESS>>.
+specified by <<REQ-SYNC-PROCESS>>.
 
-[#SYNC-COMMIT, reftext="SYNC-COMMIT", .req]
-SYNC-COMMIT:: _SYNC merge commit_
+[#REQ-SYNC-COMMIT, reftext="REQ-SYNC-COMMIT", .req]
+REQ-SYNC-COMMIT:: _Generic SYNC merge commit_
 +
 --
 The message of the <<MERGE>> commit
@@ -814,8 +818,8 @@ parent-branch::
 [#dev-int-sync-section]
 ===== DEV-INT-SYNC
 
-[#DEV-INT-SYNC-PROCESS, reftext="DEV-INT-SYNC-PROCESS", .req]
-DEV-INT-SYNC-PROCESS:: _DEV-INT-SYNC process_
+[#REQ-DEV-INT-SYNC-PROCESS, reftext="REQ-DEV-INT-SYNC-PROCESS", .req]
+REQ-DEV-INT-SYNC-PROCESS:: _DEV-INT-SYNC process_
 +
 --
 The <<DEV-INT-SYNC>> action
@@ -835,8 +839,8 @@ into the <<DEV-BRANCH>> (<<CHILD-BRANCH>>).
 In case of long living <<DEV-BRANCH>>es,
 avoid complex merges.
 
-[#DEV-INT-SYNC-FREQUENCY, reftext="DEV-INT-SYNC-FREQUENCY", .req]
-DEV-INT-SYNC-FREQUENCY:: _DEV-INT-SYNC frequency_
+[#REQ-DEV-INT-SYNC-FREQUENCY, reftext="REQ-DEV-INT-SYNC-FREQUENCY", .req]
+REQ-DEV-INT-SYNC-FREQUENCY:: _DEV-INT-SYNC frequency_
 +
 --
 A <<DEVELOPER>>
@@ -860,8 +864,8 @@ with simple <<DEV-INT-SYNC>>s.
 [#int-main-sync-section]
 ===== INT-MAIN-SYNC
 
-[#INT-MAIN-SYNC-PROCESS, reftext="INT-MAIN-SYNC-PROCESS", .req]
-INT-MAIN-SYNC-PROCESS:: _INT-MAIN-SYNC process_
+[#REQ-INT-MAIN-SYNC-PROCESS, reftext="REQ-INT-MAIN-SYNC-PROCESS", .req]
+REQ-INT-MAIN-SYNC-PROCESS:: _INT-MAIN-SYNC process_
 +
 --
 The <<INT-MAIN-SYNC>> action
@@ -1093,8 +1097,8 @@ the <<DELIVERER>>
 prepares the <<CHILD-BRANCH>>
 for the <<DELIVERY>>.
 
-[#DELIVERY-PREPARATION, reftext="DELIVERY-PREPARATION", .req]
-DELIVERY-PREPARATION:: _DELIVERY preparation_
+[#REQ-DELIVERY-PREPARATION, reftext="REQ-DELIVERY-PREPARATION", .req]
+REQ-DELIVERY-PREPARATION:: _DELIVERY preparation_
 +
 --
 In order to be able to proceed
@@ -1133,10 +1137,10 @@ reduces the amount of information to write in commit messages.
 '''
 
 The following requirement
-details the step 3 of <<DELIVERY-PREPARATION>>.
+details the step 3 of <<REQ-DELIVERY-PREPARATION>>.
 
-[#DELIVERY-READY-COMMIT-MESSAGE, reftext="DELIVERY-READY-COMMIT-MESSAGE", .req]
-DELIVERY-READY-COMMIT-MESSAGE:: _DELIVERY ready commit_
+[#REQ-DELIVERY-READY-COMMIT, reftext="REQ-DELIVERY-READY-COMMIT", .req]
+REQ-DELIVERY-READY-COMMIT:: _DELIVERY ready commit_
 +
 --
 The <<DELIVERER>> MUST announce
@@ -1171,8 +1175,8 @@ as a <<DELIVERY-READY-COMMIT>>.
 Then, the <<DELIVEREE>> proceeds
 with the effective <<DELIVERY>> operation.
 
-[#DELIVERY-PROCESS, reftext="DELIVERY-PROCESS", .req]
-DELIVERY-PROCESS:: _DELIVERY process_
+[#REQ-DELIVERY-PROCESS, reftext="REQ-DELIVERY-PROCESS", .req]
+REQ-DELIVERY-PROCESS:: _DELIVERY process_
 +
 --
 A <<DELIVERY>> action
@@ -1196,10 +1200,10 @@ as follows:
 '''
 
 The following requirement
-details the step 1 of <<DELIVERY-PROCESS>>.
+details the step 1 of <<REQ-DELIVERY-PROCESS>>.
 
-[#DELIVERY-SQUASH-COMMIT, reftext="DELIVERY-SQUASH-COMMIT", .req]
-DELIVERY-SQUASH-COMMIT:: _DELIVERY squash commit_
+[#REQ-DELIVERY-SQUASH-COMMIT, reftext="REQ-DELIVERY-SQUASH-COMMIT", .req]
+REQ-DELIVERY-SQUASH-COMMIT:: _DELIVERY squash commit_
 +
 --
 The message of the <<SQUASH-MERGE>> commit
@@ -1232,8 +1236,8 @@ tracks the <<DELIVERY>> operation
 between the <<CHILD-BRANCH>> and the <<PARENT-BRANCH>>
 in the commit graph.
 
-[#DELIVERY-MERGE-BACK-COMMIT, reftext="DELIVERY-MERGE-BACK-COMMIT", .req]
-DELIVERY-MERGE-BACK-COMMIT:: _DELIVERY merge back commit_
+[#REQ-DELIVERY-MERGE-BACK-COMMIT, reftext="REQ-DELIVERY-MERGE-BACK-COMMIT", .req]
+REQ-DELIVERY-MERGE-BACK-COMMIT:: _DELIVERY merge back commit_
 +
 --
 The message of the <<MERGE>> back commit
@@ -1258,8 +1262,8 @@ child-branch::
 [#dev-delivery-section]
 ===== DEV-DELIVERY
 
-[#DEV-DELIVERY-PROCESS, reftext="DEV-DELIVERY-PROCESS", .req]
-DEV-DELIVERY-PROCESS:: _DEV-DELIVERY process_
+[#REQ-DEV-DELIVERY-PROCESS, reftext="REQ-DEV-DELIVERY-PROCESS", .req]
+REQ-DEV-DELIVERY-PROCESS:: _DEV-DELIVERY process_
 +
 --
 The <<DEV-DELIVERY>> action
@@ -1278,8 +1282,8 @@ into the <<INT-BRANCH>> (<<PARENT-BRANCH>>).
 
 See <<dev-int-sync-example>>.
 
-[#DEV-DELIVERY-READY-FOOTER, reftext="DEV-DELIVERY-READY-FOOTER", .req]
-DEV-DELIVERY-READY-FOOTER:: _DEV-DELIVERY ready footer_
+[#REQ-DEV-DELIVERY-READY-FOOTER, reftext="REQ-DEV-DELIVERY-READY-FOOTER", .req]
+REQ-DEV-DELIVERY-READY-FOOTER:: _DEV-DELIVERY ready footer_
 +
 --
 The <<DELIVERY-READY-FOOTER>>
@@ -1296,8 +1300,8 @@ For <<DEV-DELIVERY>>es,
 the <<PARENT-BRANCH>>
 should normally be an <<INT-BRANCH>>.
 
-[#REVIEW-ANNOUNCE, reftext="REVIEW-ANNOUNCE", .req]
-REVIEW-ANNOUNCE:: _DEV-DELIVERY review announce_
+[#REQ-REVIEW-ANNOUNCE, reftext="REQ-REVIEW-ANNOUNCE", .req]
+REQ-REVIEW-ANNOUNCE:: _DEV-DELIVERY review announce_
 +
 --
 For a <<DEV-DELIVERY>>,
@@ -1314,7 +1318,7 @@ review::
 
 This requirement completes:
 
-* <<DELIVERY-READY-COMMIT-MESSAGE>>
+* <<REQ-DELIVERY-READY-COMMIT>>
 --
 +
 * *Version:* 0.1
@@ -1327,8 +1331,8 @@ Examples of <<REVIEW>> references:
 * Pull-request number on <<GITHUB>>,
 * ...
 
-[#REVIEW-CONTROL, reftext="REVIEW-CONTROL", .req]
-REVIEW-CONTROL:: _DEV-DELIVERY review control_
+[#REQ-REVIEW-CONTROL, reftext="REQ-REVIEW-CONTROL", .req]
+REQ-REVIEW-CONTROL:: _DEV-DELIVERY review control_
 +
 --
 Before accepting a <<DELIVERY>>,
@@ -1352,8 +1356,8 @@ for the <<REVIEW-FOOTER>>.
 [#version-release-section]
 ===== VERSION-RELEASE
 
-[#VERSION-RELEASE-PROCESS, reftext="VERSION-RELEASE-PROCESS", .req]
-VERSION-RELEASE-PROCESS:: _VERSION-RELEASE process_
+[#REQ-VERSION-RELEASE-PROCESS, reftext="REQ-VERSION-RELEASE-PROCESS", .req]
+REQ-VERSION-RELEASE-PROCESS:: _VERSION-RELEASE process_
 +
 --
 The <<VERSION-RELEASE>> action
@@ -1366,8 +1370,9 @@ MUST be performed as following:
   into the <<INT-BRANCH>> (<<PARENT-BRANCH>>).
 
 . Creation of a <<SEMVER>> tag
-  on the <<DELIVERY-SQUASH-COMMIT>>
-  on the <<MAIN-BRANCH>>.
+  on the <<SQUASH-MERGE>> commit
+  on the <<MAIN-BRANCH>>
+  specified by <<REQ-DELIVERY-SQUASH-COMMIT>>.
 
 . Alignment of the <<RELEASE-BRANCH>>,
   tracking the corresponding _MAJOR_._MINOR_ versions,
@@ -1383,8 +1388,8 @@ In case the <<RELEASE-BRANCH>>
 is used as the <<MAIN-BRANCH>>,
 step 3 is _de facto_ completed.
 
-[#VERSION-RELEASE-MERGE-BACK-COMMIT, reftext="VERSION-RELEASE-MERGE-BACK-COMMIT", .req]
-VERSION-RELEASE-MERGE-BACK-COMMIT:: _VERSION-RELEASE merge back commit_
+[#REQ-VERSION-RELEASE-MERGE-BACK-COMMIT, reftext="REQ-VERSION-RELEASE-MERGE-BACK-COMMIT", .req]
+REQ-VERSION-RELEASE-MERGE-BACK-COMMIT:: _VERSION-RELEASE merge back commit_
 +
 --
 The message of the <<MERGE>> back commit
@@ -1399,7 +1404,7 @@ x.y.z::
 
 This requirement amends:
 
-* <<DELIVERY-MERGE-BACK-COMMIT>>
+* <<REQ-DELIVERY-MERGE-BACK-COMMIT>>
 --
 +
 * *Version:* 0.1
@@ -1410,8 +1415,8 @@ This requirement amends:
 [#tags-section]
 === Tags
 
-[#SEMVER-TAG-NAMING, reftext="SEMVER-TAG-NAMING", .req]
-SEMVER-TAG-NAMING:: _SemVer tag naming pattern_
+[#REQ-SEMVER-TAG-NAMING, reftext="REQ-SEMVER-TAG-NAMING", .req]
+REQ-SEMVER-TAG-NAMING:: _SemVer tag naming pattern_
 +
 --
 The name of the <<SEMVER>> tags
@@ -1424,8 +1429,8 @@ of the <<SEMVER>> version.
 * *Actors:*
 ** <<PUBLISHER>>
 
-[#SEMVER-TAG-LOCATION, reftext="SEMVER-TAG-LOCATION", .req]
-SEMVER-TAG-LOCATION:: _SemVer tag location_
+[#REQ-SEMVER-TAG-LOCATION, reftext="REQ-SEMVER-TAG-LOCATION", .req]
+REQ-SEMVER-TAG-LOCATION:: _SemVer tag location_
 +
 --
 <<SEMVER>> tags
@@ -1443,8 +1448,8 @@ SHOULD be set on <<MAIN-BRANCH>>es.
 Reviews contribute to a higher quality
 of the work being delivered from a <<DEV-BRANCH>>.
 
-[#OPEN-REVIEW-BEFORE-DELIVERY, reftext="OPEN-REVIEW-BEFORE-DELIVERY", .req]
-OPEN-REVIEW-BEFORE-DELIVERY:: _Review before <<DEV-DELIVERY>>_
+[#REQ-DELIVERY-REVIEW, reftext="REQ-DELIVERY-REVIEW", .req]
+REQ-DELIVERY-REVIEW:: _DEV-DELIVERY review_
 +
 --
 Prior to a <<DEV-DELIVERY>>,
@@ -1472,8 +1477,8 @@ Examples:
 * Quality Assurance,
 * ...
 
-[#REVIEWER-ROLES, reftext="REVIEWER-ROLES", .req]
-REVIEWER-ROLES:: _Reviewer roles_
+[#REQ-REVIEWER-ROLES, reftext="REQ-REVIEWER-ROLES", .req]
+REQ-REVIEWER-ROLES:: _Reviewer roles_
 +
 --
 When assigning several <<REVIEWER>>s
@@ -1503,8 +1508,8 @@ with the most up-to-date diff
 of the <<DEV-BRANCH>> compared with its parent <<INT-BRANCH>>,
 so that they don't loose their time with false information.
 
-[#DEV-INT-SYNC-BEFORE-REVIEW, reftext="DEV-INT-SYNC-BEFORE-REVIEW", .req]
-DEV-INT-SYNC-BEFORE-REVIEW:: _DEV-INT-SYNC before review_
+[#REQ-REVIEW-SYNC, reftext="REQ-REVIEW-SYNC", .req]
+REQ-REVIEW-SYNC:: _SYNC before review_
 +
 --
 Prior to opening a <<REVIEW>>,
@@ -1520,8 +1525,8 @@ SHOULD proceed with a <<DEV-INT-SYNC>>.
 
 Within a review, remarks can be open.
 
-[#OPEN-REMARK, reftext="OPEN-REMARK", .req]
-OPEN-REMARK:: _Remark opening_
+[#REQ-OPEN-REMARK, reftext="REQ-OPEN-REMARK", .req]
+REQ-OPEN-REMARK:: _Remark opening_
 +
 --
 A <<REVIEWER>>
@@ -1540,8 +1545,8 @@ intends to help the <<REVIEWER>>s
 verify the fixes for their remarks,
 focusing on the changes the <<DEVELOPER>> made for it.
 
-[#FIX-REMARK, reftext="FIX-REMARK", .req]
-FIX-REMARK:: _Remark fix_
+[#REQ-FIX-REMARK, reftext="REQ-FIX-REMARK", .req]
+REQ-FIX-REMARK:: _Remark fix_
 +
 --
 When fixing a <<REMARK>> of a <<REVIEW>>,
@@ -1574,8 +1579,8 @@ The one who is responsible
 for verifying and closing a <<REMARK>>
 is usually the <<REMARK>> author himself/herself.
 
-[#CLOSE-REMARK-CONDITIONS, reftext="CLOSE-REMARK-CONDITIONS", .req]
-CLOSE-REMARK-CONDITIONS:: _Remark closure conditions
+[#REQ-CLOSE-REMARK-CONDITIONS, reftext="REQ-CLOSE-REMARK-CONDITIONS", .req]
+REQ-CLOSE-REMARK-CONDITIONS:: _Remark closure conditions_
 +
 --
 Once a <<REMARK>> of a <<REVIEW>>
@@ -1596,8 +1601,8 @@ between the <<REVIEWER>>s.
 
 '''
 
-[#CLOSE-REVIEW-CONDITIONS, reftext="CLOSE-REVIEW-CONDITIONS", .req]
-CLOSE-REVIEW-CONDITIONS:: _Review closure conditions_
+[#REQ-CLOSE-REVIEW-CONDITIONS, reftext="REQ-CLOSE-REVIEW-CONDITIONS", .req]
+REQ-CLOSE-REVIEW-CONDITIONS:: _Review closure conditions_
 +
 --
 All <<REMARK>>s SHOULD be closed,
@@ -1626,8 +1631,8 @@ is not supported by git platforms.
 That's the reason why the <<DEV-DELIVERY>> operation
 is to be processed separately.
 
-[#CLOSE-REVIEW-NO-MERGE, reftext="CLOSE-REVIEW-NO-MERGE", .req]
-CLOSE-REVIEW-NO-MERGE:: _Review closure_
+[#REQ-CLOSE-REVIEW, reftext="REQ-CLOSE-REVIEW", .req]
+REQ-CLOSE-REVIEW:: _Review closure_
 +
 --
 When closing a <<REVIEW>>,
@@ -1645,12 +1650,12 @@ MUST NOT use any _merge_ option.
 
 The following requirement
 is the direct consequence
-of <<OPEN-REVIEW-BEFORE-DELIVERY>>,
+of <<REQ-DELIVERY-REVIEW>>,
 but it makes it clear the review should be closed,
 for quality purpose.
 
-[#CLOSE-REVIEW-BEFORE-DELIVERY, reftext="CLOSE-REVIEW-BEFORE-DELIVERY", .req]
-CLOSE-REVIEW-BEFORE-DELIVERY:: _Review closed before <<DEV-DELIVERY>>_
+[#REQ-DELIVERY-REVIEW-CONDITION, reftext="REQ-DELIVERY-REVIEW-CONDITION", .req]
+REQ-DELIVERY-REVIEW-CONDITION:: _DELIVERY review condition_
 +
 --
 The <<REVIEW>>
@@ -1664,8 +1669,8 @@ before the <<DEV-DELIVERY>> can be executed.
 ** <<REVIEWER>>
 ** <<INTEGRATOR>>
 
-[#ANNOUNCE-REVIEW, reftext="ANNOUNCE-REVIEW", .req]
-ANNOUNCE-REVIEW:: _Review announcement_
+[#REQ-ANNOUNCE-REVIEW, reftext="REQ-ANNOUNCE-REVIEW", .req]
+REQ-ANNOUNCE-REVIEW:: _Review announcement_
 +
 --
 Before proposing a <<DEV-DELIVERY>>,
@@ -1691,8 +1696,8 @@ ensure the different <<TOPIC>>s
 can share the common space
 without conflicts.
 
-[#COMMON-PREFIX, reftext="COMMON-PREFIX", .req]
-COMMON-PREFIX:: _Common topic branch prefix_
+[#REQ-COMMON-PREFIX, reftext="REQ-COMMON-PREFIX", .req]
+REQ-COMMON-PREFIX:: _Common topic branch prefix_
 +
 --
 The branches of the _common_ <<TOPIC>>
@@ -1710,8 +1715,8 @@ MUST be prefixed with `common/`.
 * `common/chore/init-licensing`
 ====
 
-[#MAIN-BRANCH-NAMING, reftext="MAIN-BRANCH-NAMING", .req]
-MAIN-BRANCH-NAMING:: _Main branch naming_
+[#REQ-MAIN-BRANCH-NAMING, reftext="REQ-MAIN-BRANCH-NAMING", .req]
+REQ-MAIN-BRANCH-NAMING:: _Main branch naming_
 +
 --
 The <<MAIN-BRANCH>>,
@@ -1723,28 +1728,28 @@ MUST be named `common/main`.
 * *Actors:*
 ** <<MAINTAINER>>
 
-[#COMMON-MAIN-DEV, reftext="COMMON-MAIN-DEV", .req]
-COMMON-MAIN-DEV:: _DEV-BRANCH and DEV-DELIVERY on common/main_
+[#REQ-COMMON-MAIN-DEV, reftext="REQ-COMMON-MAIN-DEV", .req]
+REQ-COMMON-MAIN-DEV:: _DEV-BRANCH and DEV-DELIVERY on common/main_
 +
 --
 A <<DEV-BRANCH>>
 MAY start from `common/main`
-(as of <<DEV-BRANCH-START>>),
+(as of <<REQ-DEV-BRANCH-START>>),
 and a <<DEV-DELIVERY>>
 MAY be performed into `common/main`
-(as of <<DEV-DELIVERY-PROCESS>>).
+(as of <<REQ-DEV-DELIVERY-PROCESS>>).
 
 This requirement amends:
 
-* <<DEV-BRANCH-START>>
+* <<REQ-DEV-BRANCH-START>>
 --
 +
 * *Version:* 0.1
 * *Actors:*
 ** <<DEVELOPER>>
 
-[#TOPIC-MERGE-FROM-COMMON, reftext="TOPIC-MERGE-FROM-COMMON", .req]
-TOPIC-MERGE-FROM-COMMON:: _Topic merge from common/main_
+[#REQ-TOPIC-MERGE-FROM-COMMON, reftext="REQ-TOPIC-MERGE-FROM-COMMON", .req]
+REQ-TOPIC-MERGE-FROM-COMMON:: _Topic merge from common/main_
 +
 --
 The branches of a <<TOPIC>>
@@ -1756,8 +1761,8 @@ MAY be <<MERGE>>d from `common/main`
 * *Actors:*
 ** <<MAINTAINER>>
 
-[#FS-TOPIC-ISOLATION, reftext="FS-TOPIC-ISOLATION", .req]
-FS-TOPIC-ISOLATION:: _Filesystem topic isolation_
+[#REQ-FS-TOPIC-ISOLATION, reftext="REQ-FS-TOPIC-ISOLATION", .req]
+REQ-FS-TOPIC-ISOLATION:: _Filesystem topic isolation_
 +
 --
 When a git repository hosts several <<TOPIC>>s,
@@ -1768,7 +1773,7 @@ for the <<TOPIC>>.
 
 This requirement amends:
 
-* <<CHANGELOG-LOCATION>>
+* <<REQ-CHANGELOG-LOCATION>>
 --
 
 [#fs-topic-isolation-example, example]
@@ -1777,8 +1782,8 @@ This requirement amends:
 * <<CHANGELOG>>: `git/CHANGELOG.adoc`
 ====
 
-[#GIT-TOPIC-ISOLATION, reftext="GIT-TOPIC-ISOLATION", .req]
-GIT-TOPIC-ISOLATION:: _Git topic isolation_
+[#REQ-GIT-TOPIC-ISOLATION, reftext="REQ-GIT-TOPIC-ISOLATION", .req]
+REQ-GIT-TOPIC-ISOLATION:: _Git topic isolation_
 +
 --
 When a git repository hosts several <<TOPIC>>s,
@@ -1794,10 +1799,10 @@ where `<topic>` is the topic of the work.
 
 This requirement amends:
 
-* <<DEV-BRANCH-NAMING>>
-* <<INT-BRANCH-NAMING>>
-* <<RELEASE-BRANCH-NAMING>>
-* <<SEMVER-TAG-NAMING>>
+* <<REQ-DEV-BRANCH-NAMING>>
+* <<REQ-INT-BRANCH-NAMING>>
+* <<REQ-RELEASE-BRANCH-NAMING>>
+* <<REQ-SEMVER-TAG-NAMING>>
 --
 +
 * *Version:* 0.1
@@ -1831,8 +1836,8 @@ after a certain amount of time,
 the <<MAINTAINER>> may decide
 to prune old branches.
 
-[#DEV-BRANCH-PRUNING, reftext="DEV-BRANCH-PRUNING", .req]
-DEV-BRANCH-PRUNING:: _DEV-BRANCH pruning_
+[#REQ-DEV-BRANCH-PRUNING, reftext="REQ-DEV-BRANCH-PRUNING", .req]
+REQ-DEV-BRANCH-PRUNING:: _DEV-BRANCH pruning_
 +
 --
 A <<DEV-BRANCH>>
@@ -1844,8 +1849,8 @@ when decided by the <<MAINTAINER>>.
 * *Actors:*
 ** <<MAINTAINER>>
 
-[#INT-BRANCH-PRUNING, reftext="INT-BRANCH-PRUNING", .req]
-INT-BRANCH-PRUNING:: _INT-BRANCH pruning_
+[#REQ-INT-BRANCH-PRUNING, reftext="REQ-INT-BRANCH-PRUNING", .req]
+REQ-INT-BRANCH-PRUNING:: _INT-BRANCH pruning_
 +
 --
 An <<INT-BRANCH>>
