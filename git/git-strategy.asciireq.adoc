@@ -767,14 +767,15 @@ gitGraph
   branch "1.1"
   checkout "1.1"
   commit id: "1.1.0" tag: "1.1.0"
-  commit id: "1.1.1" tag: "1.1.1"
   checkout "1.0"
   commit id: "1.0.2" tag: "1.0.2"
+  checkout "1.1"
+  commit id: "1.1.1" tag: "1.1.1"
 ....
 ====
 
 In this example,
-`1.1.0` is released before `1.0.2`.
+`1.0.2` is released between `1.1.0` and `1.1.1`.
 
 
 [#sync-section]
