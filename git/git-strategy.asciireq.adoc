@@ -1619,7 +1619,7 @@ focusing on the changes the <<DEVELOPER>> made for it.
 REQ-FIX-REMARK:: _Remark fix_
 +
 --
-When fixing a <<REMARK>> of a <<REVIEW>>,
+When performing a <<REMARK-FIX>> on a <<REMARK>> of a <<REVIEW>>,
 the <<DEVELOPER>> SHOULD:
 
 * fix the <<REMARK>> with a dedicated commit;
@@ -1655,7 +1655,7 @@ REQ-CLOSE-REMARK-CONDITIONS:: _Remark closure conditions_
 --
 Once a <<REMARK>> of a <<REVIEW>>
 is fixed or answered by the <<DEVELOPER>>,
-the one who verifies and closes it
+the one who performs the <<REMARK-CLOSURE>>
 SHOULD be a <<REVIEWER>>.
 --
 +
