@@ -1622,10 +1622,12 @@ REQ-FIX-REMARK:: _Remark fix_
 When performing a <<REMARK-FIX>> on a <<REMARK>> of a <<REVIEW>>,
 the <<DEVELOPER>> SHOULD:
 
-* fix the <<REMARK>> with a dedicated commit;
-* reply to the <<REMARK>> in the <<REVIEW>>,
-  giving the commit hash
-  of the commit intended to fix the <<REMARK>>.
+* fix the <<REMARK>> with a dedicated commit
+  if the repository needs to be updated;
+* reply to the <<REMARK>> in the <<REVIEW>>
+* giving the commit hash
+  of the commit intended to fix the <<REMARK>>,
+  when applicable.
 
 If provided, the commit hash SHOULD be
 in its short form,
