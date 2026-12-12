@@ -351,14 +351,6 @@ Synchronization of an <<INT-BRANCH>>
 with its parent <<RELEASE-BRANCH>>.
 --
 
-[#RELEASE-MAIN-SYNC, reftext="RELEASE-MAIN-SYNC", .req-data]
-RELEASE-MAIN-SYNC:: _Release / main synchronization_
-+
---
-Synchronization of a <<RELEASE-BRANCH>>
-with the <<MAIN-BRANCH>>.
---
-
 [#DEV-DELIVERY, reftext="DEV-DELIVERY", .req-data]
 DEV-DELIVERY:: _Development delivery_
 +
@@ -1912,7 +1904,13 @@ TODO
 [#main-branch-multi-topic-section]
 ==== Multi topic
 
-TODO
+[#RELEASE-MAIN-SYNC, reftext="RELEASE-MAIN-SYNC", .req-data]
+RELEASE-MAIN-SYNC:: _Release / main synchronization_
++
+--
+Synchronization of a <<RELEASE-BRANCH>>
+with the <<MAIN-BRANCH>>.
+--
 
 
 [#maintenance-section]
