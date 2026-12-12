@@ -323,12 +323,20 @@ in this section.
 The following actions are defined by the git strategy
 of the AsciiReq projects.
 
-[#FIX-REMARK, reftext="FIX-REMARK", .req-data]
-FIX-REMARK:: _Remark fix_
+[#REMARK-FIX, reftext="REMARK-FIX", .req-data]
+REMARK-FIX:: _Remark fix_
 +
 --
 Action of fixing a <<REMARK>>,
 as of <<REQ-FIX-REMARK>>.
+--
+
+[#REMARK-CLOSURE, reftext="REMARK-CLOSURE", .req-data]
+REMARK-CLOSURE:: _Remark closure_
++
+--
+Action of closing a <<REMARK>>,
+as of <<REQ-CLOSE-REMARK-CONDITIONS>>.
 --
 
 [#DEV-INT-SYNC, reftext="DEV-INT-SYNC", .req-data]
