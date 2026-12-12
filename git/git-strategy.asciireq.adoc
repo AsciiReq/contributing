@@ -872,7 +872,21 @@ REQ-SYNC-COMMIT:: _Generic SYNC merge commit_
 The message of the <<MERGE>> commit
 created on the <<CHILD-BRANCH>>
 by the <<SYNC>> action
-MUST be <<SYNCED-MESSAGE>>:
+MUST be <<SYNCED-MESSAGE>>.
+--
++
+* *Version:* 0.1
+* *Actors:*
+** <<DEVELOPER>>
+*** In case of a <<DEV-INT-SYNC>>.
+** <<INTEGRATOR>>
+*** In case of an <<INT-RELEASE-SYNC>>.
+
+[#REQ-SYNCED-MESSAGE, reftext="REQ-SYNCED-MESSAGE", .req]
+REQ-SYNCED-MESSAGE:: _Synced message_
++
+--
+The <<SYNCED-MESSAGE>> MUST be
 
 [quote]
 SYNCED FROM <parent-branch>
