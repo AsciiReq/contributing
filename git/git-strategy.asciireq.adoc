@@ -524,6 +524,16 @@ of a <<CHILD-BRANCH>>
 has been proceeded.
 --
 
+[#SYNCED-MESSAGE, reftext="SYNCED-MESSAGE", .req-data]
+SYNCED-MESSAGE:: _Synced message_
++
+--
+Commit message
+stating that the <<SYNC>>
+of a <<CHILD-BRANCH>>
+has been proceeded.
+--
+
 
 [#requirements-section]
 == Requirements
@@ -833,7 +843,7 @@ REQ-SYNC-COMMIT:: _Generic SYNC merge commit_
 The message of the <<MERGE>> commit
 created on the <<CHILD-BRANCH>>
 by the <<SYNC>> action
-MUST be
+MUST be <<SYNCED-MESSAGE>>:
 
 [quote]
 SYNCED FROM <parent-branch>
