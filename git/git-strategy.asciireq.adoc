@@ -756,18 +756,17 @@ and <<SEMVER>> tags:
 config:
   theme: "base"
   gitGraph:
-    mainBranchName: "main"
+    mainBranchName: "1.1"
 ---
 gitGraph
   commit id: "1.0.0" tag: "1.0.0"
   commit id: "1.0.1" tag: "1.0.1"
-  branch "release/1.0"
-  checkout "release/1.0"
+  branch "1.0"
+  checkout "1.0"
   commit id: "1.0.2" tag: "1.0.2"
-  checkout "main"
+  checkout "1.1"
   commit id: "1.1.0" tag: "1.1.0"
   commit id: "1.1.1" tag: "1.1.1"
-  branch "release/1.1"
 ....
 ====
 
