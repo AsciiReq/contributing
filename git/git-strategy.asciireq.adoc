@@ -145,13 +145,14 @@ _Justified list attribute_ (as of <<ASCIIREQ>>, `ASCIIREQ-ATTRIBUTES-0730`),
 whose items are actors
 given as <<ASCIIREQ>>, `ASCIIREQ-CROSS-REFERENCE`s.
 
-See the <<#actors-section>> section
-for the list of possible actor values.
+The actor values:
+MUST be taken from the <<#actors-section>> section
+and MUST NOT be taken from other sections.
 --
 
 
 [#definitions-section]
-== Definitions
+== General definitions
 
 [#actors-section]
 === Actors
@@ -207,6 +208,11 @@ Prunes old <<DEV-BRANCH>>es and <<INT-BRANCH>>es
 when time has passed.
 --
 
+Other actor definitions are given
+later in this document:
+
+* <<generic-delivery-defs-section>>
+
 
 [#data-section]
 === Data
@@ -235,7 +241,7 @@ INT-BRANCH:: _Integration branch_
 --
 Integrates <<DEV-BRANCH>>es
 before the <<VERSION-RELEASE>>
-into a <<MAIN-BRANCH>>.
+into a <<RELEASE-BRANCH>>.
 --
 
 [#RELEASE-BRANCH, reftext="RELEASE-BRANCH", .req-data]
@@ -246,28 +252,13 @@ Branch receiving <<SEMVER>> _PATCHES_
 for a given _MAJOR_._MINOR_ version.
 --
 
-[#MAIN-BRANCH, reftext="MAIN-BRANCH", .req-data]
-MAIN-BRANCH:: _Main branch_
+[#DEFAULT-BRANCH, reftext="DEFAULT-BRANCH", .req-data]
+DEFAULT-BRANCH:: _Default branch_
 +
 --
-Single main branch of the repository,
+Default branch of the git repository.
 
 Usually `master` or `main`.
-
-Usually the default branch of the repository.
---
-
-[#TOPIC, reftext="TOPIC", .req-data]
-TOPIC:: _Topic_
-+
---
-Subset of files
-evolving with its own <<SEMVER>> logic
-within a git repository.
-
-The notion of _topic_
-makes sense when a single git repository
-hosts several _topics_.
 --
 
 [#REVIEW, reftext="REVIEW", .req-data]
@@ -303,6 +294,14 @@ such remarke take different names:
 * BitBucket: comments and tasks
 * ...
 --
+
+Other data definitions are given
+later in this document:
+
+* <<generic-branch-defs-section>>
+* <<generic-sync-defs-section>>
+* <<generic-delivery-defs-section>>
+* <<multi-topic-defs-section>>
 
 
 [#actions-section]
@@ -365,7 +364,7 @@ VERSION-RELEASE:: _Version release_
 --
 Delivery of a <<SEMVER>> version
 from an <<INT-BRANCH>>
-into its parent <<MAIN-BRANCH>>.
+into its parent <<RELEASE-BRANCH>>.
 --
 
 Let's identify formal actions
@@ -396,134 +395,6 @@ SQUASH-MERGE:: _Squash-merge_
 `git merge --squash` operation.
 
 See <<GIT/MERGE>>, `--squash` option.
---
-
-
-[#generic-definitions-section]
-=== Generic action definitions
-
-This section defines additional definitions
-for generic actions.
-
-Actors defined in this section
-are relative positions,
-and need to be assigned
-with actual actors
-from <<actors-section>>.
-
-Defining these relative actors
-out of <<actors-section>>
-also make it clear
-which actors can actually be assigned
-in the `Actors` requirement attribute
-defined in <<req-attributes-section>>.
-
-Same with their related branches:
-the ones defined here
-need to be mapped
-with the ones
-from <<data-section>>.
-
-[#PARENT-BRANCH, reftext="PARENT-BRANCH", .req-data]
-PARENT-BRANCH:: _Parent branch_
-+
---
-Parent branch
-of a <<CHILD-BRANCH>>.
---
-
-[#CHILD-BRANCH, reftext="CHILD-BRANCH", .req-data]
-CHILD-BRANCH:: _Child branch_
-+
---
-Child branch
-of a <<PARENT-BRANCH>>.
---
-
-[#SYNC, reftext="SYNC", .req-data]
-SYNC:: _Generic branch synchronization_
-+
---
-Generic action
-for the synchronization
-of a <<CHILD-BRANCH>>
-with its <<PARENT-BRANCH>>.
---
-
-[#DELIVERY, reftext="DELIVERY", .req-data]
-DELIVERY:: _Delivery_
-+
---
-Generic action
-for the delivery of a <<CHILD-BRANCH>>
-into a <<PARENT-BRANCH>>,
-from a <<DELIVERER>>
-to a <<DELIVEREE>>.
---
-
-[#DELIVERER, reftext="DELIVERER", .req-actor]
-DELIVERER:: _Deliverer_
-+
---
-Actor who delivers the <<CHILD-BRANCH>>
-in a generic <<DELIVERY>>.
---
-
-[#DELIVEREE, reftext="DELIVEREE", .req-actor]
-DELIVEREE:: _Deliveree_
-+
---
-Actor who receives the <<CHILD-BRANCH>>
-and integrates it into the <<PARENT-BRANCH>>
-in a generic <<DELIVERY>>.
---
-
-[#DELIVERY-READY-COMMIT, reftext="DELIVERY-READY-COMMIT", .req-data]
-DELIVERY-READY-COMMIT:: _Delivery ready commit_
-+
---
-Commit on a <<CHILD-BRANCH>>
-marking the latter
-as ready for <<DELIVERY>>.
---
-
-[#DELIVERY-READY-FOOTER, reftext="DELIVERY-READY-FOOTER", .req-data]
-DELIVERY-READY-FOOTER:: _Delivery ready footer_
-+
---
-<<CONVENTIONAL-COMMITS>> footer
-marking a <<CHILD-BRANCH>>
-as ready for <<DELIVERY>>.
---
-
-[#REVIEW-FOOTER, reftext="REVIEW-FOOTER", .req-data]
-REVIEW-FOOTER:: _Review footer_
-+
---
-<<CONVENTIONAL-COMMITS>> footer
-giving the <<REVIEW>> conducted
-before the <<DELIVERY>>
-of a <<CHILD-BRANCH>>.
---
-
-[#DELIVERED-MESSAGE, reftext="DELIVERED-MESSAGE", .req-data]
-DELIVERED-MESSAGE:: _Delivered message_
-+
---
-Commit message
-stating that the <<DELIVERY>>
-of a <<CHILD-BRANCH>>
-has been proceeded.
---
-
-[#SYNCED-MESSAGE, reftext="SYNCED-MESSAGE", .req-data]
-SYNCED-MESSAGE:: _Synced message_
-+
---
-Commit message
-stating that the <<SYNC>>
-of a <<CHILD-BRANCH>>
-has been proceeded.
 --
 
 
@@ -593,193 +464,35 @@ at the root of the repository.
 ** <<INTEGRATOR>>
 
 
-[#branches-section]
-=== Branches
+[#branch-operations-section]
+=== Branch operations
 
-[#dev-branch-section]
-==== Development branch (DEV-BRANCH)
+[#generic-branch-defs-section]
+==== Generic branch definitions
 
-[#REQ-DEV-BRANCH-START, reftext="REQ-DEV-BRANCH-START", .req]
-REQ-DEV-BRANCH-START:: _DEV-BRANCH start_
+This section defines
+common additional definitions
+for generic actions.
+
+[#PARENT-BRANCH, reftext="PARENT-BRANCH", .req-data]
+PARENT-BRANCH:: _Parent branch_
 +
 --
-A <<DEV-BRANCH>>
-MUST start from an <<INT-BRANCH>> as its <<PARENT-BRANCH>>.
+Parent branch
+of a <<CHILD-BRANCH>>.
 --
-+
-* *Version:* 0.1
-* *Actors:*
-** <<DEVELOPER>>
 
-[#REQ-DEV-BRANCH-NAMING, reftext="REQ-DEV-BRANCH-NAMING", .req]
-REQ-DEV-BRANCH-NAMING:: _DEV-BRANCH naming pattern_
+[#CHILD-BRANCH, reftext="CHILD-BRANCH", .req-data]
+CHILD-BRANCH:: _Child branch_
 +
 --
-The name of a <<DEV-BRANCH>>
-MUST follow the `<type>/<issue>/<slug>` pattern:
-
-* `<type>`: the type of the work, as of <<REQ-DEV-BRANCH-TYPE>>;
-* `<issue>`: the number of the <<GITHUB>> issue addressed by the worK;
-* `<slug>`: a short description of the work in <<KEBAB-CASE>>.
+Child branch
+of a <<PARENT-BRANCH>>.
 --
-+
-* *Version:* 0.1
-* *Actors:*
-** <<DEVELOPER>>
-
-[#dev-branch-naming-example, example]
-.Development branch name example
-====
-`feature/1/init-git-strategy`
-====
-
-About branch types,
-many resources exist
-like <<CONVENTIONAL-BRANCH>> for instance.
-The following requirement takes inspiration
-from various industry sources,
-focused on what we believe is useful to track
-from the project management point of view.
-
-[#REQ-DEV-BRANCH-TYPE, reftext="REQ-DEV-BRANCH-TYPE", .req]
-REQ-DEV-BRANCH-TYPE:: _DEV-BRANCH name types_
-+
---
-The `<type>` part of a <<DEV-BRANCH>> name
-(as of <<REQ-DEV-BRANCH-NAMING>>)
-SHOULD be one of the following types:
-
-* `feature`: new feature development;
-* `bugfix`: bug fixing;
-* `hotfix`: emergency bug fixing;
-* `doc`: documentation;
-* `spec`: specification;
-* `design`: design;
-* `refactoring`: refactoring;
-* `test`: test writing or fixing;
-* `chore`: other non-code tasks.
---
-+
-* *Version:* 0.1
-* *Actors:*
-** <<DEVELOPER>>
-
-
-[#int-branch-section]
-==== Integration branch (INT-BRANCH)
-
-[#REQ-INT-BRANCH-START, reftext="REQ-INT-BRANCH-START", .req]
-REQ-INT-BRANCH-START:: _INT-BRANCH start_
-+
---
-An <<INT-BRANCH>>
-MUST start from a <<RELEASE-BRANCH>> as its <<PARENT-BRANCH>>.
---
-+
-* *Version:* 0.1
-* *Actors:*
-** <<INTEGRATOR>>
-
-[#REQ-INT-BRANCH-NAMING, reftext="REQ-INT-BRANCH-NAMING", .req]
-REQ-INT-BRANCH-NAMING:: _INT-BRANCH naming pattern_
-+
---
-The name of an <<INT-BRANCH>>
-MUST follow the `int/x.y.z` pattern,
-where `x.y.z` is a next <<SEMVER>> version
-to be <<VERSION-RELEASE>>d.
---
-+
-* *Version:* 0.1
-* *Actors:*
-** <<INTEGRATOR>>
-
-[#int-branch-naming-example, example]
-.Integration branch name example
-====
-`int/0.1.0`
-====
-
-
-[#release-branch-section]
-==== Release branch (RELEASE-BRANCH)
-
-[#REQ-RELEASE-BRANCH-START, reftext="REQ-RELEASE-BRANCH-START", .req]
-REQ-RELEASE-BRANCH-START:: _RELEASE-BRANCH start_
-+
---
-A <<RELEASE-BRANCH>>
-MUST start from a <<SEMVER>> tag,
-or from the <<MAIN-BRANCH>>
-if no <<SEMVER>> tag exists yet.
---
-+
-* *Version:* 0.1
-* *Actors:*
-** <<PUBLISHER>>
-
-[#REQ-RELEASE-BRANCH-NAMING, reftext="REQ-RELEASE-BRANCH-NAMING", .req]
-REQ-RELEASE-BRANCH-NAMING:: _RELEASE-BRANCH naming pattern_
-+
---
-The name of a <<RELEASE-BRANCH>>
-MUST follow the `x.y` pattern,
-where `x` and `y` are the _MAJOR_ and _MINOR_ parts
-of the <<SEMVER>> version of the branch.
---
-+
-* *Version:* 0.1
-* *Actors:*
-** <<PUBLISHER>>
-
-[#release-branch-naming-example, example]
-.Release branch name example
-====
-`0.1`
-====
-
-Such branch names make it possible
-to easily point the latest <<SEMVER>> patch
-for a given _MAJOR_._MINOR_ version.
-
-[#release-branches-final-graph-example, example]
-.Final commit graph with RELEASE-BRANCHes and SEMVER tags only
-====
-Once all <<DEV-BRANCH>>es and <<INT-BRANCH>>es are gone,
-the commit graph only contains
-the <<MAIN-BRANCH>>, <<RELEASE-BRANCH>>es
-and <<SEMVER>> tags:
-
-Note that `1.0.0` and `1.0.1`
-are initially tagged on the `1.0` branch, not on `1.1`.
-
-[{MERMAID}]
-....
----
-config:
-  theme: "base"
-  gitGraph:
-    mainBranchName: "1.0"
----
-gitGraph
-  commit id: "1.0.0" tag: "1.0.0"
-  commit id: "1.0.1" tag: "1.0.1"
-  branch "1.1"
-  checkout "1.1"
-  commit id: "1.1.0" tag: "1.1.0"
-  checkout "1.0"
-  commit id: "1.0.2" tag: "1.0.2"
-  checkout "1.1"
-  commit id: "1.1.1" tag: "1.1.1"
-....
-====
-
-In this example,
-`1.0.2` is released between `1.1.0` and `1.1.1`.
 
 
 [#sync-section]
-==== Branch synchronizations
+==== Synchronizations
 
 [#sync-principle-section]
 ===== Principle
@@ -830,6 +543,30 @@ commit
   merge "int/0.1.0" id: "SYNCED FROM int/0.1.0"
 ....
 ====
+
+
+[#generic-sync-defs-section]
+===== Generic SYNC definitions
+
+[#SYNC, reftext="SYNC", .req-data]
+SYNC:: _Generic branch synchronization_
++
+--
+Generic action
+for the synchronization
+of a <<CHILD-BRANCH>>
+with its <<PARENT-BRANCH>>.
+--
+
+[#SYNCED-MESSAGE, reftext="SYNCED-MESSAGE", .req-data]
+SYNCED-MESSAGE:: _Synced message_
++
+--
+Commit message
+stating that the <<SYNC>>
+of a <<CHILD-BRANCH>>
+has been proceeded.
+--
 
 
 [#generic-sync-section]
@@ -903,94 +640,8 @@ parent-branch::
 *** In case of an <<INT-RELEASE-SYNC>>.
 
 
-[#dev-int-sync-section]
-===== DEV-INT-SYNC
-
-[#REQ-DEV-INT-SYNC-PROCESS, reftext="REQ-DEV-INT-SYNC-PROCESS", .req]
-REQ-DEV-INT-SYNC-PROCESS:: _DEV-INT-SYNC process_
-+
---
-The <<DEV-INT-SYNC>> action
-MUST be performed
-by the <<DEVELOPER>>
-as a <<SYNC>>,
-from its parent <<INT-BRANCH>> (<<PARENT-BRANCH>>)
-into the <<DEV-BRANCH>> (<<CHILD-BRANCH>>).
---
-+
-* *Version:* 0.1
-* *Actors:*
-** <<DEVELOPER>>
-
-'''
-
-In case of long living <<DEV-BRANCH>>es,
-avoid complex merges.
-
-[#REQ-DEV-INT-SYNC-FREQUENCY, reftext="REQ-DEV-INT-SYNC-FREQUENCY", .req]
-REQ-DEV-INT-SYNC-FREQUENCY:: _DEV-INT-SYNC frequency_
-+
---
-A <<DEVELOPER>>
-SHOULD regularly operate <<DEV-INT-SYNC>>s
-of their <<DEV-BRANCH>>
-with the related <<INT-BRANCH>>.
---
-+
-* *Version:* 0.1
-* *Actors:*
-** <<DEVELOPER>>
-
-What should be understood as "regularly"
-is not detailed here.
-The aim of this requirement
-is to remind the general good practice,
-and to tell it should be executed
-with simple <<DEV-INT-SYNC>>s.
-
-
-[#int-release-sync-section]
-===== INT-RELEASE-SYNC
-
-[#REQ-INT-RELEASE-SYNC-PROCESS, reftext="REQ-INT-RELEASE-SYNC-PROCESS", .req]
-REQ-INT-RELEASE-SYNC-PROCESS:: _INT-RELEASE-SYNC process_
-+
---
-The <<INT-RELEASE-SYNC>> action
-MUST be performed
-as a <<SYNC>>,
-by the <<INTEGRATOR>>
-from its parent <<RELEASE-BRANCH>> (<<PARENT-BRANCH>>)
-into the <<INT-BRANCH>> (<<CHILD-BRANCH>>).
---
-+
-* *Version:* 0.1
-* *Actors:*
-** <<INTEGRATOR>>
-
-
-[#release-main-sync-section]
-===== RELEASE-MAIN-SYNC
-
-[#REQ-RELEASE-MAIN-SYNC-PROCESS, reftext="REQ-RELEASE-MAIN-SYNC-PROCESS", .req]
-REQ-RELEASE-MAIN-SYNC-PROCESS:: _RELEASE-MAIN-SYNC process_
-+
---
-The <<RELEASE-MAIN-SYNC>> action
-MUST be performed
-as a <<SYNC>>,
-by the <<PUBLISHER>>
-from the <<MAIN-BRANCH>> (<<PARENT-BRANCH>>)
-into the <<RELEASE-BRANCH>> (<<CHILD-BRANCH>>).
---
-+
-* *Version:* 0.1
-* *Actors:*
-** <<PUBLISHER>>
-
-
 [#delivery-section]
-==== Branch deliveries
+==== Deliveries
 
 [#delivery-principle-section]
 ===== Principle
@@ -1192,6 +843,82 @@ checkout "int/0.1.0"
 ====
 
 
+[#generic-delivery-defs-section]
+===== Generic DELIVERY definitions
+
+[#DELIVERY, reftext="DELIVERY", .req-data]
+DELIVERY:: _Delivery_
++
+--
+Generic action
+for the delivery of a <<CHILD-BRANCH>>
+into a <<PARENT-BRANCH>>,
+from a <<DELIVERER>>
+to a <<DELIVEREE>>.
+--
+
+Actors defined in this section
+are relative positions,
+and need to be assigned
+with actual actors
+from <<actors-section>>.
+
+[#DELIVERER, reftext="DELIVERER", .req-actor]
+DELIVERER:: _Deliverer_
++
+--
+Actor who delivers the <<CHILD-BRANCH>>
+in a generic <<DELIVERY>>.
+--
+
+[#DELIVEREE, reftext="DELIVEREE", .req-actor]
+DELIVEREE:: _Deliveree_
++
+--
+Actor who receives the <<CHILD-BRANCH>>
+and integrates it into the <<PARENT-BRANCH>>
+in a generic <<DELIVERY>>.
+--
+
+[#DELIVERY-READY-COMMIT, reftext="DELIVERY-READY-COMMIT", .req-data]
+DELIVERY-READY-COMMIT:: _Delivery ready commit_
++
+--
+Commit on a <<CHILD-BRANCH>>
+marking the latter
+as ready for <<DELIVERY>>.
+--
+
+[#DELIVERY-READY-FOOTER, reftext="DELIVERY-READY-FOOTER", .req-data]
+DELIVERY-READY-FOOTER:: _Delivery ready footer_
++
+--
+<<CONVENTIONAL-COMMITS>> footer
+marking a <<CHILD-BRANCH>>
+as ready for <<DELIVERY>>.
+--
+
+[#REVIEW-FOOTER, reftext="REVIEW-FOOTER", .req-data]
+REVIEW-FOOTER:: _Review footer_
++
+--
+<<CONVENTIONAL-COMMITS>> footer
+giving the <<REVIEW>> conducted
+before the <<DELIVERY>>
+of a <<CHILD-BRANCH>>.
+--
+
+[#DELIVERED-MESSAGE, reftext="DELIVERED-MESSAGE", .req-data]
+DELIVERED-MESSAGE:: _Delivered message_
++
+--
+Commit message
+stating that the <<DELIVERY>>
+of a <<CHILD-BRANCH>>
+has been proceeded.
+--
+
+
 [#generic-delivery-section]
 ===== Generic DELIVERY operation
 
@@ -1240,8 +967,12 @@ Steps 2 and 3 MAY be merged.
 ** <<INTEGRATOR>>
 *** In case of a <<VERSION-RELEASE>>.
 
-TODO: Refine the relative role each actor plays
+[WARNING]
+.TODO
+====
+Refine the relative role each actor plays
 in the `Actors` allocation justifications.
+====
 
 Summing up the changes directly in the <<CHANGELOG>> file
 reduces the amount of information to write in commit messages.
@@ -1439,8 +1170,133 @@ x.y.z::
 *** In case of a <<VERSION-RELEASE>>.
 
 
+[#dev-section]
+=== Development lifecycle
+
+[#dev-branch-start-section]
+==== DEV-BRANCH creation
+
+At the beginning of a development,
+a <<DEV-BRANCH>> is created.
+
+[#REQ-DEV-BRANCH-CREATION, reftext="REQ-DEV-BRANCH-CREATION", .req]
+REQ-DEV-BRANCH-CREATION:: _DEV-BRANCH creation_
++
+--
+A <<DEV-BRANCH>>
+MUST be created
+from an <<INT-BRANCH>>
+as its <<PARENT-BRANCH>>.
+--
++
+* *Version:* 0.1
+* *Actors:*
+** <<DEVELOPER>>
+
+[#REQ-DEV-BRANCH-NAMING, reftext="REQ-DEV-BRANCH-NAMING", .req]
+REQ-DEV-BRANCH-NAMING:: _DEV-BRANCH naming pattern_
++
+--
+The name of a <<DEV-BRANCH>>
+MUST follow the `<type>/<issue>/<slug>` pattern:
+
+* `<type>`: the type of the works, as of <<REQ-DEV-BRANCH-TYPE>>;
+* `<issue>`: the number of the <<GITHUB>> issue addressed by the worK;
+* `<slug>`: a short description of the works in <<KEBAB-CASE>>.
+--
++
+* *Version:* 0.1
+* *Actors:*
+** <<DEVELOPER>>
+
+[#dev-branch-naming-example, example]
+.Development branch name example
+====
+`feature/1/init-git-strategy`
+====
+
+About branch types,
+many resources exist
+like <<CONVENTIONAL-BRANCH>> for instance.
+The following requirement takes inspiration
+from various industry sources,
+focused on what we believe is useful to track
+from the project management point of view.
+
+[#REQ-DEV-BRANCH-TYPE, reftext="REQ-DEV-BRANCH-TYPE", .req]
+REQ-DEV-BRANCH-TYPE:: _DEV-BRANCH name types_
++
+--
+The `<type>` part of a <<DEV-BRANCH>> name
+(as of <<REQ-DEV-BRANCH-NAMING>>)
+SHOULD be one of the following types:
+
+* `feature`: new feature development;
+* `bugfix`: bug fixing;
+* `hotfix`: emergency bug fixing;
+* `doc`: documentation;
+* `spec`: specification;
+* `design`: design;
+* `refactoring`: refactoring;
+* `test`: test writing or fixing;
+* `chore`: other non-code tasks.
+--
++
+* *Version:* 0.1
+* *Actors:*
+** <<DEVELOPER>>
+
+
+[#dev-int-sync-section]
+==== DEV-INT-SYNC
+
+Along the development,
+the <<DEV-BRANCH>> shall be synchronized
+with its parent <<INT-BRANCH>>.
+
+[#REQ-DEV-INT-SYNC-PROCESS, reftext="REQ-DEV-INT-SYNC-PROCESS", .req]
+REQ-DEV-INT-SYNC-PROCESS:: _DEV-INT-SYNC process_
++
+--
+The <<DEV-INT-SYNC>> action
+MUST be performed
+by the <<DEVELOPER>>
+as a <<SYNC>>,
+from its parent <<INT-BRANCH>> (<<PARENT-BRANCH>>)
+into the <<DEV-BRANCH>> (<<CHILD-BRANCH>>).
+--
++
+* *Version:* 0.1
+* *Actors:*
+** <<DEVELOPER>>
+
+In case of long living <<DEV-BRANCH>>es,
+let's avoid complex merges.
+
+[#REQ-DEV-INT-SYNC-FREQUENCY, reftext="REQ-DEV-INT-SYNC-FREQUENCY", .req]
+REQ-DEV-INT-SYNC-FREQUENCY:: _DEV-INT-SYNC frequency_
++
+--
+A <<DEVELOPER>>
+SHOULD regularly operate <<DEV-INT-SYNC>>s
+of their <<DEV-BRANCH>>
+with the related <<INT-BRANCH>>.
+--
++
+* *Version:* 0.1
+* *Actors:*
+** <<DEVELOPER>>
+
+What should be understood as "regularly"
+is not detailed here.
+The aim of this requirement
+is to remind the general good practice,
+and to tell it should be executed
+with simple <<DEV-INT-SYNC>>s.
+
+
 [#dev-delivery-section]
-===== DEV-DELIVERY
+==== DEV-DELIVERY
 
 [#REQ-DEV-DELIVERY-PROCESS, reftext="REQ-DEV-DELIVERY-PROCESS", .req]
 REQ-DEV-DELIVERY-PROCESS:: _DEV-DELIVERY process_
@@ -1515,8 +1371,73 @@ is to demonstrate the basic use case
 for the <<REVIEW-FOOTER>>.
 
 
+[#int-section]
+=== Integration lifecycle
+
+[#int-branch-start-section]
+==== INT-BRANCH creation
+
+At the beginning of the works
+for a target <<SEMVER>> version,
+an <<INT-BRANCH>> must be created.
+
+[#REQ-INT-BRANCH-CREATION, reftext="REQ-INT-BRANCH-CREATION", .req]
+REQ-INT-BRANCH-CREATION:: _INT-BRANCH creation_
++
+--
+An <<INT-BRANCH>>
+MUST be created
+from a <<RELEASE-BRANCH>>
+as its <<PARENT-BRANCH>>.
+--
++
+* *Version:* 0.1
+* *Actors:*
+** <<INTEGRATOR>>
+
+[#REQ-INT-BRANCH-NAMING, reftext="REQ-INT-BRANCH-NAMING", .req]
+REQ-INT-BRANCH-NAMING:: _INT-BRANCH naming pattern_
++
+--
+The name of an <<INT-BRANCH>>
+MUST follow the `int/x.y.z` pattern,
+where `x.y.z` is a next <<SEMVER>> version
+to be <<VERSION-RELEASE>>d.
+--
++
+* *Version:* 0.1
+* *Actors:*
+** <<INTEGRATOR>>
+
+[#int-branch-naming-example, example]
+.Integration branch name example
+====
+`int/0.1.0`
+====
+
+
+[#int-release-sync-section]
+==== INT-RELEASE-SYNC
+
+[#REQ-INT-RELEASE-SYNC-PROCESS, reftext="REQ-INT-RELEASE-SYNC-PROCESS", .req]
+REQ-INT-RELEASE-SYNC-PROCESS:: _INT-RELEASE-SYNC process_
++
+--
+The <<INT-RELEASE-SYNC>> action
+MUST be performed
+as a <<SYNC>>,
+by the <<INTEGRATOR>>
+from its parent <<RELEASE-BRANCH>> (<<PARENT-BRANCH>>)
+into the <<INT-BRANCH>> (<<CHILD-BRANCH>>).
+--
++
+* *Version:* 0.1
+* *Actors:*
+** <<INTEGRATOR>>
+
+
 [#version-release-section]
-===== VERSION-RELEASE
+==== VERSION-RELEASE
 
 [#REQ-VERSION-RELEASE-PROCESS, reftext="REQ-VERSION-RELEASE-PROCESS", .req]
 REQ-VERSION-RELEASE-PROCESS:: _VERSION-RELEASE process_
@@ -1536,11 +1457,6 @@ MUST be performed as following:
   on the <<RELEASE-BRANCH>>,
   on the <<SQUASH-MERGE>> commit
   specified by <<REQ-DELIVERY-SQUASH-COMMIT>>.
-
-. The <<PUBLISHER>>
-  MUST <<MERGE>>
-  the <<RELEASE-BRANCH>>
-  into the <<MAIN-BRANCH>>.
 --
 +
 * *Version:* 0.1
@@ -1548,17 +1464,111 @@ MUST be performed as following:
 ** <<INTEGRATOR>>
 ** <<PUBLISHER>>
 
-Considering the <<MAIN-BRANCH>>
-is usually the default branch,
-this is the continuation of the publishing process:
-make the things visible by default.
+
+[#release-section]
+=== Release lifecycle
+
+[#release-branch-section]
+==== RELEASE-BRANCH creation
+
+[#REQ-RELEASE-BRANCH-CREATION, reftext="REQ-RELEASE-BRANCH-CREATION", .req]
+REQ-RELEASE-BRANCH-CREATION:: _RELEASE-BRANCH creation_
++
+--
+A <<RELEASE-BRANCH>>
+MUST be created
+from a <<SEMVER>> tag,
+or from the <<DEFAULT-BRANCH>>
+if no <<SEMVER>> tag exists yet.
+--
++
+* *Version:* 0.1
+* *Actors:*
+** <<PUBLISHER>>
+
+[#REQ-RELEASE-BRANCH-NAMING, reftext="REQ-RELEASE-BRANCH-NAMING", .req]
+REQ-RELEASE-BRANCH-NAMING:: _RELEASE-BRANCH naming pattern_
++
+--
+The name of a <<RELEASE-BRANCH>>
+MUST follow the `x.y` pattern,
+where `x` and `y` are the _MAJOR_ and _MINOR_ parts
+of the <<SEMVER>> version of the branch.
+--
++
+* *Version:* 0.1
+* *Actors:*
+** <<PUBLISHER>>
+
+[#release-branch-naming-example, example]
+.Release branch name example
+====
+`0.1`
+====
+
+Such branch names make it possible
+to easily point the latest <<SEMVER>> patch
+for a given _MAJOR_._MINOR_ version.
+
+[#release-branches-final-graph-example, example]
+.Final commit graph with RELEASE-BRANCHes and SEMVER tags only
+====
+Once all <<DEV-BRANCH>>es and <<INT-BRANCH>>es are gone,
+the commit graph only contains
+<<RELEASE-BRANCH>>es and <<SEMVER>> tags:
+
+Note that `1.0.0` and `1.0.1`
+are initially tagged on the `1.0` branch, not on `1.1`.
+
+[{MERMAID}]
+....
+---
+config:
+  theme: "base"
+  gitGraph:
+    mainBranchName: "1.0"
+---
+gitGraph
+  commit id: "1.0.0" tag: "1.0.0"
+  commit id: "1.0.1" tag: "1.0.1"
+  branch "1.1"
+  checkout "1.1"
+  commit id: "1.1.0" tag: "1.1.0"
+  checkout "1.0"
+  commit id: "1.0.2" tag: "1.0.2"
+  checkout "1.1"
+  commit id: "1.1.1" tag: "1.1.1"
+....
+====
+
+
+[#release-publication-section]
+==== Release publication
+
+In order to make the new version visible by default,
+after a <<VERSION-RELEASE>>,
+the <<PUBLISHER>> updates the <<DEFAULT-BRANCH>>.
+
+[#REQ-DEFAULT-BRANCH-PUBLISHING, reftext="REQ-DEFAULT-BRANCH-PUBLISHING", .req]
+REQ-DEFAULT-BRANCH-PUBLISHING:: _Default branch publishing (single topic)_
++
+--
+After a <<VERSION-RELEASE>>,
+the <<PUBLISHER>>
+MUST <<MERGE>>
+the <<RELEASE-BRANCH>>
+into the <<DEFAULT-BRANCH>>.
+--
++
+* *Version:* 0.1
+* *Actors:*
+** <<PUBLISHER>>
 
 When the repository hosts a single <<TOPIC>>,
-the <<MERGE>> should be _fast-forward_.
+this <<MERGE>> should be _fast-forward_.
 
-See the <<multi-topic-section>> section otherwise.
-
-TODO: Extract the 3rd point as a specific action.
+See the <<multi-topic-section>> section
+in case of several <<TOPIC>>s.
 
 
 [#tags-section]
@@ -1597,7 +1607,7 @@ This requirement is compliant with <<REQ-VERSION-RELEASE-PROCESS>>.
 === Reviews
 
 Reviews contribute to a higher quality
-of the work being delivered from a <<DEV-BRANCH>>.
+of the works being delivered from a <<DEV-BRANCH>>.
 
 [#REQ-DELIVERY-REVIEW, reftext="REQ-DELIVERY-REVIEW", .req]
 REQ-DELIVERY-REVIEW:: _DEV-DELIVERY review_
@@ -1831,6 +1841,35 @@ for its announce in the <<DEV-DELIVERY>> process.
 [#multi-topic-section]
 === Multi topic repository
 
+[#multi-topic-principle-section]
+==== Principle
+
+Let's consider the ability for a git repository
+to host several topics.
+
+[WARNING]
+.TODO
+====
+Describe principles for multi topic management.
+====
+
+
+[#multi-topic-defs-section]
+==== Multi topic definitions
+
+[#TOPIC, reftext="TOPIC", .req-data]
+TOPIC:: _Topic_
++
+--
+Subset of files
+in a git repository
+evolving with its own <<SEMVER>> logic.
+--
+
+
+[#topic-isolation-section]
+==== Topic isolation
+
 In case several <<TOPIC>>s
 are hosted in the same repository,
 the following requirements
@@ -1872,7 +1911,7 @@ the following git item names:
 * <<SEMVER>> tags
 
 MUST be prefixed with `<topic>/`,
-where `<topic>` is the topic of the work.
+where `<topic>` is the name of the <<TOPIC>>.
 
 This requirement amends:
 
@@ -1898,25 +1937,47 @@ This requirement amends:
 ====
 
 
-[#main-branch-section]
-=== Main branch
+[#topic-commons-section]
+==== Topic commons
 
-[#main-branch-single-topic-section]
-==== Single topic
+[WARNING]
+.TODO
+====
+Describe how <<TOPIC-COMMON-MAIN-BRANCH>>
+and <<TOPIC-COMMON-DEV-BRANCH>>es
+should evolve.
+====
 
-TODO
 
+[#topic-sync-section]
+===== TOPIC-SYNC
 
-[#main-branch-multi-topic-section]
-==== Multi topic
-
-[#RELEASE-MAIN-SYNC, reftext="RELEASE-MAIN-SYNC", .req-data]
-RELEASE-MAIN-SYNC:: _Release / main synchronization_
+[#REQ-TOPIC-SYNC-PROCESS, reftext="REQ-TOPIC-SYNC-PROCESS", .req]
+REQ-TOPIC-SYNC-PROCESS:: _TOPIC-SYNC process_
 +
 --
-Synchronization of a <<RELEASE-BRANCH>>
-with the <<MAIN-BRANCH>>.
+The <<TOPIC-SYNC>> action
+MUST be performed
+as a <<SYNC>>,
+by the <<PUBLISHER>>
+from the <<TOPIC-COMMON-MAIN-BRANCH>> (<<PARENT-BRANCH>>)
+into the <<RELEASE-BRANCH>> (<<CHILD-BRANCH>>)
+of a given <<TOPIC>>.
 --
++
+* *Version:* 0.1
+* *Actors:*
+** <<PUBLISHER>>
+
+
+[#topic-publication-section]
+==== TOPIC-PUBLICATION
+
+[WARNING]
+.TODO
+====
+Describe the <<TOPIC-PUBLICATION>> process.
+====
 
 
 [#maintenance-section]
