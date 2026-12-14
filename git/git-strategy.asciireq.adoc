@@ -1923,10 +1923,38 @@ for its announce in the <<DEV-DELIVERY>> process.
 Let's consider the ability for a git repository
 to host several topics.
 
-[WARNING]
-.TODO
+Since our git strategy
+is <<SEMVER>>-centered,
+this situation
+needs to be managed.
+
+[NOTE]
+.Topic commons & topic history adherence
 ====
-Describe principles for multi topic management.
+Considering multiple topics management
+leads us to manage
+1) common base elements on the one hand,
+and 2) merges of all topics in a single final view on the other hand.
+
+As discussed in the <<delivery-section>> section,
+using regular <<MERGE>>s
+creates history dependencies
+which prevents the abilty to clean the commit graph
+in the end
+(see <<maintenance-section>>).
+
+That's the reason why,
+unlike with <<DEV-DELIVERY>>es and <<VERSION-RELEASE>>s,
+we don't work with a single <<PARENT-BRANCH>>
+for multi topics.
+
+Let's seperate
+the <<TOPIC-COMMON-MAIN-BRANCH>> as a source on the one hand,
+and the <<DEFAULT-BRANCH>> as a destination on the other hand.
+
+Whether this measure actually prevents history adherence
+between topics
+is still to be confirmed.
 ====
 
 
