@@ -507,6 +507,29 @@ MAY be an empty commit.
 * *Actors:*
 ** <<PUBLISHER>>
 
+'''
+
+Making the <<DEFAULT-BRANCH>>
+start from the <<INITIAL-COMMIT>>
+avoids git "refusing to merge unrelated histories"
+on release publications
+(<<REQ-RELEASE-PUBLICATION>>,
+<<REQ-TOPIC-PUBLICATION-PROCESS>>).
+
+[#REQ-DEFAULT-BRANCH-START, reftext="REQ-DEFAULT-BRANCH-START", .req]
+REQ-DEFAULT-BRANCH-START:: _Default branch starting point_
++
+--
+The <<DEFAULT-BRANCH>>
+MUST start
+from the <<INITIAL-COMMIT>>.
+--
++
+* *Version:* 0.1
+* *Actors:*
+** <<PUBLISHER>>
+
+
 [#branch-operations-section]
 === Branch operations
 
@@ -1216,7 +1239,7 @@ x.y.z::
 [#dev-section]
 === Development lifecycle
 
-[#dev-branch-start-section]
+[#dev-branch-creation-section]
 ==== DEV-BRANCH creation
 
 At the beginning of a development,
@@ -1417,7 +1440,7 @@ for the <<REVIEW-FOOTER>>.
 [#int-section]
 === Integration lifecycle
 
-[#int-branch-start-section]
+[#int-branch-creation-section]
 ==== INT-BRANCH creation
 
 At the beginning of the works
