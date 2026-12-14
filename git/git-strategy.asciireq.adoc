@@ -2250,11 +2250,48 @@ for a given <<TOPIC>>.
 [#topic-publication-section]
 ==== TOPIC-PUBLICATION
 
-[WARNING]
-.TODO
-====
-Describe the <<TOPIC-PUBLICATION>> process.
-====
+The <<PUBLISHER>>
+has the responsibility
+to make new versions
+visible on the <<DEFAULT-BRANCH>>.
+
+[#REQ-TOPIC-PUBLICATION-PROCESS, reftext="REQ-TOPIC-PUBLICATION-PROCESS", .req]
+REQ-TOPIC-PUBLICATION-PROCESS:: _TOPIC-PUBLICATION process_
++
+--
+When a <<VERSION-RELEASE>>
+has been processed
+for a given <<TOPIC>>,
+if the repository hosts several <<TOPIC>>s,
+the <<PUBLISHER>> MUST:
+
+* use the `--no-ff` and `--no-commit` options
+  when operating the <<MERGE>>
+  of the <<RELEASE-BRANCH>>
+  into the <<DEFAULT-BRANCH>>;
+
+* adjust the common files
+  on the <<DEFAULT-BRANCH>>
+  before committing.
+
+This requirement amends
+<<REQ-RELEASE-PUBLICATION>>.
+--
++
+* *Version:* 0.1
+* *Actors:*
+** <<PUBLISHER>>
+
+Since there are several topics in the repository,
+fast-forwarding the <<DEFAULT-BRANCH>>
+onto the <<RELEASE-BRANCH>>
+of a specific topic
+is not appropriate.
+
+The `--no-commit` option
+gives the oppotrunity
+to adjust the common files
+before committing.
 
 
 [#maintenance-section]
