@@ -1592,8 +1592,12 @@ In order to make the new version visible by default,
 after a <<VERSION-RELEASE>>,
 the <<PUBLISHER>> updates the <<DEFAULT-BRANCH>>.
 
-[#REQ-DEFAULT-BRANCH-PUBLISHING, reftext="REQ-DEFAULT-BRANCH-PUBLISHING", .req]
-REQ-DEFAULT-BRANCH-PUBLISHING:: _Default branch publishing (single topic)_
+When the repository hosts a single <<TOPIC>>,
+let's operate the general release publication
+as a _fast-forward_ <<MERGE>>.
+
+[#REQ-RELEASE-PUBLICATION, reftext="REQ-RELEASE-PUBLICATION", .req]
+REQ-RELEASE-PUBLICATION:: _Release publication (single topic)_
 +
 --
 After a <<VERSION-RELEASE>>,
@@ -1606,9 +1610,6 @@ into the <<DEFAULT-BRANCH>>.
 * *Version:* 0.1
 * *Actors:*
 ** <<PUBLISHER>>
-
-When the repository hosts a single <<TOPIC>>,
-this <<MERGE>> should be _fast-forward_.
 
 See the <<multi-topic-section>> section
 in case of several <<TOPIC>>s.
