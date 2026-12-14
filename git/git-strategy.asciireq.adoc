@@ -2099,16 +2099,111 @@ This requirement amends:
 ====
 
 
-[#topic-commons-section]
+[#common-section]
 ==== Topic commons
 
-[WARNING]
-.TODO
-====
-Describe how <<TOPIC-COMMON-MAIN-BRANCH>>
-and <<TOPIC-COMMON-DEV-BRANCH>>es
-should evolve.
-====
+[#topic-common-main-creation-section]
+===== COMMON-MAIN-BRANCH creation
+
+[#REQ-COMMON-MAIN-BRANCH-CREATION, reftext="REQ-COMMON-MAIN-BRANCH-CREATION", .req]
+REQ-COMMON-MAIN-BRANCH-CREATION:: _COMMON-MAIN-BRANCH creation_
++
+--
+The <<COMMON-MAIN-BRANCH>>
+MUST be created
+from the <<INITIAL-COMMIT>>.
+--
++
+* *Version:* 0.1
+* *Actors:*
+** <<PUBLISHER>>
+
+[#REQ-COMMON-MAIN-BRANCH-NAMING, reftext="REQ-COMMON-MAIN-BRANCH-NAMING", .req]
+REQ-COMMON-MAIN-BRANCH-NAMING:: _COMMON-MAIN-BRANCH naming_
++
+--
+The <<COMMON-MAIN-BRANCH>>,
+MUST be named `common/main`.
+--
++
+* *Version:* 0.1
+* *Actors:*
+** <<PUBLISHER>>
+
+
+[#topic-common-dev-branch-creation-section]
+===== COMMON-DEV-BRANCH creation
+
+[#REQ-COMMON-DEV-BRANCH-CREATION, reftext="REQ-COMMON-DEV-BRANCH-CREATION", .req]
+REQ-COMMON-DEV-BRANCH-CREATION:: _COMMON-DEV-BRANCH creation_
++
+--
+<<COMMON-DEV-BRANCH>>es
+MUST be created
+from the <<COMMON-MAIN-BRANCH>>
+as its <<PARENT-BRANCH>>.
+--
++
+* *Version:* 0.1
+* *Actors:*
+** <<DEVELOPER>>
+
+[#REQ-COMMON-DEV-BRANCH-NAMING, reftext="REQ-COMMON-DEV-BRANCH-NAMING", .req]
+REQ-COMMON-DEV-BRANCH-NAMING:: _COMMON-DEV-BRANCH naming_
++
+--
+<<COMMON-DEV-BRANCH>>es
+MUST be named
+as <<DEV-BRANCH>>es,
+with the additional `common/` prefix.
+--
++
+* *Version:* 0.1
+* *Actors:*
+** <<DEVELOPER>>
+
+
+[#topic-common-dev-sync-section]
+===== COMMON-DEV-SYNC
+
+[#REQ-COMMON-DEV-SYNC-PROCESS, reftext="REQ-COMMON-DEV-SYNC-PROCESS", .req]
+REQ-COMMON-DEV-SYNC-PROCESS:: _COMMON-DEV-SYNC process_
++
+--
+The <<COMMON-DEV-SYNC>> action
+MUST be performed
+by the <<DEVELOPER>>
+as a <<SYNC>>,
+from the <<COMMON-MAIN-BRANCH>> (<<PARENT-BRANCH>>)
+into the <<COMMON-DEV-BRANCH>> (<<CHILD-BRANCH>>).
+--
++
+* *Version:* 0.1
+* *Actors:*
+** <<DEVELOPER>>
+
+
+[#topic-common-dev-delivery-section]
+===== COMMON-DEV-DELIVERY
+
+[#REQ-COMMON-DEV-DELIVERY-PROCESS, reftext="REQ-COMMON-DEV-DELIVERY-PROCESS", .req]
+REQ-COMMON-DEV-DELIVERY-PROCESS:: _COMMON-DEV-DELIVERY process_
++
+--
+The <<COMMON-DEV-DELIVERY>> action
+MUST be performed
+as a <<DELIVERY>>
+between the <<DEVELOPER>> (<<DELIVERER>>)
+and the <<PUBLISHER>> (<<DELIVEREE>>)
+from the <<COMMON-DEV-BRANCH>> (<<CHILD-BRANCH>>)
+into the <<COMMON-MAIN-BRANCH>> (<<PARENT-BRANCH>>),
+with <<REVIEW>>s.
+--
++
+* *Version:* 0.1
+* *Actors:*
+** <<DEVELOPER>>
+** <<PUBLISHER>>
 
 
 [#topic-sync-section]
@@ -2125,6 +2220,26 @@ by the <<PUBLISHER>>
 from the <<COMMON-MAIN-BRANCH>> (<<PARENT-BRANCH>>)
 into the <<RELEASE-BRANCH>> (<<CHILD-BRANCH>>)
 of a given <<TOPIC>>.
+--
++
+* *Version:* 0.1
+* *Actors:*
+** <<PUBLISHER>>
+
+[#REQ-TOPIC-SYNC-FREQUENCY, reftext="REQ-TOPIC-SYNC-FREQUENCY", .req]
+REQ-TOPIC-SYNC-FREQUENCY:: _TOPIC-SYNC frequency_
++
+--
+The <<PUBLISHER>>
+SHOULD operate <<TOPIC-SYNC>>s
+of the active <<RELEASE-BRANCH>>es
+when the <<COMMON-MAIN-BRANCH>>
+has evolved.
+
+The <<PUBLISHER>>
+MUST operate a <<TOPIC-SYNC>>
+before the next <<VERSION-RELEASE>>
+for a given <<TOPIC>>.
 --
 +
 * *Version:* 0.1
