@@ -1236,6 +1236,65 @@ x.y.z::
 *** In case of a <<VERSION-RELEASE>>.
 
 
+[#delivery-reviews-section]
+===== Delivery reviews
+
+[#REQ-REVIEW-ANNOUNCE, reftext="REQ-REVIEW-ANNOUNCE", .req]
+REQ-REVIEW-ANNOUNCE:: _Review announce_
++
+--
+When <<REVIEW>>s are applicable
+for the type of <<DELIVERY>> being performed,
+the message of the <<DELIVERY-READY-COMMIT>>(s)
+SHOULD announce the <<REVIEW>> that has been led,
+with one or more <<REVIEW-FOOTER>>s.
+
+A <<REVIEW-FOOTER>> MUST be
+
+[quote]
+Review: <review>
+
+with:
+
+review::
+    Reference to the <<REVIEW>>.
+--
++
+* *Version:* 0.1
+* *Actors:*
+** <<DEVELOPER>>
+
+Examples of <<REVIEW>> references:
+
+* URL of the <<REVIEW>>,
+* Pull-request number on <<GITHUB>>,
+* ...
+
+[#REQ-REVIEW-CONTROL, reftext="REQ-REVIEW-CONTROL", .req]
+REQ-REVIEW-CONTROL:: _DEV-DELIVERY review control_
++
+--
+When <<REVIEW>>s are applicable
+for the type of <<DELIVERY>> being performed,
+before accepting a <<DELIVERY>>,
+the <<DELIVEREE>> MAY control
+that a <<REVIEW>> has actually been led
+from the <<REVIEW-FOOTER>>
+in the <<DELIVERY-READY-COMMIT>> message.
+
+If the <<REVIEW>> is missing,
+the <<DELIVEREE>> MAY refuse the <<DEV-DELIVERY>>.
+--
++
+* *Version:* 0.1
+* *Actors:*
+** <<INTEGRATOR>>
+
+The main interest of this requirement
+is to demonstrate the basic use case
+for the <<REVIEW-FOOTER>>.
+
+
 [#dev-section]
 === Development lifecycle
 
@@ -1328,7 +1387,7 @@ The <<DEV-INT-SYNC>> action
 MUST be performed
 by the <<DEVELOPER>>
 as a <<SYNC>>,
-from its parent <<INT-BRANCH>> (<<PARENT-BRANCH>>)
+from its <<INT-BRANCH>> (<<PARENT-BRANCH>>)
 into the <<DEV-BRANCH>> (<<CHILD-BRANCH>>).
 --
 +
@@ -1374,7 +1433,8 @@ as a <<DELIVERY>>
 between the <<DEVELOPER>> (<<DELIVERER>>)
 and the <<INTEGRATOR>> (<<DELIVEREE>>)
 from the <<DEV-BRANCH>> (<<CHILD-BRANCH>>)
-into the <<INT-BRANCH>> (<<PARENT-BRANCH>>).
+into the <<INT-BRANCH>> (<<PARENT-BRANCH>>),
+with <<REVIEW>>s.
 --
 +
 * *Version:* 0.1
@@ -1383,58 +1443,6 @@ into the <<INT-BRANCH>> (<<PARENT-BRANCH>>).
 ** <<INTEGRATOR>>
 
 See <<dev-int-sync-example>>.
-
-[#REQ-REVIEW-ANNOUNCE, reftext="REQ-REVIEW-ANNOUNCE", .req]
-REQ-REVIEW-ANNOUNCE:: _DEV-DELIVERY review announce_
-+
---
-For a <<DEV-DELIVERY>>,
-the message of the <<DELIVERY-READY-COMMIT>>(s)
-SHOULD announce the <<REVIEW>> that has been led,
-with one or more <<REVIEW-FOOTER>>s.
-
-A <<REVIEW-FOOTER>> MUST be
-
-[quote]
-Review: <review>
-
-with:
-
-review::
-    Reference to the <<REVIEW>>.
---
-+
-* *Version:* 0.1
-* *Actors:*
-** <<DEVELOPER>>
-
-Examples of <<REVIEW>> references:
-
-* URL of the <<REVIEW>>,
-* Pull-request number on <<GITHUB>>,
-* ...
-
-[#REQ-REVIEW-CONTROL, reftext="REQ-REVIEW-CONTROL", .req]
-REQ-REVIEW-CONTROL:: _DEV-DELIVERY review control_
-+
---
-Before accepting a <<DELIVERY>>,
-the <<DELIVEREE>> MAY control
-that a <<REVIEW>> has actually been led
-from the <<REVIEW-FOOTER>>
-in the <<DELIVERY-READY-COMMIT>> message.
-
-If the <<REVIEW>> is missing,
-the <<DELIVEREE>> MAY refuse the <<DEV-DELIVERY>>.
---
-+
-* *Version:* 0.1
-* *Actors:*
-** <<INTEGRATOR>>
-
-The main interest of this requirement
-is to demonstrate the basic use case
-for the <<REVIEW-FOOTER>>.
 
 
 [#int-section]
@@ -1493,7 +1501,7 @@ The <<INT-RELEASE-SYNC>> action
 MUST be performed
 as a <<SYNC>>,
 by the <<INTEGRATOR>>
-from its parent <<RELEASE-BRANCH>> (<<PARENT-BRANCH>>)
+from its <<RELEASE-BRANCH>> (<<PARENT-BRANCH>>)
 into the <<INT-BRANCH>> (<<CHILD-BRANCH>>).
 --
 +
@@ -1516,7 +1524,8 @@ MUST be performed as following:
   between the <<INTEGRATOR>> (<<DELIVERER>>)
   and the <<PUBLISHER>> (<<DELIVEREE>>)
   from the <<INT-BRANCH>> (<<CHILD-BRANCH>>)
-  into the <<RELEASE-BRANCH>> (<<PARENT-BRANCH>>).
+  into the <<RELEASE-BRANCH>> (<<PARENT-BRANCH>>),
+  without <<REVIEW>>s.
 
 . The <<PUBLISHER>>
   MUST create a <<SEMVER>> tag,
