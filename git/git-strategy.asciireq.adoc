@@ -228,6 +228,13 @@ Changelog file,
 usually at the root of the git repository.
 --
 
+[#INITIAL-COMMIT, reftext="INITIAL-COMMIT", .req-data]
+INITIAL-COMMIT:: _Initial commit_
++
+--
+Initial commit of the repository.
+--
+
 [#DEV-BRANCH, reftext="DEV-BRANCH", .req-data]
 DEV-BRANCH:: _Development branch_
 +
@@ -463,6 +470,42 @@ at the root of the repository.
 * *Actors:*
 ** <<INTEGRATOR>>
 
+
+[#repo-init-section]
+=== Repository initialization
+
+An initial commit is required,
+in as much as it constitutes
+a starting point
+for a couple of branches.
+
+[#REQ-INITIAL-COMMIT-REQUIRED, reftext="REQ-INITIAL-COMMIT-REQUIRED", .req]
+REQ-INITIAL-COMMIT-REQUIRED:: _Initial commit required_
++
+--
+The repository
+MUST start
+with an <<INITIAL-COMMIT>>.
+--
++
+* *Version:* 0.1
+* *Actors:*
+** <<PUBLISHER>>
+
+Apart from the fact that we need an initial commit,
+there are no specific expectations on it.
+
+[#REQ-INITIAL-COMMIT-CONTENT, reftext="REQ-INITIAL-COMMIT-CONTENT", .req]
+REQ-INITIAL-COMMIT-CONTENT:: _Initial commit content_
++
+--
+The <<INITIAL-COMMIT>>
+MAY be an empty commit.
+--
++
+* *Version:* 0.1
+* *Actors:*
+** <<PUBLISHER>>
 
 [#branch-operations-section]
 === Branch operations
@@ -1478,7 +1521,7 @@ REQ-RELEASE-BRANCH-CREATION:: _RELEASE-BRANCH creation_
 A <<RELEASE-BRANCH>>
 MUST be created
 from a <<SEMVER>> tag,
-or from the <<DEFAULT-BRANCH>>
+or from the <<INITIAL-COMMIT>>
 if no <<SEMVER>> tag exists yet.
 --
 +
