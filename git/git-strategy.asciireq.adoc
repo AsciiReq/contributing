@@ -664,8 +664,11 @@ into the <<CHILD-BRANCH>>.
 * *Actors:*
 ** <<DEVELOPER>>
 *** In case of a <<DEV-INT-SYNC>>.
+*** In case of a <<COMMON-DEV-SYNC>>.
 ** <<INTEGRATOR>>
 *** In case of an <<INT-RELEASE-SYNC>>.
+** <<PUBLISHER>>
+*** In case of a <<TOPIC-SYNC>>.
 
 '''
 
@@ -687,8 +690,11 @@ MUST be <<SYNCED-MESSAGE>>.
 * *Actors:*
 ** <<DEVELOPER>>
 *** In case of a <<DEV-INT-SYNC>>.
+*** In case of a <<COMMON-DEV-SYNC>>.
 ** <<INTEGRATOR>>
 *** In case of an <<INT-RELEASE-SYNC>>.
+** <<PUBLISHER>>
+*** In case of a <<TOPIC-SYNC>>.
 
 [#REQ-SYNCED-MESSAGE, reftext="REQ-SYNCED-MESSAGE", .req]
 REQ-SYNCED-MESSAGE:: _Synced message_
@@ -709,8 +715,11 @@ parent-branch::
 * *Actors:*
 ** <<DEVELOPER>>
 *** In case of a <<DEV-INT-SYNC>>.
+*** In case of a <<COMMON-DEV-SYNC>>.
 ** <<INTEGRATOR>>
 *** In case of an <<INT-RELEASE-SYNC>>.
+** <<PUBLISHER>>
+*** In case of a <<TOPIC-SYNC>>.
 
 
 [#delivery-section]
@@ -1036,16 +1045,10 @@ Steps 2 and 3 MAY be merged.
 * *Version:* 0.1
 * *Actors:*
 ** <<DEVELOPER>>
-*** In case of a <<DEV-DELIVERY>>.
+*** In case of a <<DEV-DELIVERY>>, as the <<DELIVERER>>.
+*** In case of a <<COMMON-DEV-DELIVERY>>, as the <<DELIVERER>>.
 ** <<INTEGRATOR>>
-*** In case of a <<VERSION-RELEASE>>.
-
-[WARNING]
-.TODO
-====
-Refine the relative role each actor plays
-in the `Actors` allocation justifications.
-====
+*** In case of a <<VERSION-RELEASE>>, as the <<DELIVERER>>.
 
 Summing up the changes directly in the <<CHANGELOG>> file
 reduces the amount of information to write in commit messages.
@@ -1068,9 +1071,10 @@ It MUST contain a <<DELIVERY-READY-FOOTER>>.
 * *Version:* 0.1
 * *Actors:*
 ** <<DEVELOPER>>
-*** In case of a <<DEV-DELIVERY>>.
+*** In case of a <<DEV-DELIVERY>>, as the <<DELIVERER>>.
+*** In case of a <<COMMON-DEV-DELIVERY>>, as the <<DELIVERER>>.
 ** <<INTEGRATOR>>
-*** In case of a <<VERSION-RELEASE>>.
+*** In case of a <<VERSION-RELEASE>>, as the <<DELIVERER>>.
 
 The interest of using the <<CONVENTIONAL-COMMITS>> convention
 is to provide a commit message of good quality
@@ -1116,9 +1120,10 @@ x.y.z::
 * *Version:* 0.1
 * *Actors:*
 ** <<DEVELOPER>>
-*** In case of a <<DEV-DELIVERY>>.
+*** In case of a <<DEV-DELIVERY>>, as the <<DELIVERER>>.
+*** In case of a <<COMMON-DEV-DELIVERY>>, as the <<DELIVERER>>.
 ** <<INTEGRATOR>>
-*** In case of a <<VERSION-RELEASE>>.
+*** In case of a <<VERSION-RELEASE>>, as the <<DELIVERER>>.
 
 Having specialized <<DELIVERY-READY-FOOTER>> messages
 may be useful for the communication
@@ -1151,9 +1156,10 @@ as follows:
 * *Version:* 0.1
 * *Actors:*
 ** <<INTEGRATOR>>
-*** In case of a <<DEV-DELIVERY>>.
+*** In case of a <<DEV-DELIVERY>>, as the <<DELIVEREE>>.
 ** <<PUBLISHER>>
-*** In case of a <<VERSION-RELEASE>>.
+*** In case of a <<VERSION-RELEASE>>, as the <<DELIVEREE>>.
+*** In case of a <<COMMON-DEV-DELIVERY>>, as the <<DELIVEREE>>.
 
 '''
 
@@ -1177,9 +1183,10 @@ MUST follow the <<CONVENTIONAL-COMMITS>> convention.
 * *Version:* 0.1
 * *Actors:*
 ** <<INTEGRATOR>>
-*** In case of a <<DEV-DELIVERY>>.
+*** In case of a <<DEV-DELIVERY>>, as the <<DELIVEREE>>.
 ** <<PUBLISHER>>
-*** In case of a <<VERSION-RELEASE>>.
+*** In case of a <<VERSION-RELEASE>>, as the <<DELIVEREE>>.
+*** In case of a <<COMMON-DEV-DELIVERY>>, as the <<DELIVEREE>>.
 
 The reuse of the <<DELIVERY-READY-COMMIT>> message
 is just a RECOMMENDATION
@@ -1207,9 +1214,10 @@ MUST be <<DELIVERED-MESSAGE>>.
 * *Version:* 0.1
 * *Actors:*
 ** <<INTEGRATOR>>
-*** In case of a <<DEV-DELIVERY>>.
+*** In case of a <<DEV-DELIVERY>>, as the <<DELIVEREE>>.
 ** <<PUBLISHER>>
-*** In case of a <<VERSION-RELEASE>>.
+*** In case of a <<VERSION-RELEASE>>, as the <<DELIVEREE>>.
+*** In case of a <<COMMON-DEV-DELIVERY>>, as the <<DELIVEREE>>.
 
 [#REQ-DELIVERED-MESSAGE, reftext="REQ-DELIVERED-MESSAGE", .req]
 REQ-DELIVERED-MESSAGE:: _Delivered message_
@@ -1238,9 +1246,10 @@ x.y.z::
 * *Version:* 0.1
 * *Actors:*
 ** <<INTEGRATOR>>
-*** In case of a <<DEV-DELIVERY>>.
+*** In case of a <<DEV-DELIVERY>>, as the <<DELIVEREE>>.
 ** <<PUBLISHER>>
-*** In case of a <<VERSION-RELEASE>>.
+*** In case of a <<VERSION-RELEASE>>, as the <<DELIVEREE>>.
+*** In case of a <<COMMON-DEV-DELIVERY>>, as the <<DELIVEREE>>.
 
 
 [#delivery-reviews-section]
@@ -1270,6 +1279,8 @@ review::
 * *Version:* 0.1
 * *Actors:*
 ** <<DEVELOPER>>
+*** In case of a <<DEV-DELIVERY>>, as the <<DELIVERER>>.
+*** In case of a <<COMMON-DEV-DELIVERY>>, as the <<DELIVERER>>.
 
 Examples of <<REVIEW>> references:
 
@@ -1290,12 +1301,15 @@ from the <<REVIEW-FOOTER>>
 in the <<DELIVERY-READY-COMMIT>> message.
 
 If the <<REVIEW>> is missing,
-the <<DELIVEREE>> MAY refuse the <<DEV-DELIVERY>>.
+the <<DELIVEREE>> MAY refuse the <<DELIVERY>>.
 --
 +
 * *Version:* 0.1
 * *Actors:*
 ** <<INTEGRATOR>>
+*** In case of a <<DEV-DELIVERY>>, as the <<DELIVEREE>>.
+** <<PUBLISHER>>
+*** In case of a <<COMMON-DEV-DELIVERY>>, as the <<DELIVEREE>>.
 
 The main interest of this requirement
 is to demonstrate the basic use case
