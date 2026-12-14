@@ -404,6 +404,13 @@ SQUASH-MERGE:: _Squash-merge_
 See <<GIT/MERGE>>, `--squash` option.
 --
 
+Other action definitions are given
+later in this document:
+
+* <<generic-sync-defs-section>>
+* <<generic-delivery-defs-section>>
+* <<multi-topic-defs-section>>
+
 
 [#requirements-section]
 == Requirements
@@ -1949,7 +1956,7 @@ we don't work with a single <<PARENT-BRANCH>>
 for multi topics.
 
 Let's seperate
-the <<TOPIC-COMMON-MAIN-BRANCH>> as a source on the one hand,
+the <<COMMON-MAIN-BRANCH>> as a source on the one hand,
 and the <<DEFAULT-BRANCH>> as a destination on the other hand.
 
 Whether this measure actually prevents history adherence
@@ -1968,6 +1975,57 @@ TOPIC:: _Topic_
 Subset of files
 in a git repository
 evolving with its own <<SEMVER>> logic.
+--
+
+[#COMMON-MAIN-BRANCH, reftext="COMMON-MAIN-BRANCH", .req-data]
+COMMON-MAIN-BRANCH:: _Main branch for topic commons_
++
+--
+Single main branch
+for <<TOPIC>> common elements.
+
+Acts as the source <<PARENT-BRANCH>>
+for all <<TOPIC>>s.
+--
+
+[#COMMON-DEV-BRANCH, reftext="#COMMON-DEV-BRANCH", .req-data]
+COMMON-DEV-BRANCH:: _Development branch for topic commons_
++
+--
+Development branch
+for <<TOPIC>> common elements.
+--
+
+[#COMMON-DEV-SYNC, reftext="#COMMON-DEV-SYNC", .req-data]
+COMMON-DEV-SYNC:: _Development synchronization for topic commons_
++
+--
+Synchronization of a <<COMMON-DEV-BRANCH>>
+with its parent <<COMMON-MAIN-BRANCH>>.
+--
+
+[#COMMON-DEV-DELIVERY, reftext="#COMMON-DEV-DELIVERY", .req-data]
+COMMON-DEV-DELIVERY:: _Development delivery for topic commons_
++
+--
+Delivery of a <<COMMON-DEV-BRANCH>>
+into its parent <<COMMON-MAIN-BRANCH>>.
+--
+
+[#TOPIC-SYNC, reftext="TOPIC-SYNC", .req-data]
+TOPIC-SYNC:: _Topic synchronization_
++
+--
+Synchronization of a <<TOPIC>> <<RELEASE-BRANCH>>
+with the <<COMMON-MAIN-BRANCH>>.
+--
+
+[#TOPIC-PUBLICATION, reftext="TOPIC-PUBLICATION", .req-data]
+TOPIC-PUBLICATION:: _Topic publication_
++
+--
+Publication of a <<TOPIC>> <<SEMVER>> tag
+into the <<DEFAULT-BRANCH>>.
 --
 
 
@@ -2064,7 +2122,7 @@ The <<TOPIC-SYNC>> action
 MUST be performed
 as a <<SYNC>>,
 by the <<PUBLISHER>>
-from the <<TOPIC-COMMON-MAIN-BRANCH>> (<<PARENT-BRANCH>>)
+from the <<COMMON-MAIN-BRANCH>> (<<PARENT-BRANCH>>)
 into the <<RELEASE-BRANCH>> (<<CHILD-BRANCH>>)
 of a given <<TOPIC>>.
 --
