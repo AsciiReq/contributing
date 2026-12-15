@@ -38,7 +38,7 @@ which is precisely the "clean and light" goal.
 
 However, the document in its current state has:
 
-* one provably broken requirement (release publication, M1);
+// * one provably broken requirement (release publication, M1);
 * a self-admittedly unconfirmed multi-topic design (M2);
 * no conflict-handling model at all (M3);
 * significant operational blind spots:
@@ -57,42 +57,42 @@ empty Tables appendix).
 == Major findings (design level)
 
 
-=== M1 — `REQ-RELEASE-PUBLICATION` is broken for maintenance releases
-
-The requirement (line 1652) states:
-
-[quote]
-____
-After a VERSION-RELEASE,
-the PUBLISHER MUST MERGE
-the RELEASE-BRANCH
-into the DEFAULT-BRANCH.
-____
-
-It is preceded by the intent to operate the publication
-"as a _fast-forward_ MERGE" (lines 1648-1650).
-
-The document's own final-graph example (lines 1609-1638)
-proves the maintenance scenario is in scope:
-`1.0.2` is released on branch `1.0` *after* `1.1.0` exists.
-At that point:
-
-* the merge is not fast-forwardable
-  (`1.0` and `1.1` have diverged),
-  contradicting the stated intent;
-* unconditionally merging an old maintenance line
-  into the default branch produces a hybrid tree
-  (`1.1.0` + `1.0.2`)
-  that was never a released state,
-  with likely conflicts and possible regressions.
-
-*Fix:*
-restrict publication to the newest release line
-(e.g. "the DEFAULT-BRANCH follows the latest MAJOR.MINOR"),
-or define explicitly the non-fast-forward policy
-for single-topic mode
-(which `REQ-TOPIC-PUBLICATION-PROCESS` does
-for multi-topic only).
+// === M1 — `REQ-RELEASE-PUBLICATION` is broken for maintenance releases
+//
+// The requirement (line 1652) states:
+//
+// [quote]
+// ____
+// After a VERSION-RELEASE,
+// the PUBLISHER MUST MERGE
+// the RELEASE-BRANCH
+// into the DEFAULT-BRANCH.
+// ____
+//
+// It is preceded by the intent to operate the publication
+// "as a _fast-forward_ MERGE" (lines 1648-1650).
+//
+// The document's own final-graph example (lines 1609-1638)
+// proves the maintenance scenario is in scope:
+// `1.0.2` is released on branch `1.0` *after* `1.1.0` exists.
+// At that point:
+//
+// * the merge is not fast-forwardable
+//   (`1.0` and `1.1` have diverged),
+//   contradicting the stated intent;
+// * unconditionally merging an old maintenance line
+//   into the default branch produces a hybrid tree
+//   (`1.1.0` + `1.0.2`)
+//   that was never a released state,
+//   with likely conflicts and possible regressions.
+//
+// *Fix:*
+// restrict publication to the newest release line
+// (e.g. "the DEFAULT-BRANCH follows the latest MAJOR.MINOR"),
+// or define explicitly the non-fast-forward policy
+// for single-topic mode
+// (which `REQ-TOPIC-PUBLICATION-PROCESS` does
+// for multi-topic only).
 
 
 === M2 — The multi-topic core is unproven and underspecified
@@ -580,8 +580,8 @@ Also worth noting:
 
 == Prioritized recommendations
 
-. Fix `REQ-RELEASE-PUBLICATION` for maintenance lines (M1) —
-  a correctness bug users will hit on their first backport.
+// . Fix `REQ-RELEASE-PUBLICATION` for maintenance lines (M1) —
+//   a correctness bug users will hit on their first backport.
 
 . Resolve or de-scope the multi-topic design (M2) —
   don't release a normative "still to be confirmed".

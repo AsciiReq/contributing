@@ -1654,6 +1654,8 @@ REQ-RELEASE-PUBLICATION:: _Release publication (single topic)_
 +
 --
 After a <<VERSION-RELEASE>>,
+if the <<SEMVER>> version is the highest one ever published
+for the current repository,
 the <<PUBLISHER>>
 MUST <<MERGE>>
 the <<RELEASE-BRANCH>>
@@ -2123,7 +2125,8 @@ This requirement amends:
 REQ-COMMON-MAIN-BRANCH-CREATION:: _COMMON-MAIN-BRANCH creation_
 +
 --
-The <<COMMON-MAIN-BRANCH>>
+When a git repository hosts several <<TOPIC>>s,
+the <<COMMON-MAIN-BRANCH>>
 MUST be created
 from the <<INITIAL-COMMIT>>.
 --
@@ -2277,6 +2280,8 @@ When a <<VERSION-RELEASE>>
 has been processed
 for a given <<TOPIC>>,
 if the repository hosts several <<TOPIC>>s,
+and if the <<SEMVER>> version is the highest one ever published
+for the current <<TOPIC>>,
 the <<PUBLISHER>> MUST:
 
 * use the `--no-ff` and `--no-commit` options
