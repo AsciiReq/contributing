@@ -2312,6 +2312,27 @@ gives the oppotrunity
 to adjust the common files
 before committing.
 
+'''
+
+The <<DEFAULT-BRANCH>>
+may be aligned with the <<COMMON-MAIN-BRANCH>>
+before a <<TOPIC>>
+has been delivered.
+
+[#REQ-DEFAULT-COMMON-SYNC, reftext="REQ-DEFAULT-COMMON-SYNC", .req]
+REQ-DEFAULT-COMMON-SYNC:: _DEFAULT-BRANCH / COMMON-MAIN-BRANCH synchronization_
++
+--
+The <<PUBLISHER>>
+MAY operate <<SYNC>>s
+from the <<COMMON-MAIN-BRANCH>> (<<PARENT-BRANCH>>)
+into the <<DEFAULT-BRANCH>> (<<CHILD-BRANCH>>).
+--
++
+* *Version:* 0.1
+* *Actors:*
+** <<PUBLISHER>>
+
 
 [#maintenance-section]
 === Repository maintenance
