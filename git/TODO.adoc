@@ -1,0 +1,623 @@
+= Git strategy — critical review and TODOs
+// SPDX-License-Identifier: CC-BY-4.0
+
+Critical review of `git/git-strategy.asciireq.adoc`
+(document version 0.1.0, 2478 lines),
+performed on 2026-12-15 against:
+
+* the AsciiReq specification 0.1;
+* the actual state of this repository at commit `57ecd23`,
+  which already practices the strategy
+  (`common/main`, `git/0.1`, `git/int/0.1.0`,
+  `git/feature/1/init-git-strategy`).
+
+The AsciiDoc cross-reference check (`git/check-asciidoc.sh`) passes
+on the reviewed document:
+all cross references resolve.
+
+Line numbers below refer to `git/git-strategy.asciireq.adoc`
+as of commit `57ecd23`.
+
+
+== Summary judgment
+
+The core delivery mechanism —
+squash-merge into the parent branch,
+plus a `DELIVERED INTO` merge-back on the child branch,
+then pruning —
+is a sound design that solves the real problem
+of squash-merges losing delivery tracking,
+while keeping parent branches prunable and light.
+
+The dogfooding evidence works:
+`common/main` contains exactly one clean commit
+(`chore: initialize licensing`)
+instead of the 14 noisy development commits of
+`common/chore/init-licensing`,
+which is precisely the "clean and light" goal.
+
+However, the document in its current state has:
+
+* one provably broken requirement (release publication, M1);
+* a self-admittedly unconfirmed multi-topic design (M2);
+* no conflict-handling model at all (M3);
+* significant operational blind spots:
+  forks, authorship, tooling (M4);
+* a normatively incoherent review-enforcement chain (M6);
+* a set of internal inconsistencies,
+  including the document's own examples
+  and the live-repo practice
+  contradicting its own normative requirements (m4, m5).
+
+It is clearly a work in progress
+(`:revdate: TODO`,
+empty Tables appendix).
+
+
+== Major findings (design level)
+
+
+=== M1 — `REQ-RELEASE-PUBLICATION` is broken for maintenance releases
+
+The requirement (line 1652) states:
+
+[quote]
+____
+After a VERSION-RELEASE,
+the PUBLISHER MUST MERGE
+the RELEASE-BRANCH
+into the DEFAULT-BRANCH.
+____
+
+It is preceded by the intent to operate the publication
+"as a _fast-forward_ MERGE" (lines 1648-1650).
+
+The document's own final-graph example (lines 1609-1638)
+proves the maintenance scenario is in scope:
+`1.0.2` is released on branch `1.0` *after* `1.1.0` exists.
+At that point:
+
+* the merge is not fast-forwardable
+  (`1.0` and `1.1` have diverged),
+  contradicting the stated intent;
+* unconditionally merging an old maintenance line
+  into the default branch produces a hybrid tree
+  (`1.1.0` + `1.0.2`)
+  that was never a released state,
+  with likely conflicts and possible regressions.
+
+*Fix:*
+restrict publication to the newest release line
+(e.g. "the DEFAULT-BRANCH follows the latest MAJOR.MINOR"),
+or define explicitly the non-fast-forward policy
+for single-topic mode
+(which `REQ-TOPIC-PUBLICATION-PROCESS` does
+for multi-topic only).
+
+
+=== M2 — The multi-topic core is unproven and underspecified
+
+The note at lines 1952-1979 ends with:
+
+[quote]
+____
+Whether this measure actually prevents history adherence
+between topics is still to be confirmed.
+____
+
+A normative, SemVer-versioned document
+should not ship a load-bearing design
+that it describes as unconfirmed.
+Structurally:
+
+* `REQ-TOPIC-SYNC` is a `SYNC`,
+  i.e. a true `MERGE` of `common/main` into release branches
+  (line 2226).
+  Since release branches are never pruned,
+  the common history is permanently anchored
+  into every topic's release branch:
+  adherence through the shared lineage is guaranteed,
+  not prevented.
+
+* `REQ-TOPIC-PUBLICATION-PROCESS` requires `--no-ff` merges
+  of each topic's release branch into the `DEFAULT-BRANCH`,
+  plus manually "adjusting the common files" before committing
+  (lines 2280-2290).
+  This is hand-waving:
+  it is unspecified which files, how,
+  and who decides the final tree.
+  The `DEFAULT-BRANCH` accumulates one merge commit
+  per topic release (patches included),
+  and its content becomes a manually curated union
+  with no requirement defining its end state.
+
+*Fix:*
+either resolve the design question before 0.1.0 is released
+(e.g. define the default branch as an explicit integration view
+with a specified tree policy),
+or mark the whole multi-topic section as experimental,
+and define the default-branch tree contract.
+
+
+=== M3 — No conflict model anywhere
+
+For a document whose sole subject is git operations,
+conflict handling is entirely absent:
+
+* `REQ-DELIVERY-PREPARATION` step 2 (line 1034)
+  requires every deliverer to edit the `CHANGELOG`
+  against the parent.
+  Concurrent deliveries into the same `INT-BRANCH`
+  target the same changelog section,
+  so the strategy structurally guarantees
+  recurring changelog conflicts,
+  at sync time and/or at delivery time.
+  Nothing says who resolves them,
+  or whether the branch must be re-prepared.
+
+* Nothing defines what happens
+  if the parent moves between the `DELIVERY-READY-COMMIT`
+  and the `SQUASH-MERGE`
+  (the preparation check is only "beforehand").
+
+* No requirement covers conflict-resolution ownership
+  (`DELIVERER` vs `DELIVEREE`)
+  for either `SYNC` or `DELIVERY` actions.
+
+*Fix:*
+add requirements for:
+
+* re-validation of the descendant condition at delivery time;
+* a re-prepare rule when the parent moved;
+* conflict-resolution ownership.
+
+Consider a changelog strategy that avoids same-region edits
+(per-branch entry files,
+or footer-driven generation from Conventional Commits).
+
+
+=== M4 — Operational reality: platforms, forks, authorship, tooling
+
+The document acknowledges that
+"the DELIVERY process defined by this document
+is not supported by git platforms" (lines 1890-1893),
+but stops there:
+
+* *Fork-based contributions are unaddressed.*
+  This is an open-source project strategy;
+  external contributors work from forks.
+  The integrator cannot push the mandatory
+  `DELIVERED INTO` merge-back to a fork's branch.
+  As written, the `DEV-DELIVERY` process is only executable
+  for actors with write access to the contributor's branch.
+
+* *Closing the review without merge* (`REQ-CLOSE-REVIEW`)
+  means the PR will display as closed, not merged, permanently.
+  The only durable link between the PR
+  and the delivered commits is the `REVIEW-FOOTER` —
+  and the document never says whether the `REVIEW-FOOTER`(s)
+  must be carried into the squash commit message
+  (`REQ-DELIVERY-SQUASH-COMMIT` only says
+  to drop the `DELIVERY-READY-FOOTER`).
+  Traceability of the only anchoring mechanism
+  is left to chance.
+
+* *Authorship is unaddressed.*
+  `git merge --squash` + commit
+  attributes the squash commit to the integrator.
+  The live repo already works around this
+  with `Co-authored-by:` trailers (commit `081b51a`),
+  but no requirement mandates it.
+  For an open-source strategy,
+  this omission silently strips contributors of attribution.
+
+* *No tooling.*
+  Every delivery is a manual multi-step operation
+  (squash, commit, push, merge back, push).
+  No companion script or CI requirements exist,
+  despite the ceremony being highly automatable.
+
+*Fix:*
+require attribution preservation (`Co-authored-by` or `--author`)
+in `REQ-DELIVERY-SQUASH-COMMIT`;
+specify `REVIEW-FOOTER` carry-over;
+define the fork workflow
+(e.g. integrator mirrors the branch inside the main repo
+for the merge-back);
+add a tooling/enforcement section.
+
+
+=== M5 — `int/x.y.z` branch naming freezes a version that may change
+
+`REQ-INT-BRANCH-NAMING` (line 1493)
+embeds the target version in the branch name,
+while the document itself anticipates version drift:
+Conventional Commits give
+"a way to control whether the modifications
+are still compatible with the next version planned,
+or whether MINOR or MAJOR SEMVER versions should be bumped"
+(lines 1086-1090).
+
+If `int/0.1.1` grows into `0.2.0`,
+the branch name is wrong
+and there is no renaming procedure.
+
+Related:
+`REQ-RELEASE-BRANCH-CREATION` says the release branch
+is created "from a SEMVER tag" (line 1570) —
+but not which tag (latest? latest on the parent line?),
+leaving a hole for the exact divergence cases
+the final-graph example depicts.
+
+*Fix:*
+specify the tag selection rule,
+and define either a renaming procedure for integration branches,
+or an integration-branch naming
+that doesn't commit to a version
+(`int/x.y-next` style).
+
+
+=== M6 — The review-enforcement chain is normatively incoherent
+
+Read together, the requirements are ambiguous
+about whether a delivery without a review is conformant:
+
+[cols="3,4,2"]
+|===
+h|Requirement
+h|Statement
+h|Level
+
+|`REQ-DEV-DELIVERY-PROCESS` (line 1447)
+|delivery "MUST be performed ... with REVIEWs"
+|MUST?
+(is "with REVIEWs" part of the MUST?)
+
+|`REQ-DELIVERY-REVIEW` (line 1709)
+|developer "SHOULD open a REVIEW"
+|SHOULD
+
+|`REQ-DELIVERY-REVIEW-CONDITION` (line 1918)
+|review "SHOULD be closed before the DEV-DELIVERY"
+|SHOULD
+
+|`REQ-REVIEW-CONTROL` (line 1291)
+|deliveree "MAY control ... MAY refuse"
+|MAY
+|===
+
+A `DEV-DELIVERY` with no review at all
+satisfies three of these four requirements.
+Additionally:
+
+* `REQ-REVIEW-CONTROL`'s title
+  ("DEV-DELIVERY review control")
+  doesn't match its body
+  (it also covers `COMMON-DEV-DELIVERY`);
+
+* no requirement defines who opens reviews
+  for commons deliveries
+  (`REQ-DELIVERY-REVIEW` only mentions `DEV-DELIVERY`);
+
+* `VERSION-RELEASE`s have no review at all —
+  the one operation that cuts a public tag
+  is the least controlled.
+
+*Fix:*
+decide and state one normative level
+for the review chain end-to-end;
+give the version release at least
+a lightweight verification requirement
+(changelog correctness, tag placement).
+
+
+== Moderate findings
+
+
+=== m1 — Actor definitions lag behind the multi-topic usage
+
+* `DEVELOPER` "Develops a DEV-BRANCH,
+  and prepares it for a DEV-DELIVERY into an INT-BRANCH"
+  (line 163) —
+  but developers also develop `COMMON-DEV-BRANCH`es.
+
+* `PUBLISHER` "Publishes SEMVER versions
+  from INT-BRANCHes onto a RELEASE-BRANCH" (line 192) —
+  but the publisher also receives `COMMON-DEV-DELIVERY`s,
+  performs `TOPIC-SYNC`s,
+  and publishes into the `DEFAULT-BRANCH`.
+
+* `REVIEWER` only reviews `DEV-BRANCH`es (line 172),
+  yet commons deliveries also require reviews.
+
+* The pruning requirements
+  (`REQ-DEV-BRANCH-PRUNING` line 2326,
+  `REQ-INT-BRANCH-PRUNING` line 2339)
+  don't cover `COMMON-DEV-BRANCH`es —
+  yet `common/chore/init-licensing`
+  is exactly such a delivered branch awaiting pruning.
+
+* Nothing defines the `<topic>` naming pattern
+  (kebab-case? allowed characters?)
+  even though it is used as a directory name,
+  branch prefix, and tag prefix.
+
+
+=== m2 — No enforcement model
+
+Nothing about branch protection,
+no prohibition of force-push,
+no prohibition of committing to a delivered branch
+(the `DELIVERED INTO` merge-back
+should be a terminal state — unstated),
+and nothing normatively forbids ad-hoc rebase synchronizations
+outside the `SYNC` model:
+the "merges instead of rebases" stance
+is only a recommendation in prose (lines 587-590),
+and `REQ-SYNC-PROCESS` only constrains actions
+that are already `SYNC`s.
+
+
+=== m3 — Traceability rot is built in
+
+The strategy prunes `DEV-BRANCH`es,
+but `REQ-FIX-REMARK` instructs developers
+to reference raw commit hashes in review threads
+(lines 1816-1819).
+After pruning (and garbage collection),
+those hashes dangle.
+
+Same for the bisect story:
+after pruning,
+granularity on integration branches
+is one squash per delivery.
+
+The document should specify a retention policy
+(e.g. prune only after the containing version is tagged,
+plus N versions)
+instead of the fully discretionary
+"when decided by the MAINTAINER" (line 2332).
+
+
+=== m4 — The document's examples contradict its own requirements
+
+* The delivery example labels the ready footer
+  "Dev-delivery: ready" (lines 891, 898),
+  but `REQ-DELIVERY-READY-FOOTER` mandates
+  "Delivery: ready to deliver into <parent-branch>".
+
+* All examples use unprefixed names
+  (`feature/1/init-git-strategy`, `int/0.1.0`, `0.1`),
+  while `REQ-GIT-TOPIC-ISOLATION` mandates `git/`-prefixed names
+  for multi-topic repositories —
+  and this very repository is already multi-topic
+  (`git/0.1`, `git/int/0.1.0` exist).
+
+* `REQ-DEV-DELIVERY-PROCESS` points to the DEV-INT-SYNC example
+  (line 1466)
+  where it should point to the delivery example
+  (`#dev-delivery-example`, line 867).
+
+
+=== m5 — Live-repo practice diverges from the final requirements
+
+* The merge commits on `git/feature/1/init-git-strategy` read
+  "DEV/INT SYNC FROM git/int/0.1.0"
+  (commits `239906d`, `8afc2a3`)
+  instead of the mandated
+  "SYNCED FROM <parent-branch>" (`REQ-SYNCED-MESSAGE`).
+
+* The delivery-ready footer used was
+  "Dev-delivery: ready" (commit `1af5d42`).
+
+* `common/chore/init-licensing` violates
+  `REQ-COMMON-DEV-BRANCH-NAMING`
+  (no `<issue>` component).
+
+* Commons were merged into `git/int/0.1.0` directly
+  (commit `487a868`)
+  rather than into the release branch
+  as `REQ-TOPIC-SYNC-PROCESS` prescribes.
+
+Understandable for a work in progress,
+but the document and the repository must be reconciled:
+either the requirements are right
+and the repository is non-conforming,
+or the requirements encode the wrong practice.
+
+
+=== m6 — Modeling and portability issues
+
+* "This requirement amends: ..."
+  (lines 2066-2068, 2091-2097, 2291-2292)
+  is an unmodeled mechanism —
+  AsciiReq already provides the justified `Refers` attribute
+  for exactly this.
+
+* `REQ-DEV-BRANCH-NAMING` hard-codes `GITHUB` issues (line 1350),
+  contradicting the platform-agnostic `REVIEW`/`REMARK` definitions
+  listing GitLab and BitBucket (lines 279-302),
+  and leaving no fallback for issue-less work.
+
+* `REQ-SEMVER-VERSIONING`
+  ("The versioning strategy MUST follow the SEMVER standard")
+  is vague:
+  SemVer governs APIs;
+  for a documentation repository
+  nothing defines what a breaking change means.
+
+* The `hotfix` branch type (line 1381)
+  is semantically indistinguishable from `bugfix`
+  given the single DEV → INT → RELEASE flow.
+
+* Practical nit:
+  a `<topic>`-prefixed ref namespace forbids a branch
+  literally named like the topic
+  (git d/f conflict, e.g. `git` vs `git/0.1`),
+  and `git/0.1.0`-style tags surprise some semver tooling —
+  worth a warning note.
+
+
+== Minor / editorial
+
+[cols="1,3"]
+|===
+h|Location
+h|Issue
+
+|line 5
+|`:revdate: TODO` — unfinished.
+
+|line 40
+|Self-URL wrong twice over:
+missing the `git/` path segment,
+and using the document version (`0.1.0`) as the ref,
+which matches no existing ref —
+in multi-topic the tag would be `git/0.1.0` anyway.
+
+|lines 2005, 2013, 2021
+|`reftext="#COMMON-DEV-BRANCH"` etc. —
+stray `#` breaks `ASCIIREQ-XREF-0900` consistency;
+renders as `#COMMON-DEV-BRANCH`.
+
+|lines 424-429, 2056-2069
+|`REQ-SEMVER-VERSIONING` and `REQ-DIR-TOPIC-ISOLATION`
+are the only requirements missing
+the `Version`/`Actors` attribute blocks
+(and the latter "amends" other requirements,
+making the omission more visible).
+
+|lines 2457-2478
+|Tables appendix is a `<TODO>` placeholder.
+
+|lines 1679-1680
+|"`x.y.z` pattern: where" — stray colon.
+
+|line 258
+|"Branch receiving SEMVER PATCHES" —
+it also receives the initial `x.y.0`;
+inaccurate definition.
+
+|line 1400
+|lowercase "shall" —
+per RFC-8174 it silently reads as non-normative.
+
+|lines 595, 870
+|"The following charts demonstrates" —
+subject/verb disagreement (twice).
+
+|line 102
+|"processed by tier tools" —
+presumably "third-party tools".
+
+|line 297
+|"remarke" → "remarks".
+
+|line 1350
+|"worK" → "work".
+
+|line 1963
+|"abilty" → "ability".
+
+|line 1972
+|"seperate" → "separate".
+
+|line 1885
+|"shoud" → "should".
+
+|line 2306
+|"oppotrunity" → "opportunity".
+
+|lines 891, 895
+|Trailing spaces in Mermaid commit ids
+("Dev-delivery: ready ",
+"DELIVERED INTO int/0.1.0 ").
+|===
+
+Also worth noting:
+
+* `REQ-DEV-BRANCH-NAMING` is a MUST
+  while its `<type>` values are only SHOULD
+  (`REQ-DEV-BRANCH-TYPE`) — a normative leak;
+
+* `REQ-CLOSE-REMARK-CONDITIONS` lists `DEVELOPER` as an actor
+  with the justification "SHOULD NOT close" —
+  a negative statement hiding inside an actor justification
+  is semantically muddled.
+
+
+== What is genuinely good
+
+* The squash + merge-back delivery is a sound invention:
+  delivery tracking stays visible on the child
+  (`DELIVERED INTO ...`),
+  the parent stays ancestry-free,
+  pruning stays possible.
+  The note block at lines 822-859 correctly diagnoses
+  why plain squash-merges lose trackability.
+
+* Merge-based synchronization preserves short-term,
+  bisectable history without rewriting —
+  the argument at lines 573-590 is directionally right.
+
+* The generic `SYNC`/`DELIVERY` abstraction
+  with `DELIVERER`/`DELIVEREE` roles is DRY,
+  and using AsciiReq's justified list attributes
+  (level-3 justifications per actor,
+  e.g. "In case of a `DEV-INT-SYNC`")
+  is skillful spec authoring.
+
+* Honest separation of what/why throughout;
+  requirement granularity is mostly
+  one verifiable statement per requirement.
+
+* Multi-topic is at least contemplated —
+  most git strategies ignore it entirely.
+
+* Dogfooding is real and demonstrably achieves the stated goal
+  (one clean commit on `common/main`).
+
+
+== Prioritized recommendations
+
+. Fix `REQ-RELEASE-PUBLICATION` for maintenance lines (M1) —
+  a correctness bug users will hit on their first backport.
+
+. Resolve or de-scope the multi-topic design (M2) —
+  don't release a normative "still to be confirmed".
+
+. Add a conflict model (M3) —
+  ownership, re-preparation, changelog strategy.
+
+. Close the operational gaps (M4) —
+  fork workflow, mandatory `Co-authored-by`,
+  `REVIEW-FOOTER` carry-over, a tooling section.
+
+. Specify version-drift handling for `int/x.y.z`
+  and the release-branch tag source (M5).
+
+. Make the review chain normatively coherent (M6),
+  and define who reviews commons and releases.
+
+. Update actor definitions for multi-topic;
+  extend pruning to `COMMON-DEV-BRANCH`es;
+  define the topic naming pattern (m1, m3, retention policy).
+
+. Editorial pass (Minor / editorial),
+  and reconcile examples and live-repo practice
+  with the final requirements (m4, m5).
+
+. Consider a "lite mode" for solo or small-team repositories —
+  the current ceremony
+  (5 roles, 3-4 branch levels, per-version integration branches)
+  is heavy for a 1-2 person documentation project,
+  and nothing prevents the strategy from scaling down.
+
+
+Overall verdict:
+a thoughtful, unusually well-formalized git strategy
+with one broken requirement,
+an unresolved extension (multi-topic),
+and operational gaps
+that must be closed before 0.1.0 earns the authority
+its RFC-2119 vocabulary claims.
