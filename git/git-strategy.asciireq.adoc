@@ -1850,6 +1850,10 @@ Once a <<REMARK>> of a <<REVIEW>>
 is fixed or answered by the <<DEVELOPER>>,
 the one who performs the <<REMARK-CLOSURE>>
 SHOULD be a <<REVIEWER>>.
+
+Before closing the <<REMARK>>,
+the <<REVIEWER>> SHOULD drop a reply
+to the <<REMARK>>.
 --
 +
 * *Version:* 0.1
