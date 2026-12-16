@@ -283,6 +283,8 @@ such reviews take different names:
 * GitLab: MR (Merge-Request)
 * BitBucket: PR (Pull-Request)
 * ...
+
+AsciiReq projects rely on the <<GITHUB>> platform.
 --
 
 [#REMARK, reftext="REMARK", .req-data]
@@ -300,6 +302,27 @@ such remarke take different names:
 * GitLab: threads
 * BitBucket: comments and tasks
 * ...
+
+AsciiReq projects rely on the <<GITHUB>> platform.
+--
+
+[#ISSUE, reftext="ISSUE", .req-data]
+ISSUE:: _Issue_
++
+--
+Issue in the bugtracker
+associated with the git repository.
+
+Identified by an identifier.
+
+The bugtracker is usually implemeted by the git platform:
+
+* GitHub
+* GitLab
+* BitBucket with Jira
+* ...
+
+AsciiReq projects rely on the <<GITHUB>> platform.
 --
 
 Other data definitions are given
@@ -1346,7 +1369,7 @@ The name of a <<DEV-BRANCH>>
 MUST follow the `<type>/<issue>/<slug>` pattern:
 
 * `<type>`: the type of the works, as of <<REQ-DEV-BRANCH-TYPE>>;
-* `<issue>`: the number of the <<GITHUB>> issue addressed by the worK;
+* `<issue>`: the identifier of the <<ISSUE>> addressed by the worKs;
 * `<slug>`: a short description of the works in <<KEBAB-CASE>>.
 --
 +
