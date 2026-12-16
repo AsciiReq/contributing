@@ -1852,8 +1852,15 @@ the one who performs the <<REMARK-CLOSURE>>
 SHOULD be a <<REVIEWER>>.
 
 Before closing the <<REMARK>>,
-the <<REVIEWER>> SHOULD drop a reply
-to the <<REMARK>>.
+the <<REVIEWER>> SHOULD add a reply
+to the <<REMARK>>:
+
+* with the details of the actions
+  led to verify
+  the <<REMARK>> has actually been fixed;
+* or with the reference
+  of another open <<REMARK>> or <<ISSUE>>
+  covering the subject of the initial <<REMARK>>.
 --
 +
 * *Version:* 0.1
