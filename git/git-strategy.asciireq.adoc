@@ -329,16 +329,15 @@ of the AsciiReq projects.
 REMARK-FIX:: _Remark fix_
 +
 --
-Action of fixing a <<REMARK>>,
-as of <<REQ-FIX-REMARK>>.
+Action of fixing a <<REMARK>>.
 --
 
-[#REMARK-CLOSURE, reftext="REMARK-CLOSURE", .req-data]
-REMARK-CLOSURE:: _Remark closure_
+[#REMARK-VERIFICATION, reftext="REMARK-VERIFICATION", .req-data]
+REMARK-VERIFICATION:: _Remark verification_
 +
 --
-Action of closing a <<REMARK>>,
-as of <<REQ-CLOSE-REMARK-CONDITIONS>>.
+Action of verifying <<REMARK>>,
+in order to close it.
 --
 
 [#DEV-INT-SYNC, reftext="DEV-INT-SYNC", .req-data]
@@ -1839,16 +1838,16 @@ is for readability only.
 '''
 
 The one who is responsible
-for verifying and closing a <<REMARK>>
-is usually the <<REMARK>> author himself/herself.
+for verifying and closing a remark
+is usually the author of the remark himself/herself.
 
-[#REQ-CLOSE-REMARK-CONDITIONS, reftext="REQ-CLOSE-REMARK-CONDITIONS", .req]
-REQ-CLOSE-REMARK-CONDITIONS:: _Remark closure conditions_
+[#REQ-VERIFY-REMARK, reftext="REQ-VERIFY-REMARK", .req]
+REQ-VERIFY-REMARK:: _Remark verification_
 +
 --
 Once a <<REMARK>> of a <<REVIEW>>
 is fixed or answered by the <<DEVELOPER>>,
-the one who performs the <<REMARK-CLOSURE>>
+the one who performs the <<REMARK-VERIFICATION>>
 SHOULD be a <<REVIEWER>>.
 
 Before closing the <<REMARK>>,
@@ -1869,9 +1868,9 @@ to the <<REMARK>>:
 ** <<DEVELOPER>>
 *** The <<DEVELOPER>> SHOULD NOT close the <<REMARK>> himself/herself.
 
-The authorship aspect is left apart on purpose:
+The authorship of the remark is left apart on purpose in the requirement:
 the team may decide to share remark verifications
-between the <<REVIEWER>>s.
+between the reviewers.
 
 '''
 
