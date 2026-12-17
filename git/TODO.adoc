@@ -39,7 +39,7 @@ which is precisely the "clean and light" goal.
 However, the document in its current state has:
 
 * one provably broken requirement (release publication, M1);
-* a self-admittedly unconfirmed multi-topic design (M2);
+// * a self-admittedly unconfirmed multi-topic design (M2);
 * no conflict-handling model at all (M3);
 * significant operational blind spots:
   forks, authorship, tooling (M4);
@@ -95,49 +95,49 @@ for single-topic mode
 for multi-topic only).
 
 
-=== M2 — The multi-topic core is unproven and underspecified
-
-The note at lines 1952-1979 ends with:
-
-[quote]
-____
-Whether this measure actually prevents history adherence
-between topics is still to be confirmed.
-____
-
-A normative, SemVer-versioned document
-should not ship a load-bearing design
-that it describes as unconfirmed.
-Structurally:
-
-* `REQ-TOPIC-SYNC` is a `SYNC`,
-  i.e. a true `MERGE` of `common/main` into release branches
-  (line 2226).
-  Since release branches are never pruned,
-  the common history is permanently anchored
-  into every topic's release branch:
-  adherence through the shared lineage is guaranteed,
-  not prevented.
-
-* `REQ-TOPIC-PUBLICATION-PROCESS` requires `--no-ff` merges
-  of each topic's release branch into the `DEFAULT-BRANCH`,
-  plus manually "adjusting the common files" before committing
-  (lines 2280-2290).
-  This is hand-waving:
-  it is unspecified which files, how,
-  and who decides the final tree.
-  The `DEFAULT-BRANCH` accumulates one merge commit
-  per topic release (patches included),
-  and its content becomes a manually curated union
-  with no requirement defining its end state.
-
-*Fix:*
-either resolve the design question before 0.1.0 is released
-(e.g. define the default branch as an explicit integration view
-with a specified tree policy),
-or mark the whole multi-topic section as experimental,
-and define the default-branch tree contract.
-
+// === M2 — The multi-topic core is unproven and underspecified
+//
+// The note at lines 1952-1979 ends with:
+//
+// [quote]
+// ____
+// Whether this measure actually prevents history adherence
+// between topics is still to be confirmed.
+// ____
+//
+// A normative, SemVer-versioned document
+// should not ship a load-bearing design
+// that it describes as unconfirmed.
+// Structurally:
+//
+// * `REQ-TOPIC-SYNC` is a `SYNC`,
+//   i.e. a true `MERGE` of `common/main` into release branches
+//   (line 2226).
+//   Since release branches are never pruned,
+//   the common history is permanently anchored
+//   into every topic's release branch:
+//   adherence through the shared lineage is guaranteed,
+//   not prevented.
+//
+// * `REQ-TOPIC-PUBLICATION-PROCESS` requires `--no-ff` merges
+//   of each topic's release branch into the `DEFAULT-BRANCH`,
+//   plus manually "adjusting the common files" before committing
+//   (lines 2280-2290).
+//   This is hand-waving:
+//   it is unspecified which files, how,
+//   and who decides the final tree.
+//   The `DEFAULT-BRANCH` accumulates one merge commit
+//   per topic release (patches included),
+//   and its content becomes a manually curated union
+//   with no requirement defining its end state.
+//
+// *Fix:*
+// either resolve the design question before 0.1.0 is released
+// (e.g. define the default branch as an explicit integration view
+// with a specified tree policy),
+// or mark the whole multi-topic section as experimental,
+// and define the default-branch tree contract.
+//
 
 === M3 — No conflict model anywhere
 
@@ -583,8 +583,8 @@ Also worth noting:
 . Fix `REQ-RELEASE-PUBLICATION` for maintenance lines (M1) —
   a correctness bug users will hit on their first backport.
 
-. Resolve or de-scope the multi-topic design (M2) —
-  don't release a normative "still to be confirmed".
+// . Resolve or de-scope the multi-topic design (M2) —
+//   don't release a normative "still to be confirmed".
 
 . Add a conflict model (M3) —
   ownership, re-preparation, changelog strategy.

@@ -1973,6 +1973,15 @@ for its announce in the <<DEV-DELIVERY>> process.
 [#multi-topic-section]
 === Multi topic repository
 
+[WARNING]
+.Multi-topic is experimental
+====
+The whole multi-topic section is _experimental_:
+it is unproven and underspecified
+(as of the critical review, remark M2),
+and may be reworked or dropped before 0.1.0.
+====
+
 [#multi-topic-principle-section]
 ==== Principle
 
