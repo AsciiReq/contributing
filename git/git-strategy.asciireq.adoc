@@ -2039,9 +2039,8 @@ for its announce in the <<DEV-DELIVERY>> process.
 .Multi-topic is experimental
 ====
 The whole multi-topic section is _experimental_:
-it is unproven and underspecified
-(as of the critical review, remark M2),
-and may be reworked or dropped before 0.1.0.
+it is unproven and underspecified,
+and may be reworked or dropped in a future version.
 ====
 
 [#multi-topic-principle-section]
