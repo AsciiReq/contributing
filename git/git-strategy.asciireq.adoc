@@ -296,7 +296,7 @@ created by a <<REVIEWER>>
 within a <<REVIEW>>.
 
 Depending on the git platform,
-such remarke take different names:
+such remarks take different names:
 
 * GitHub: comments
 * GitLab: threads
