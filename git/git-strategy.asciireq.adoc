@@ -348,6 +348,10 @@ in this section.
 The following actions are defined by the git strategy
 of the AsciiReq projects.
 
+'''
+
+Revew actions.
+
 [#REMARK-FIX, reftext="REMARK-FIX", .req-data]
 REMARK-FIX:: _Remark fix_
 +
@@ -377,6 +381,10 @@ such action takes different names:
 * ...
 --
 
+'''
+
+Synchronizations.
+
 [#DEV-INT-SYNC, reftext="DEV-INT-SYNC", .req-data]
 DEV-INT-SYNC:: _Development / integration synchronization_
 +
@@ -392,6 +400,10 @@ INT-RELEASE-SYNC:: _Integration / release synchronization_
 Synchronization of an <<INT-BRANCH>>
 with its parent <<RELEASE-BRANCH>>.
 --
+
+'''
+
+Deliveries and publications.
 
 [#DEV-DELIVERY, reftext="DEV-DELIVERY", .req-data]
 DEV-DELIVERY:: _Development delivery_
@@ -409,6 +421,16 @@ Delivery of a <<SEMVER>> version
 from an <<INT-BRANCH>>
 into its parent <<RELEASE-BRANCH>>.
 --
+
+[#RELEASE-PUBLICATION, reftext="RELEASE-PUBLICATION", .req-data]
+RELEASE-PUBLICATION:: _Release publication_
++
+--
+Action of making a new release
+visible by default in the repository.
+--
+
+'''
 
 Let's identify formal actions
 for basic git operations as well.
@@ -1720,16 +1742,31 @@ When the repository hosts a single <<TOPIC>>,
 let's operate the general release publication
 as a _fast-forward_ <<MERGE>>.
 
-[#REQ-RELEASE-PUBLICATION, reftext="REQ-RELEASE-PUBLICATION", .req]
-REQ-RELEASE-PUBLICATION:: _Release publication (single topic)_
+[#REQ-RELEASE-PUBLICATION-CONDITIONS, reftext="REQ-RELEASE-PUBLICATION-CONDITIONS", .req]
+REQ-RELEASE-PUBLICATION-CONDITIONS:: _Release publication conditions (single topic)_
 +
 --
 After a <<VERSION-RELEASE>>,
 if the <<SEMVER>> version is the highest one ever published
 for the current repository,
 the <<PUBLISHER>>
-MUST <<MERGE>>
-the <<RELEASE-BRANCH>>
+MUST proceed with the <<RELEASE-PUBLICATION>>.
+--
++
+* *Version:* 0.1
+* *Actors:*
+** <<PUBLISHER>>
+
+[#REQ-RELEASE-PUBLICATION-PROCESS, reftext="REQ-RELEASE-PUBLICATION-PROCESS", .req]
+REQ-RELEASE-PUBLICATION-PROCESS:: _Release publication process (single topic)_
++
+--
+The <<RELEASE-PUBLICATION>> action
+MUST be performed
+by the <<PUBLISHER>>
+as a <<MERGE>>,
+with the `--ff-only` option,
+from the <<RELEASE-BRANCH>>
 into the <<DEFAULT-BRANCH>>.
 --
 +
@@ -2410,8 +2447,8 @@ has the responsibility
 to make new versions
 visible on the <<DEFAULT-BRANCH>>.
 
-[#REQ-TOPIC-PUBLICATION-PROCESS, reftext="REQ-TOPIC-PUBLICATION-PROCESS", .req]
-REQ-TOPIC-PUBLICATION-PROCESS:: _TOPIC-PUBLICATION process_
+[#REQ-TOPIC-PUBLICATION-CONDITIONS, reftext="REQ-TOPIC-PUBLICATION-CONDITIONS", .req]
+REQ-TOPIC-PUBLICATION-CONDITIONS:: _TOPIC-PUBLICATION conditions_
 +
 --
 When a <<VERSION-RELEASE>>
@@ -2420,12 +2457,24 @@ for a given <<TOPIC>>,
 if the repository hosts several <<TOPIC>>s,
 and if the <<SEMVER>> version is the highest one ever published
 for the current <<TOPIC>>,
+the <<PUBLISHER>> MUST proceed with a <<TOPIC-PUBLICATION>>.
+--
++
+* *Version:* 0.1
+* *Actors:*
+** <<PUBLISHER>>
+
+[#REQ-TOPIC-PUBLICATION-PROCESS, reftext="REQ-TOPIC-PUBLICATION-PROCESS", .req]
+REQ-TOPIC-PUBLICATION-PROCESS:: _TOPIC-PUBLICATION process_
++
+--
+In order to realize the <<TOPIC-PUBLICATION>>,
 the <<PUBLISHER>> MUST:
 
-* use the `--no-ff` and `--no-commit` options
-  when operating the <<MERGE>>
+* execute a <<MERGE>>
   of the <<RELEASE-BRANCH>>
-  into the <<DEFAULT-BRANCH>>;
+  into the <<DEFAULT-BRANCH>>,
+  with the `--no-ff` and `--no-commit` options;
 
 * resolve the conflicts, if any;
 
