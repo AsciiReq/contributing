@@ -420,6 +420,9 @@ MERGE:: _Regular git merge_
 Regular `git merge` operation.
 
 See <<GIT/MERGE>>.
+
+May require conflict resolutions,
+considered are part of this action.
 --
 
 [#REBASE, reftext="REBASE", .req-data]
@@ -429,6 +432,9 @@ REBASE:: _Git rebase_
 Regular `git rebase` operation.
 
 See <<GIT/REBASE>>.
+
+May require conflict resolutions,
+considered are part of this action.
 --
 
 [#SQUASH-MERGE, reftext="SQUASH-MERGE", .req-data]
@@ -438,6 +444,10 @@ SQUASH-MERGE:: _Squash-merge_
 `git merge --squash` operation.
 
 See <<GIT/MERGE>>, `--squash` option.
+
+No conflicts expected
+for this operation
+in the context of this document.
 --
 
 Other action definitions are given
@@ -1182,8 +1192,14 @@ MUST be performed
 by the <<DELIVEREE>>
 as follows:
 
-. a <<SQUASH-MERGE>> of the <<CHILD-BRANCH>>
+. a <<SQUASH-MERGE>>,
+  with the `--ff-only` option,
+  of the <<CHILD-BRANCH>>
   into the <<PARENT-BRANCH>>;
+
+** If the <<SQUASH-MERGE>> fails,
+   the <<DELIVEREE>> should tell the <<DELIVERER>>
+   he/she should restart the <<DELIVERY>>.
 
 . a <<MERGE>> back
   from the <<PARENT-BRANCH>> to the <<CHILD-BRANCH>>.
@@ -1196,6 +1212,21 @@ as follows:
 ** <<PUBLISHER>>
 *** In case of a <<VERSION-RELEASE>>, as the <<DELIVEREE>>.
 *** In case of a <<COMMON-DEV-DELIVERY>>, as the <<DELIVEREE>>.
+
+The `--ff-only` option ensures the child branch
+is still a direct descendant of the parent branch
+before executing the <<SQUASH-MERGE>>.
+
+If not, the deliverer should then restart the <<DELIVERY>>,
+including the execution of a <<SYNC>> operation.
+
+Doing so, no conflicts shoud ever occur
+while executing such a <<SQUASH-MERGE>>.
+
+No conflict expected either
+when executing the <<MERGE>> back,
+since the <<CHILD-BRANCH>>
+is not supposed to evolve meanwhile.
 
 '''
 
