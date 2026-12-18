@@ -359,8 +359,22 @@ Action of fixing a <<REMARK>>.
 REMARK-VERIFICATION:: _Remark verification_
 +
 --
-Action of verifying <<REMARK>>,
-in order to close it.
+Action of verifying a <<REMARK>>.
+--
+
+[#REMARK-CLOSURE, reftext="REMARK-CLOSURE", .req-data]
+REMARK-CLOSURE:: _Remark closure_
++
+--
+Action of closing a <<REMARK>>.
+
+Depending on the git platform,
+such action takes different names:
+
+* GitHub: resolve
+* GitLab: resolve
+* BitBucket: resolve (for comments) and check (for tasks)
+* ...
 --
 
 [#DEV-INT-SYNC, reftext="DEV-INT-SYNC", .req-data]
@@ -1808,8 +1822,8 @@ MUST proceed with a <<DEV-INT-SYNC>>.
 
 Within a review, remarks can be open.
 
-[#REQ-OPEN-REMARK, reftext="REQ-OPEN-REMARK", .req]
-REQ-OPEN-REMARK:: _Remark opening_
+[#REQ-REMARK-OPENING, reftext="REQ-REMARK-OPENING", .req]
+REQ-REMARK-OPENING:: _Remark opening_
 +
 --
 A <<REVIEWER>>
@@ -1823,13 +1837,22 @@ within a <<REVIEW>>.
 
 '''
 
-The following requirement
-intends to help the <<REVIEWER>>s
-verify the fixes for their remarks,
-focusing on the changes the <<DEVELOPER>> made for it.
+When the remarks are not straight forward,
+the developer and reviewer
+may discuss the remarks.
 
-[#REQ-FIX-REMARK, reftext="REQ-FIX-REMARK", .req]
-REQ-FIX-REMARK:: _Remark fix_
+This discussion is not covered
+by this document.
+
+'''
+
+The following requirement
+intends to help the reviewers
+verify the fixes for the remarks,
+focusing on the changes the developer made for it.
+
+[#REQ-REMARK-FIX-PROCESS, reftext="REQ-REMARK-FIX-PROCESS", .req]
+REQ-REMARK-FIX-PROCESS:: _Remark fix process_
 +
 --
 When performing a <<REMARK-FIX>> on a <<REMARK>> of a <<REVIEW>>,
@@ -1864,36 +1887,75 @@ The one who is responsible
 for verifying and closing a remark
 is usually the author of the remark himself/herself.
 
-[#REQ-VERIFY-REMARK, reftext="REQ-VERIFY-REMARK", .req]
-REQ-VERIFY-REMARK:: _Remark verification_
+[#REQ-REMARK-VERIFICATION-ACTOR, reftext="REQ-REMARK-VERIFICATION-ACTOR", .req]
+REQ-REMARK-VERIFICATION-ACTOR:: _Remark verification actor_
 +
 --
 Once a <<REMARK>> of a <<REVIEW>>
 is fixed or answered by the <<DEVELOPER>>,
-the one who performs the <<REMARK-VERIFICATION>>
+the one who performs the <<REMARK-VERIFICATION>> or <<REMARK-CLOSURE>>
 SHOULD be a <<REVIEWER>>.
-
-Before closing the <<REMARK>>,
-the <<REVIEWER>> SHOULD add a reply
-to the <<REMARK>>:
-
-* with the details of the actions
-  led to verify
-  the <<REMARK>> has actually been fixed;
-* or with the reference
-  of another open <<REMARK>> or <<ISSUE>>
-  covering the subject of the initial <<REMARK>>.
 --
 +
 * *Version:* 0.1
 * *Actors:*
 ** <<REVIEWER>>
 ** <<DEVELOPER>>
-*** The <<DEVELOPER>> SHOULD NOT close the <<REMARK>> himself/herself.
+*** The <<DEVELOPER>> SHOULD NOT proceed with the <<REMARK-VERIFICATION>> or <<REMARK-CLOSURE>> himself/herself.
 
-The authorship of the remark is left apart on purpose in the requirement:
+The authorship of the remark is left apart
+on purpose in the requirement:
 the team may decide to share remark verifications
 between the reviewers.
+
+[#REQ-REMARK-VERIFICATION-FAILURE, reftext="REQ-REMARK-VERIFICATION-FAILURE", .req]
+REQ-REMARK-VERIFICATION-FAILURE:: _Remark verification failure_
++
+--
+When the <<REMARK-VERIFICATION>> fails,
+the <<REVIEWER>> MUST add a reply to the <<REMARK>>
+explaining the cause for the rejection
+of the <<REMARK-FIX>>.
+
+The <<DEVELOPER>> is then responsible
+for reworking his/her <<REMARK-FIX>>.
+--
++
+* *Version:* 0.1
+* *Actors:*
+** <<REVIEWER>>
+** <<DEVELOPER>>
+
+[#REQ-REMARK-VERIFICATION-SUCCESS, reftext="REQ-REMARK-VERIFICATION-SUCCESS", .req]
+REQ-REMARK-VERIFICATION-SUCCESS:: _Remark verification success_
++
+--
+When the <<REMARK-VERIFICATION>> succeeds,
+the <<REVIEWER>> MUST add a reply to the <<REMARK>>
+with the details of the actions
+led to verify the <<REMARK-FIX>>.
+
+The <<REVIEWER>> MUST then proceed with the <<REMARK-CLOSURE>>.
+--
++
+* *Version:* 0.1
+* *Actors:*
+** <<REVIEWER>>
+
+[#REQ-REMARK-POSTPONED, reftext="REQ-REMARK-POSTPONED", .req]
+REQ-REMARK-POSTPONED:: _Remark postponed_
++
+--
+The <<REVIEWER>> MAY
+add a reply to a <<REMARK>>
+referring to another open <<REMARK>> or <<ISSUE>>
+covering the subject of the initial <<REMARK>>,
+in order to justify a <<REMARK-CLOSURE>> without a <<REMARK-FIX>>.
+--
++
+* *Version:* 0.1
+* *Actors:*
+** <<REVIEWER>>
 
 '''
 
