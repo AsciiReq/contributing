@@ -704,6 +704,10 @@ A <<SYNC>> action
 MUST be performed as a <<MERGE>>
 from the <<PARENT-BRANCH>>
 into the <<CHILD-BRANCH>>.
+
+The conflicts, if any,
+MUST be resolved
+during this operation.
 --
 +
 * *Version:* 0.1
@@ -2422,6 +2426,8 @@ the <<PUBLISHER>> MUST:
   when operating the <<MERGE>>
   of the <<RELEASE-BRANCH>>
   into the <<DEFAULT-BRANCH>>;
+
+* resolve the conflicts, if any;
 
 * adjust the common files
   on the <<DEFAULT-BRANCH>>
