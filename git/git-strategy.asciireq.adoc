@@ -1560,7 +1560,7 @@ between the <<DEVELOPER>> (<<DELIVERER>>)
 and the <<INTEGRATOR>> (<<DELIVEREE>>)
 from the <<DEV-BRANCH>> (<<CHILD-BRANCH>>)
 into the <<INT-BRANCH>> (<<PARENT-BRANCH>>),
-with <<REVIEW>>s.
+with RECOMMENDED <<REVIEW>>s.
 --
 +
 * *Version:* 0.1
@@ -2112,8 +2112,10 @@ for quality purpose.
 REQ-DELIVERY-REVIEW-CONDITION:: _DELIVERY review condition_
 +
 --
-The <<REVIEW>>
-SHOULD be closed
+If any,
+the <<REVIEW>>(s)
+attached with the <<DEV-BRANCH>>
+MUST be closed
 before the <<DEV-DELIVERY>> can be executed.
 --
 +
@@ -2413,7 +2415,7 @@ between the <<DEVELOPER>> (<<DELIVERER>>)
 and the <<PUBLISHER>> (<<DELIVEREE>>)
 from the <<COMMON-DEV-BRANCH>> (<<CHILD-BRANCH>>)
 into the <<COMMON-MAIN-BRANCH>> (<<PARENT-BRANCH>>),
-with <<REVIEW>>s.
+with RECOMMENDED <<REVIEW>>s.
 --
 +
 * *Version:* 0.1
