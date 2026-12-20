@@ -58,6 +58,10 @@ link:../LICENSES/CC-BY-4.0.txt[LICENSES/CC-BY-4.0.txt].
 
 This document defines the git strategy of the AsciiReq projects.
 
+Although the delivery ceremony can be fully or partially automated,
+the tooling aspect (scripts, CI pipelines, companion tools)
+is explicitly out of the scope of this document.
+
 
 [#motivation-section]
 === Motivation
