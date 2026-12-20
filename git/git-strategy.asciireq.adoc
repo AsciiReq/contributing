@@ -1826,18 +1826,19 @@ This requirement is compliant with <<REQ-VERSION-RELEASE-PROCESS>>.
 === Reviews
 
 Reviews contribute to a higher quality
-of the works being delivered from a <<DEV-BRANCH>>.
+of the works being delivered from a <<CHILD-BRANCH>>.
 
 
 [#review-creation-section]
 ==== Review creation
 
 [#REQ-DELIVERY-REVIEW, reftext="REQ-DELIVERY-REVIEW", .req]
-REQ-DELIVERY-REVIEW:: _DEV-DELIVERY review_
+REQ-DELIVERY-REVIEW:: _Delivery review_
 +
 --
-Prior to a <<DEV-DELIVERY>>,
-the <<DEVELOPER>>
+When <<REVIEW>>s are applicable,
+prior to a <<DELIVERY>>,
+the <<DELIVERER>>
 SHOULD open a <<REVIEW>>
 and assign <<REVIEWER>>s to it.
 --
@@ -1845,6 +1846,8 @@ and assign <<REVIEWER>>s to it.
 * *Version:* 0.1
 * *Actors:*
 ** <<DEVELOPER>>
+*** In case of a <<DEV-DELIVERY>>, as the <<DELIVERER>>.
+*** In case of a <<COMMON-DEV-DELIVERY>>, as the <<DELIVERER>>.
 ** <<REVIEWER>>
 
 '''
@@ -1875,6 +1878,8 @@ to each <<REVIEWER>>.
 * *Version:* 0.1
 * *Actors:*
 ** <<DEVELOPER>>
+*** In case of a <<DEV-DELIVERY>>, as the <<DELIVERER>>.
+*** In case of a <<COMMON-DEV-DELIVERY>>, as the <<DELIVERER>>.
 ** <<REVIEWER>>
 
 This requirement
@@ -1898,13 +1903,15 @@ REQ-REVIEW-SYNC:: _SYNC before review_
 +
 --
 Prior to opening a <<REVIEW>>,
-the <<DEVELOPER>>
-MUST proceed with a <<DEV-INT-SYNC>>.
+the <<DELIVERER>>
+MUST proceed with a <<SYNC>>.
 --
 +
 * *Version:* 0.1
 * *Actors:*
 ** <<DEVELOPER>>
+*** In case of a <<DEV-DELIVERY>>, as the <<DELIVERER>>.
+*** In case of a <<COMMON-DEV-DELIVERY>>, as the <<DELIVERER>>.
 
 
 [#remark-opening-section]
@@ -1948,7 +1955,7 @@ REQ-REMARK-FIX-PROCESS:: _Remark fix process_
 +
 --
 When performing a <<REMARK-FIX>> on a <<REMARK>> of a <<REVIEW>>,
-the <<DEVELOPER>> SHOULD:
+the <<DELIVERER>> SHOULD:
 
 * fix the <<REMARK>> with a dedicated commit
   if the repository needs to be updated;
@@ -1957,14 +1964,17 @@ the <<DEVELOPER>> SHOULD:
   of the commit intended to fix the <<REMARK>>,
   when applicable.
 
-If provided, the commit hash SHOULD be
-in its short form,
-and without formattings around it.
+If provided, the commit hash:
+
+* SHOULD be in its short form;
+* MUST be given without formattings around it.
 --
 +
 * *Version:* 0.1
 * *Actors:*
 ** <<DEVELOPER>>
+*** In case of a <<DEV-DELIVERY>>, as the <<DELIVERER>>.
+*** In case of a <<COMMON-DEV-DELIVERY>>, as the <<DELIVERER>>.
 
 Avoiding formattings around the commit hash
 usually makes commit hash
@@ -1989,13 +1999,16 @@ Once a <<REMARK>> of a <<REVIEW>>
 is fixed or answered by the <<DEVELOPER>>,
 the one who performs the <<REMARK-VERIFICATION>> or <<REMARK-CLOSURE>>
 SHOULD be a <<REVIEWER>>.
+
+The <<DELIVERER>> SHOULD NOT proceed with the <<REMARK-VERIFICATION>> or <<REMARK-CLOSURE>> himself/herself.
 --
 +
 * *Version:* 0.1
 * *Actors:*
-** <<REVIEWER>>
 ** <<DEVELOPER>>
-*** The <<DEVELOPER>> SHOULD NOT proceed with the <<REMARK-VERIFICATION>> or <<REMARK-CLOSURE>> himself/herself.
+*** In case of a <<DEV-DELIVERY>>, as the <<DELIVERER>>.
+*** In case of a <<COMMON-DEV-DELIVERY>>, as the <<DELIVERER>>.
+** <<REVIEWER>>
 
 The authorship of the remark is left apart
 on purpose in the requirement:
@@ -2011,14 +2024,16 @@ the <<REVIEWER>> MUST add a reply to the <<REMARK>>
 explaining the cause for the rejection
 of the <<REMARK-FIX>>.
 
-The <<DEVELOPER>> is then responsible
+The <<DELIVERER>> is then responsible
 for reworking his/her <<REMARK-FIX>>.
 --
 +
 * *Version:* 0.1
 * *Actors:*
-** <<REVIEWER>>
 ** <<DEVELOPER>>
+*** In case of a <<DEV-DELIVERY>>, as the <<DELIVERER>>.
+*** In case of a <<COMMON-DEV-DELIVERY>>, as the <<DELIVERER>>.
+** <<REVIEWER>>
 
 [#REQ-REMARK-VERIFICATION-SUCCESS, reftext="REQ-REMARK-VERIFICATION-SUCCESS", .req]
 REQ-REMARK-VERIFICATION-SUCCESS:: _Remark verification success_
@@ -2055,8 +2070,8 @@ in order to justify a <<REMARK-CLOSURE>> without a <<REMARK-FIX>>.
 [#review-closure-section]
 ==== Review closure
 
-[#REQ-CLOSE-REVIEW-CONDITIONS, reftext="REQ-CLOSE-REVIEW-CONDITIONS", .req]
-REQ-CLOSE-REVIEW-CONDITIONS:: _Review closure conditions_
+[#REQ-REVIEW-CLOSURE-CONDITIONS, reftext="REQ-REVIEW-CLOSURE-CONDITIONS", .req]
+REQ-REVIEW-CLOSURE-CONDITIONS:: _Review closure conditions_
 +
 --
 All <<REMARK>>s SHOULD be closed,
@@ -2067,14 +2082,19 @@ before the <<REVIEW>> can be closed.
 * *Version:* 0.1
 * *Actors:*
 ** <<DEVELOPER>>
+*** In case of a <<DEV-DELIVERY>>, as the <<DELIVERER>>.
+*** In case of a <<COMMON-DEV-DELIVERY>>, as the <<DELIVERER>>.
 ** <<REVIEWER>>
 ** <<INTEGRATOR>>
+*** In case of a <<DEV-DELIVERY>>, as the <<DELIVEREE>>.
+** <<PUBLISHER>>
+*** In case of a <<COMMON-DEV-DELIVERY>>, as the <<DELIVEREE>>.
 
 Once again,
 for the requirement before and the ones after,
 this git strategy
 does not specify who
-between the <<DEVELOPER>>, the <<REVIEWER>> or the <<INTEGRATOR>>
+between the <<DELIVERER>>, the <<REVIEWER>> or the <<DELIVEREE>>
 shoud close a review.
 It's up to the team to decide again.
 
@@ -2082,23 +2102,28 @@ It's up to the team to decide again.
 
 The <<DELIVERY>> process defined by this document
 is not supported by git platforms.
-That's the reason why the <<DEV-DELIVERY>> operation
+That's the reason why the <<DELIVERY>> operation
 is to be processed separately.
 
-[#REQ-CLOSE-REVIEW, reftext="REQ-CLOSE-REVIEW", .req]
-REQ-CLOSE-REVIEW:: _Review closure_
+[#REQ-REVIEW-CLOSURE-PROCESS, reftext="REQ-REVIEW-CLOSURE-PROCESS", .req]
+REQ-REVIEW-CLOSURE-PROCESS:: _Review closure process_
 +
 --
 When closing a <<REVIEW>>,
-the <<DEVELOPER>> or the <<REVIEWER>>
-MUST NOT use any _merge_ option.
+any _merge_ option
+MUST NOT be used.
 --
 +
 * *Version:* 0.1
 * *Actors:*
 ** <<DEVELOPER>>
+*** In case of a <<DEV-DELIVERY>>, as the <<DELIVERER>>.
+*** In case of a <<COMMON-DEV-DELIVERY>>, as the <<DELIVERER>>.
 ** <<REVIEWER>>
 ** <<INTEGRATOR>>
+*** In case of a <<DEV-DELIVERY>>, as the <<DELIVEREE>>.
+** <<PUBLISHER>>
+*** In case of a <<COMMON-DEV-DELIVERY>>, as the <<DELIVEREE>>.
 
 '''
 
@@ -2122,8 +2147,13 @@ before the <<DEV-DELIVERY>> can be executed.
 * *Version:* 0.1
 * *Actors:*
 ** <<DEVELOPER>>
+*** In case of a <<DEV-DELIVERY>>, as the <<DELIVERER>>.
+*** In case of a <<COMMON-DEV-DELIVERY>>, as the <<DELIVERER>>.
 ** <<REVIEWER>>
 ** <<INTEGRATOR>>
+*** In case of a <<DEV-DELIVERY>>, as the <<DELIVEREE>>.
+** <<PUBLISHER>>
+*** In case of a <<COMMON-DEV-DELIVERY>>, as the <<DELIVEREE>>.
 
 Once a review is done,
 see <<REQ-REVIEW-ANNOUNCE>>
