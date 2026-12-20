@@ -38,8 +38,6 @@ which is precisely the "clean and light" goal.
 
 However, the document in its current state has:
 
-* significant operational blind spots:
-  forks, authorship, tooling (M4);
 * a normatively incoherent review-enforcement chain (M6);
 * a set of internal inconsistencies,
   including the document's own examples
@@ -52,87 +50,6 @@ empty Tables appendix).
 
 
 == Major findings (design level)
-
-
-=== M4 — Operational reality: platforms, forks, authorship, tooling
-
-The document acknowledges that
-"the DELIVERY process defined by this document
-is not supported by git platforms" (lines 1890-1893),
-but stops there:
-
-* *Fork-based contributions are unaddressed.*
-  This is an open-source project strategy;
-  external contributors work from forks.
-  The integrator cannot push the mandatory
-  `DELIVERED INTO` merge-back to a fork's branch.
-  As written, the `DEV-DELIVERY` process is only executable
-  for actors with write access to the contributor's branch.
-
-* *Closing the review without merge* (`REQ-CLOSE-REVIEW`)
-  means the PR will display as closed, not merged, permanently.
-  The only durable link between the PR
-  and the delivered commits is the `REVIEW-FOOTER` —
-  and the document never says whether the `REVIEW-FOOTER`(s)
-  must be carried into the squash commit message
-  (`REQ-DELIVERY-SQUASH-COMMIT` only says
-  to drop the `DELIVERY-READY-FOOTER`).
-  Traceability of the only anchoring mechanism
-  is left to chance.
-
-* *Authorship is unaddressed.*
-  `git merge --squash` + commit
-  attributes the squash commit to the integrator.
-  The live repo already works around this
-  with `Co-authored-by:` trailers (commit `081b51a`),
-  but no requirement mandates it.
-  For an open-source strategy,
-  this omission silently strips contributors of attribution.
-
-* *No tooling.*
-  Every delivery is a manual multi-step operation
-  (squash, commit, push, merge back, push).
-  No companion script or CI requirements exist,
-  despite the ceremony being highly automatable.
-
-*Fix:*
-require attribution preservation (`Co-authored-by` or `--author`)
-in `REQ-DELIVERY-SQUASH-COMMIT`;
-specify `REVIEW-FOOTER` carry-over;
-define the fork workflow
-(e.g. integrator mirrors the branch inside the main repo
-for the merge-back);
-add a tooling/enforcement section.
-
-
-=== M5 — `int/x.y.z` branch naming freezes a version that may change
-
-`REQ-INT-BRANCH-NAMING` (line 1493)
-embeds the target version in the branch name,
-while the document itself anticipates version drift:
-Conventional Commits give
-"a way to control whether the modifications
-are still compatible with the next version planned,
-or whether MINOR or MAJOR SEMVER versions should be bumped"
-(lines 1086-1090).
-
-If `int/0.1.1` grows into `0.2.0`,
-the branch name is wrong
-and there is no renaming procedure.
-
-Related:
-`REQ-RELEASE-BRANCH-CREATION` says the release branch
-is created "from a SEMVER tag" (line 1570) —
-but not which tag (latest? latest on the parent line?),
-leaving a hole for the exact divergence cases
-the final-graph example depicts.
-
-*Fix:*
-specify the tag selection rule,
-and define either a renaming procedure for integration branches,
-or an integration-branch naming
-that doesn't commit to a version
-(`int/x.y-next` style).
 
 
 === M6 — The review-enforcement chain is normatively incoherent
@@ -458,13 +375,6 @@ Also worth noting:
 
 == Prioritized recommendations
 
-. Close the operational gaps (M4) —
-  fork workflow, mandatory `Co-authored-by`,
-  `REVIEW-FOOTER` carry-over, a tooling section.
-
-. Specify version-drift handling for `int/x.y.z`
-  and the release-branch tag source (M5).
-
 . Make the review chain normatively coherent (M6),
   and define who reviews commons and releases.
 
@@ -486,8 +396,6 @@ Also worth noting:
 Overall verdict:
 a thoughtful, unusually well-formalized git strategy.
 The remaining findings —
-operational gaps (M4),
-version-drift handling (M5),
 the review-enforcement chain (M6),
 and the moderate/minor cleanups —
 must be closed before 0.1.0 earns the authority
