@@ -1287,6 +1287,14 @@ in as much as the <<DELIVEREE>>
 still has the authority to adjust the message
 if it does not respect the expected standards of quality.
 
+Nevertheless,
+this recommendation includes the fact that
+if <<REVIEW-FOOTER>>s are set
+in the <<DELIVERY-READY-COMMIT>>
+(as of <<REQ-REVIEW-ANNOUNCE>>),
+then the <<DELIVEREE>> SHOULD reuse these footers
+in the squash commit message.
+
 '''
 
 The final <<MERGE>> back
@@ -1355,7 +1363,7 @@ REQ-REVIEW-ANNOUNCE:: _Review announce_
 When <<REVIEW>>s are applicable
 for the type of <<DELIVERY>> being performed,
 the message of the <<DELIVERY-READY-COMMIT>>(s)
-SHOULD announce the <<REVIEW>> that has been led,
+SHOULD announce the <<REVIEW>>(s) that have been led,
 with one or more <<REVIEW-FOOTER>>s.
 
 A <<REVIEW-FOOTER>> MUST be
