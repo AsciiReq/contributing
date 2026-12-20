@@ -1394,7 +1394,7 @@ Examples of <<REVIEW>> references:
 * ...
 
 [#REQ-REVIEW-CONTROL, reftext="REQ-REVIEW-CONTROL", .req]
-REQ-REVIEW-CONTROL:: _DEV-DELIVERY review control_
+REQ-REVIEW-CONTROL:: _Delivery review control_
 +
 --
 When <<REVIEW>>s are applicable
