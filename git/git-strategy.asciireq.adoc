@@ -1828,6 +1828,10 @@ This requirement is compliant with <<REQ-VERSION-RELEASE-PROCESS>>.
 Reviews contribute to a higher quality
 of the works being delivered from a <<DEV-BRANCH>>.
 
+
+[#review-creation-section]
+==== Review creation
+
 [#REQ-DELIVERY-REVIEW, reftext="REQ-DELIVERY-REVIEW", .req]
 REQ-DELIVERY-REVIEW:: _DEV-DELIVERY review_
 +
@@ -1902,7 +1906,9 @@ MUST proceed with a <<DEV-INT-SYNC>>.
 * *Actors:*
 ** <<DEVELOPER>>
 
-'''
+
+[#remark-opening-section]
+==== Remark opening
 
 Within a review, remarks can be open.
 
@@ -1919,7 +1925,9 @@ within a <<REVIEW>>.
 * *Actors:*
 ** <<REVIEWER>>
 
-'''
+
+[#remark-fix-section]
+==== Remark fix
 
 When the remarks are not straight forward,
 the developer and reviewer
@@ -1965,7 +1973,9 @@ clickable on the git platform.
 The recommendation of the short form of the commit hash
 is for readability only.
 
-'''
+
+[#remark-verification-section]
+==== Remark verification
 
 The one who is responsible
 for verifying and closing a remark
@@ -2041,7 +2051,9 @@ in order to justify a <<REMARK-CLOSURE>> without a <<REMARK-FIX>>.
 * *Actors:*
 ** <<REVIEWER>>
 
-'''
+
+[#review-closure-section]
+==== Review closure
 
 [#REQ-CLOSE-REVIEW-CONDITIONS, reftext="REQ-CLOSE-REVIEW-CONDITIONS", .req]
 REQ-CLOSE-REVIEW-CONDITIONS:: _Review closure conditions_
