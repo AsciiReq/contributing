@@ -679,7 +679,7 @@ for branch synchronizations.
 [#dev-int-sync-example, example]
 .DEV-INT-SYNC commit graph example
 ====
-The following charts demonstrates the typical commit graph
+The following chart demonstrates the typical commit graph
 resulting from a <<DEV-INT-SYNC>> operation.
 
 [{MERMAID}]
