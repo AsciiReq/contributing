@@ -958,7 +958,7 @@ from the <<PARENT-BRANCH>> to the <<CHILD-BRANCH>>.
 [#dev-delivery-example, example]
 .<<DEV-DELIVERY>> commit graph example
 ====
-The following charts demonstrates
+The following chart demonstrates
 the typical commit graph
 resulting from <<DEV-DELIVERY>> operations.
 
@@ -996,7 +996,7 @@ checkout "feature/1/init-git-strategy"
 As expected,
 the `feature/1/init-git-strategy` and `refactoring/2/split-asciidoc` branches
 can be pruned.
-The commit graph will then just be:
+The commit graph will eventually just be:
 
 [{MERMAID}]
 ....
