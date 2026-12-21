@@ -51,35 +51,7 @@ empty Tables appendix).
 == Moderate findings
 
 
-=== m3 — Traceability rot is built in
-
-The strategy prunes `DEV-BRANCH`es,
-but `REQ-REMARK-FIX-PROCESS`
-(then named `REQ-FIX-REMARK`)
-instructs developers
-to reference raw commit hashes in review threads
-(lines 1816-1819).
-After pruning (and garbage collection),
-those hashes dangle.
-
-Same for the bisect story:
-after pruning,
-granularity on integration branches
-is one squash per delivery.
-
-The document should specify a retention policy
-(e.g. prune only after the containing version is tagged,
-plus N versions)
-instead of the fully discretionary
-"when decided by the MAINTAINER" (line 2332).
-
-
 === m4 — The document's examples contradict its own requirements
-
-* The delivery example labels the ready footer
-  "Dev-delivery: ready" (lines 891, 898),
-  but `REQ-DELIVERY-READY-FOOTER` mandates
-  "Delivery: ready to deliver into <parent-branch>".
 
 * All examples use unprefixed names
   (`feature/1/init-git-strategy`, `int/0.1.0`, `0.1`),
@@ -92,29 +64,6 @@ instead of the fully discretionary
   (line 1466)
   where it should point to the delivery example
   (`#dev-delivery-example`, line 867).
-
-
-=== m5 — Live-repo practice diverges from the final requirements
-
-* The merge commits on `git/feature/1/init-git-strategy` read
-  "DEV/INT SYNC FROM git/int/0.1.0"
-  (commits `239906d`, `8afc2a3`)
-  instead of the mandated
-  "SYNCED FROM <parent-branch>" (`REQ-SYNCED-MESSAGE`).
-
-* The delivery-ready footer used was
-  "Dev-delivery: ready" (commit `1af5d42`).
-
-* Commons were merged into `git/int/0.1.0` directly
-  (commit `487a868`)
-  rather than into the release branch
-  as `REQ-TOPIC-SYNC-PROCESS` prescribes.
-
-Understandable for a work in progress,
-but the document and the repository must be reconciled:
-either the requirements are right
-and the repository is non-conforming,
-or the requirements encode the wrong practice.
 
 
 === m6 — Modeling and portability issues
@@ -161,63 +110,8 @@ and using the document version (`0.1.0`) as the ref,
 which matches no existing ref —
 in multi-topic the tag would be `git/0.1.0` anyway.
 
-|lines 2005, 2013, 2021
-|`reftext="#COMMON-DEV-BRANCH"` etc. —
-stray `#` breaks `ASCIIREQ-XREF-0900` consistency;
-renders as `#COMMON-DEV-BRANCH`.
-
-|lines 424-429, 2056-2069
-|`REQ-SEMVER-VERSIONING` and `REQ-DIR-TOPIC-ISOLATION`
-are the only requirements missing
-the `Version`/`Actors` attribute blocks
-(and the latter "amends" other requirements,
-making the omission more visible).
-
 |lines 2457-2478
 |Tables appendix is a `<TODO>` placeholder.
-
-|lines 1679-1680
-|"`x.y.z` pattern: where" — stray colon.
-
-|line 258
-|"Branch receiving SEMVER PATCHES" —
-it also receives the initial `x.y.0`;
-inaccurate definition.
-
-|line 1400
-|lowercase "shall" —
-per RFC-8174 it silently reads as non-normative.
-
-|lines 595, 870
-|"The following charts demonstrates" —
-subject/verb disagreement (twice).
-
-|line 102
-|"processed by tier tools" —
-presumably "third-party tools".
-
-|line 1350
-|"worK" → "work"
-(still present as "worKs" in the current document).
-
-|line 1963
-|"abilty" → "ability".
-
-|line 1972
-|"seperate" → "separate".
-
-|line 1885
-|"shoud" → "should"
-(a second instance appeared with the
-conflict-resolution rework).
-
-|line 2306
-|"oppotrunity" → "opportunity".
-
-|lines 891, 895
-|Trailing spaces in Mermaid commit ids
-("Dev-delivery: ready ",
-"DELIVERED INTO int/0.1.0 ").
 |===
 
 Also worth noting:
