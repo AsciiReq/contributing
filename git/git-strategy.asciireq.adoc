@@ -172,8 +172,8 @@ Develops a <<DEV-BRANCH>>,
 and prepares it for a <<DEV-DELIVERY>>
 into an <<INT-BRANCH>>.
 
-Also contributes to topic commons
-in case of <<multi-topic-section, multi-topic repositories>>.
+Also contributes to <<multi-topic-section, multi-topic management>>
+when applicable.
 --
 
 [#REVIEWER, reftext="REVIEWER", .req-actor]
@@ -204,7 +204,7 @@ Publishes <<SEMVER>> versions
 from <<INT-BRANCH>>es
 onto a <<RELEASE-BRANCH>>.
 
-Also handles <<multi-topic-section, multi-topic publishing>>
+Also handles <<multi-topic-section, multi-topic management>>
 when applicable.
 --
 
