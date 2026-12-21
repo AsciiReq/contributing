@@ -1472,7 +1472,7 @@ MUST follow one of the following patterns:
 with:
 
 * `<type>`: the type of the works, as of <<REQ-DEV-BRANCH-TYPE>>;
-* `<issue>`: the identifier of the <<ISSUE>> addressed by the worKs;
+* `<issue>`: the identifier of the <<ISSUE>> addressed by the works;
 * `<slug>`: a short description of the works in <<KEBAB-CASE>>.
 --
 +
