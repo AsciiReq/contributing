@@ -2255,7 +2255,7 @@ Acts as the source <<PARENT-BRANCH>>
 for all <<TOPIC>>s.
 --
 
-[#COMMON-DEV-BRANCH, reftext="#COMMON-DEV-BRANCH", .req-data]
+[#COMMON-DEV-BRANCH, reftext="COMMON-DEV-BRANCH", .req-data]
 COMMON-DEV-BRANCH:: _Development branch for topic commons_
 +
 --
@@ -2263,7 +2263,7 @@ Development branch
 for <<TOPIC>> common elements.
 --
 
-[#COMMON-DEV-SYNC, reftext="#COMMON-DEV-SYNC", .req-data]
+[#COMMON-DEV-SYNC, reftext="COMMON-DEV-SYNC", .req-data]
 COMMON-DEV-SYNC:: _Development synchronization for topic commons_
 +
 --
@@ -2271,7 +2271,7 @@ Synchronization of a <<COMMON-DEV-BRANCH>>
 with its parent <<COMMON-MAIN-BRANCH>>.
 --
 
-[#COMMON-DEV-DELIVERY, reftext="#COMMON-DEV-DELIVERY", .req-data]
+[#COMMON-DEV-DELIVERY, reftext="COMMON-DEV-DELIVERY", .req-data]
 COMMON-DEV-DELIVERY:: _Development delivery for topic commons_
 +
 --
