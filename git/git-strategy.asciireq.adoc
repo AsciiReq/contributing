@@ -2635,6 +2635,19 @@ when decided by the <<MAINTAINER>>.
 * *Actors:*
 ** <<MAINTAINER>>
 
+[#REQ-COMMON-DEV-BRANCH-PRUNING, reftext="REQ-COMMON-DEV-BRANCH-PRUNING", .req]
+REQ-COMMON-DEV-BRANCH-PRUNING:: _COMMON-DEV-BRANCH pruning_
++
+--
+A <<COMMON-DEV-BRANCH>>
+MAY be pruned,
+when decided by the <<MAINTAINER>>.
+--
++
+* *Version:* 0.1
+* *Actors:*
+** <<MAINTAINER>>
+
 
 [#references-section]
 [appendix]
