@@ -171,6 +171,9 @@ DEVELOPER:: _Developer_
 Develops a <<DEV-BRANCH>>,
 and prepares it for a <<DEV-DELIVERY>>
 into an <<INT-BRANCH>>.
+
+Also contributes to topic commons
+in case of <<multi-topic-section, multi-topic repositories>>.
 --
 
 [#REVIEWER, reftext="REVIEWER", .req-actor]
@@ -200,6 +203,9 @@ PUBLISHER:: _Publisher_
 Publishes <<SEMVER>> versions
 from <<INT-BRANCH>>es
 onto a <<RELEASE-BRANCH>>.
+
+Also handles <<multi-topic-section, multi-topic publishing>>
+when applicable.
 --
 
 [#MAINTAINER, reftext="MAINTAINER", .req-actor]
