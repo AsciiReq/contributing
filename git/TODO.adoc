@@ -51,21 +51,6 @@ empty Tables appendix).
 == Moderate findings
 
 
-=== m1 — Multi-topic coverage gaps
-
-* The pruning requirements
-  (`REQ-DEV-BRANCH-PRUNING` line 2326,
-  `REQ-INT-BRANCH-PRUNING` line 2339)
-  don't cover `COMMON-DEV-BRANCH`es —
-  yet `common/chore/init-licensing`
-  is exactly such a delivered branch awaiting pruning.
-
-* Nothing defines the `<topic>` naming pattern
-  (kebab-case? allowed characters?)
-  even though it is used as a directory name,
-  branch prefix, and tag prefix.
-
-
 === m2 — No enforcement model
 
 Nothing about branch protection,
@@ -290,9 +275,6 @@ Also worth noting:
 
 
 == Prioritized recommendations
-
-. Extend pruning to `COMMON-DEV-BRANCH`es;
-  define the topic naming pattern (m1, m3, retention policy).
 
 . Editorial pass (Minor / editorial),
   and reconcile examples and live-repo practice
