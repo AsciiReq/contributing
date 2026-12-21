@@ -1818,8 +1818,9 @@ REQ-SEMVER-TAG-NAMING:: _SemVer tag naming pattern_
 +
 --
 The name of the <<SEMVER>> tags
-MUST follow the `x.y.z` pattern:
-where `x`, `y` and `z` are the _MAJOR_, _MINOR_ and _PATCH_ parts
+MUST follow the `x.y.z` pattern,
+where `x`, `y` and `z`
+are the _MAJOR_, _MINOR_ and _PATCH_ parts
 of the <<SEMVER>> version.
 --
 +
