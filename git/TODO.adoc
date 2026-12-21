@@ -51,21 +51,7 @@ empty Tables appendix).
 == Moderate findings
 
 
-=== m1 — Actor definitions lag behind the multi-topic usage
-
-* `DEVELOPER` "Develops a DEV-BRANCH,
-  and prepares it for a DEV-DELIVERY into an INT-BRANCH"
-  (line 163) —
-  but developers also develop `COMMON-DEV-BRANCH`es.
-
-* `PUBLISHER` "Publishes SEMVER versions
-  from INT-BRANCHes onto a RELEASE-BRANCH" (line 192) —
-  but the publisher also receives `COMMON-DEV-DELIVERY`s,
-  performs `TOPIC-SYNC`s,
-  and publishes into the `DEFAULT-BRANCH`.
-
-* `REVIEWER` only reviews `DEV-BRANCH`es (line 172),
-  yet commons deliveries also require reviews.
+=== m1 — Multi-topic coverage gaps
 
 * The pruning requirements
   (`REQ-DEV-BRANCH-PRUNING` line 2326,
@@ -148,10 +134,6 @@ instead of the fully discretionary
 
 * The delivery-ready footer used was
   "Dev-delivery: ready" (commit `1af5d42`).
-
-* `common/chore/init-licensing` violates
-  `REQ-COMMON-DEV-BRANCH-NAMING`
-  (no `<issue>` component).
 
 * Commons were merged into `git/int/0.1.0` directly
   (commit `487a868`)
@@ -272,15 +254,7 @@ Also worth noting:
 
 * `REQ-DEV-BRANCH-NAMING` is a MUST
   while its `<type>` values are only SHOULD
-  (`REQ-DEV-BRANCH-TYPE`) — a normative leak;
-
-* `REQ-REMARK-VERIFICATION-ACTOR`
-  (then named `REQ-CLOSE-REMARK-CONDITIONS`)
-  lists `DEVELOPER` as an actor
-  with the justification
-  "SHOULD NOT proceed with the REMARK-VERIFICATION or REMARK-CLOSURE" —
-  a negative statement hiding inside an actor justification
-  is semantically muddled.
+  (`REQ-DEV-BRANCH-TYPE`) — a normative leak.
 
 
 == What is genuinely good
@@ -317,8 +291,7 @@ Also worth noting:
 
 == Prioritized recommendations
 
-. Update actor definitions for multi-topic;
-  extend pruning to `COMMON-DEV-BRANCH`es;
+. Extend pruning to `COMMON-DEV-BRANCH`es;
   define the topic naming pattern (m1, m3, retention policy).
 
 . Editorial pass (Minor / editorial),
