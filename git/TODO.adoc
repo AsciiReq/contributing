@@ -1,0 +1,174 @@
+= Git strategy — critical review and TODOs
+// SPDX-License-Identifier: CC-BY-4.0
+
+Critical review of `git/git-strategy.asciireq.adoc`
+(document version 0.1.0, 2478 lines),
+performed on 2026-12-15 against:
+
+* the AsciiReq specification 0.1;
+* the actual state of this repository at commit `57ecd23`,
+  which already practices the strategy
+  (`common/main`, `git/0.1`, `git/int/0.1.0`,
+  `git/feature/1/init-git-strategy`).
+
+The AsciiDoc cross-reference check (`git/check-asciidoc.sh`) passes
+on the reviewed document:
+all cross references resolve.
+
+Line numbers below refer to `git/git-strategy.asciireq.adoc`
+as of commit `57ecd23`.
+
+
+== Summary judgment
+
+The core delivery mechanism —
+squash-merge into the parent branch,
+plus a `DELIVERED INTO` merge-back on the child branch,
+then pruning —
+is a sound design that solves the real problem
+of squash-merges losing delivery tracking,
+while keeping parent branches prunable and light.
+
+The dogfooding evidence works:
+`common/main` contains exactly one clean commit
+(`chore: initialize licensing`)
+instead of the 14 noisy development commits of
+`common/chore/init-licensing`,
+which is precisely the "clean and light" goal.
+
+However, the document in its current state has:
+
+* a set of internal inconsistencies,
+  including the document's own examples
+  and the live-repo practice
+  contradicting its own normative requirements (m4, m5).
+
+It is clearly a work in progress
+(`:revdate: TODO`,
+empty Tables appendix).
+
+
+== Moderate findings
+
+
+=== m4 — The document's examples contradict its own requirements
+
+* All examples use unprefixed names
+  (`feature/1/init-git-strategy`, `int/0.1.0`, `0.1`),
+  while `REQ-GIT-TOPIC-ISOLATION` mandates `git/`-prefixed names
+  for multi-topic repositories —
+  and this very repository is already multi-topic
+  (`git/0.1`, `git/int/0.1.0` exist).
+
+* `REQ-DEV-DELIVERY-PROCESS` points to the DEV-INT-SYNC example
+  (line 1466)
+  where it should point to the delivery example
+  (`#dev-delivery-example`, line 867).
+
+
+=== m6 — Modeling and portability issues
+
+* "This requirement amends: ..."
+  (lines 2066-2068, 2091-2097, 2291-2292)
+  is an unmodeled mechanism —
+  AsciiReq already provides the justified `Refers` attribute
+  for exactly this.
+
+* `REQ-SEMVER-VERSIONING`
+  ("The versioning strategy MUST follow the SEMVER standard")
+  is vague:
+  SemVer governs APIs;
+  for a documentation repository
+  nothing defines what a breaking change means.
+
+* The `hotfix` branch type (line 1381)
+  is semantically indistinguishable from `bugfix`
+  given the single DEV → INT → RELEASE flow.
+
+* Practical nit:
+  a `<topic>`-prefixed ref namespace forbids a branch
+  literally named like the topic
+  (git d/f conflict, e.g. `git` vs `git/0.1`),
+  and `git/0.1.0`-style tags surprise some semver tooling —
+  worth a warning note.
+
+
+== Minor / editorial
+
+[cols="1,3"]
+|===
+h|Location
+h|Issue
+
+|line 5
+|`:revdate: TODO` — unfinished.
+
+|line 40
+|Self-URL wrong twice over:
+missing the `git/` path segment,
+and using the document version (`0.1.0`) as the ref,
+which matches no existing ref —
+in multi-topic the tag would be `git/0.1.0` anyway.
+
+|lines 2457-2478
+|Tables appendix is a `<TODO>` placeholder.
+|===
+
+Also worth noting:
+
+* `REQ-DEV-BRANCH-NAMING` is a MUST
+  while its `<type>` values are only SHOULD
+  (`REQ-DEV-BRANCH-TYPE`) — a normative leak.
+
+
+== What is genuinely good
+
+* The squash + merge-back delivery is a sound invention:
+  delivery tracking stays visible on the child
+  (`DELIVERED INTO ...`),
+  the parent stays ancestry-free,
+  pruning stays possible.
+  The note block at lines 822-859 correctly diagnoses
+  why plain squash-merges lose trackability.
+
+* Merge-based synchronization preserves short-term,
+  bisectable history without rewriting —
+  the argument at lines 573-590 is directionally right.
+
+* The generic `SYNC`/`DELIVERY` abstraction
+  with `DELIVERER`/`DELIVEREE` roles is DRY,
+  and using AsciiReq's justified list attributes
+  (level-3 justifications per actor,
+  e.g. "In case of a `DEV-INT-SYNC`")
+  is skillful spec authoring.
+
+* Honest separation of what/why throughout;
+  requirement granularity is mostly
+  one verifiable statement per requirement.
+
+* Multi-topic is at least contemplated —
+  most git strategies ignore it entirely.
+
+* Dogfooding is real and demonstrably achieves the stated goal
+  (one clean commit on `common/main`).
+
+
+== Prioritized recommendations
+
+. Editorial pass (Minor / editorial),
+  and reconcile examples and live-repo practice
+  with the final requirements (m4, m5).
+
+. Consider a "lite mode" for solo or small-team repositories —
+  the current ceremony
+  (5 roles, 3-4 branch levels, per-version integration branches)
+  is heavy for a 1-2 person documentation project,
+  and nothing prevents the strategy from scaling down.
+
+
+Overall verdict:
+a thoughtful, unusually well-formalized git strategy.
+The remaining findings —
+the moderate/minor cleanups —
+must be closed before 0.1.0 earns the authority
+its RFC-2119 vocabulary claims.
