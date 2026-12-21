@@ -1455,7 +1455,12 @@ REQ-DEV-BRANCH-NAMING:: _DEV-BRANCH naming pattern_
 +
 --
 The name of a <<DEV-BRANCH>>
-MUST follow the `<type>/<issue>/<slug>` pattern:
+MUST follow one of the following patterns:
+
+* `<type>/<issue>/<slug>`;
+* `<type>/<slug>` when no <<ISSUE>> is involved;
+
+with:
 
 * `<type>`: the type of the works, as of <<REQ-DEV-BRANCH-TYPE>>;
 * `<issue>`: the identifier of the <<ISSUE>> addressed by the worKs;
