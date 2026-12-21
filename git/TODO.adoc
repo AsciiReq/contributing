@@ -51,21 +51,6 @@ empty Tables appendix).
 == Moderate findings
 
 
-=== m2 — No enforcement model
-
-Nothing about branch protection,
-no prohibition of force-push,
-no prohibition of committing to a delivered branch
-(the `DELIVERED INTO` merge-back
-should be a terminal state — unstated),
-and nothing normatively forbids ad-hoc rebase synchronizations
-outside the `SYNC` model:
-the "merges instead of rebases" stance
-is only a recommendation in prose (lines 587-590),
-and `REQ-SYNC-PROCESS` only constrains actions
-that are already `SYNC`s.
-
-
 === m3 — Traceability rot is built in
 
 The strategy prunes `DEV-BRANCH`es,
