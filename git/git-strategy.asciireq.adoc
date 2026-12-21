@@ -103,7 +103,7 @@ See the <<delivery-section>> section for details.
 
 This document is written as <<ASCIIREQ>> specifications,
 so that its requirements can be identified, referenced
-and processed by tier tools.
+and processed by third-party tools.
 
 All <<ASCIIREQ>> requirements,
 even though RECOMMENDED or OPTIONAL,
