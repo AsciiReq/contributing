@@ -979,12 +979,14 @@ branch "feature/1/init-git-strategy"
 checkout "int/0.1.0"
 branch "refactoring/2/split-asciidoc"
   commit
+  %% Intentional trailing space,
+  %% in order to differentitate with "Dev-delivery: ready" after.
   commit id: "Dev-delivery: ready " type: HIGHLIGHT
 checkout "int/0.1.0"
   commit id: "squash 2" type: HIGHLIGHT
 checkout "refactoring/2/split-asciidoc"
   %% Intentional trailing space,
-  %% in order to differentitate with "DELIVERED INTO int/0.1.0" later.
+  %% in order to differentitate with "DELIVERED INTO int/0.1.0" after.
   merge "int/0.1.0" id: "DELIVERED INTO int/0.1.0 "
 checkout "feature/1/init-git-strategy"
   merge "int/0.1.0" id: "SYNCED FROM int/0.1.0"
