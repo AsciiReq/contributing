@@ -2308,6 +2308,11 @@ REQ-DIR-TOPIC-ISOLATION:: _Directory topic isolation_
 When a git repository hosts several <<TOPIC>>s,
 each <<TOPIC>> MUST save its files within a separate directory.
 
+The name of the directory
+SHOULD be the same
+as the `<topic>` prefix
+of <<REQ-GIT-TOPIC-ISOLATION>>.
+
 This directory is considered as the root directory
 for the <<TOPIC>>.
 
@@ -2335,7 +2340,8 @@ the following git item names:
 * <<SEMVER>> tags
 
 MUST be prefixed with `<topic>/`,
-where `<topic>` is the name of the <<TOPIC>>.
+where `<topic>` is the name of the <<TOPIC>>
+in <<KEBAB-CASE>>.
 
 This requirement amends:
 
