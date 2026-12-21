@@ -2611,7 +2611,8 @@ particularly for <<GIT/BISECT>> investigations.
 Same with <<INT-BRANCH>>es.
 
 Nevertheless,
-after a certain amount of time,
+after a certain amount of time
+after the <<VERSION-RELEASE>>,
 the <<MAINTAINER>> may decide
 to prune old branches.
 
