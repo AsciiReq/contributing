@@ -38,7 +38,6 @@ which is precisely the "clean and light" goal.
 
 However, the document in its current state has:
 
-* a normatively incoherent review-enforcement chain (M6);
 * a set of internal inconsistencies,
   including the document's own examples
   and the live-repo practice
@@ -47,63 +46,6 @@ However, the document in its current state has:
 It is clearly a work in progress
 (`:revdate: TODO`,
 empty Tables appendix).
-
-
-== Major findings (design level)
-
-
-=== M6 — The review-enforcement chain is normatively incoherent
-
-Read together, the requirements are ambiguous
-about whether a delivery without a review is conformant:
-
-[cols="3,4,2"]
-|===
-h|Requirement
-h|Statement
-h|Level
-
-|`REQ-DEV-DELIVERY-PROCESS` (line 1447)
-|delivery "MUST be performed ... with REVIEWs"
-|MUST?
-(is "with REVIEWs" part of the MUST?)
-
-|`REQ-DELIVERY-REVIEW` (line 1709)
-|developer "SHOULD open a REVIEW"
-|SHOULD
-
-|`REQ-DELIVERY-REVIEW-CONDITION` (line 1918)
-|review "SHOULD be closed before the DEV-DELIVERY"
-|SHOULD
-
-|`REQ-REVIEW-CONTROL` (line 1291)
-|deliveree "MAY control ... MAY refuse"
-|MAY
-|===
-
-A `DEV-DELIVERY` with no review at all
-satisfies three of these four requirements.
-Additionally:
-
-* `REQ-REVIEW-CONTROL`'s title
-  ("DEV-DELIVERY review control")
-  doesn't match its body
-  (it also covers `COMMON-DEV-DELIVERY`);
-
-* no requirement defines who opens reviews
-  for commons deliveries
-  (`REQ-DELIVERY-REVIEW` only mentions `DEV-DELIVERY`);
-
-* `VERSION-RELEASE`s have no review at all —
-  the one operation that cuts a public tag
-  is the least controlled.
-
-*Fix:*
-decide and state one normative level
-for the review chain end-to-end;
-give the version release at least
-a lightweight verification requirement
-(changelog correctness, tag placement).
 
 
 == Moderate findings
@@ -375,9 +317,6 @@ Also worth noting:
 
 == Prioritized recommendations
 
-. Make the review chain normatively coherent (M6),
-  and define who reviews commons and releases.
-
 . Update actor definitions for multi-topic;
   extend pruning to `COMMON-DEV-BRANCH`es;
   define the topic naming pattern (m1, m3, retention policy).
@@ -396,7 +335,6 @@ Also worth noting:
 Overall verdict:
 a thoughtful, unusually well-formalized git strategy.
 The remaining findings —
-the review-enforcement chain (M6),
-and the moderate/minor cleanups —
+the moderate/minor cleanups —
 must be closed before 0.1.0 earns the authority
 its RFC-2119 vocabulary claims.
