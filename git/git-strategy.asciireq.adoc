@@ -1269,7 +1269,7 @@ before executing the <<SQUASH-MERGE>>.
 If not, the deliverer should then restart the <<DELIVERY>>,
 including the execution of a <<SYNC>> operation.
 
-Doing so, no conflicts shoud ever occur
+Doing so, no conflicts should ever occur
 while executing such a <<SQUASH-MERGE>>.
 
 No conflict expected either
@@ -2120,7 +2120,7 @@ for the requirement before and the ones after,
 this git strategy
 does not specify who
 between the <<DELIVERER>>, the <<REVIEWER>> or the <<DELIVEREE>>
-shoud close a review.
+should close a review.
 It's up to the team to decide again.
 
 '''
@@ -2218,7 +2218,7 @@ and 2) merges of all topics in a single final view on the other hand.
 As discussed in the <<delivery-section>> section,
 using regular <<MERGE>>s
 creates history dependencies
-which prevents the abilty to clean the commit graph
+which prevents the ability to clean the commit graph
 in the end
 (see <<maintenance-section>>).
 
@@ -2227,7 +2227,7 @@ unlike with <<DEV-DELIVERY>>es and <<VERSION-RELEASE>>s,
 we don't work with a single <<PARENT-BRANCH>>
 for multi topics.
 
-Let's seperate
+Let's separate
 the <<COMMON-MAIN-BRANCH>> as a source on the one hand,
 and the <<DEFAULT-BRANCH>> as a destination on the other hand.
 
@@ -2588,7 +2588,7 @@ of a specific topic
 is not appropriate.
 
 The `--no-commit` option
-gives the oppotrunity
+gives the opportunity
 to adjust the common files
 before committing.
 
