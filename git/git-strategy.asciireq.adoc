@@ -171,9 +171,6 @@ DEVELOPER:: _Developer_
 Develops a <<DEV-BRANCH>>,
 and prepares it for a <<DEV-DELIVERY>>
 into an <<INT-BRANCH>>.
-
-Also contributes to <<multi-topic-section, multi-topic management>>
-when applicable.
 --
 
 [#REVIEWER, reftext="REVIEWER", .req-actor]
@@ -203,9 +200,6 @@ PUBLISHER:: _Publisher_
 Publishes <<SEMVER>> versions
 from <<INT-BRANCH>>es
 onto a <<RELEASE-BRANCH>>.
-
-Also handles <<multi-topic-section, multi-topic management>>
-when applicable.
 --
 
 [#MAINTAINER, reftext="MAINTAINER", .req-actor]
@@ -217,6 +211,12 @@ Maintains the git history.
 Prunes old <<DEV-BRANCH>>es and <<INT-BRANCH>>es
 when time has passed.
 --
+
+'''
+
+The roles for a couple of these actors
+are extended in the
+<<multi-topic-section, multi-topic experimental section>>.
 
 Other actor definitions are given
 later in this document:
@@ -334,6 +334,8 @@ The bugtracker is usually implemeted by the git platform:
 
 AsciiReq projects rely on the <<GITHUB>> platform.
 --
+
+'''
 
 Other data definitions are given
 later in this document:
@@ -481,6 +483,8 @@ No conflicts expected
 for this operation
 in the context of this document.
 --
+
+'''
 
 Other action definitions are given
 later in this document:
