@@ -509,6 +509,11 @@ REQ-SEMVER-VERSIONING:: _SemVer versioning strategy_
 --
 The versioning strategy MUST follow the <<SEMVER>> standard.
 --
++
+* *Version:* 0.1
+* *Actors:*
+** <<INTEGRATOR>>
+** <<PUBLISHER>>
 
 
 [#changelog-section]
@@ -2320,6 +2325,10 @@ This requirement amends:
 
 * <<REQ-CHANGELOG-LOCATION>>
 --
++
+* *Version:* 0.1
+* *Actors:*
+** <<PUBLISHER>>
 
 [#dir-topic-isolation-example, example]
 .Directory topic isolation examples
