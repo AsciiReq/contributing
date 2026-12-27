@@ -37,7 +37,7 @@ link:https://github.com/alxroyer[alxroyer]
 {revdate}
 
 |URL|
-https://github.com/AsciiReq/contributing/blob/{revnumber}/git-strategy.asciireq.adoc
+https://github.com/AsciiReq/contributing/blob/{revnumber}/git/git-strategy.asciireq.adoc
 |===
 
 
