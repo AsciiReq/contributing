@@ -503,6 +503,11 @@ The requirements of the git strategy are listed below.
 [#semver-versioning-section]
 === SemVer versioning
 
+We assume that <<SEMVER>> definitions
+are applicable per se
+on the content described
+by an AsciiReq document.
+
 [#REQ-SEMVER-VERSIONING, reftext="REQ-SEMVER-VERSIONING", .req]
 REQ-SEMVER-VERSIONING:: _SemVer versioning strategy_
 +
