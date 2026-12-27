@@ -1596,7 +1596,7 @@ with RECOMMENDED <<REVIEW>>s.
 ** <<DEVELOPER>>
 ** <<INTEGRATOR>>
 
-See <<dev-int-sync-example>>.
+See <<dev-delivery-example>>.
 
 
 [#int-section]
