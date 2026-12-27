@@ -1529,7 +1529,7 @@ SHOULD be one of the following types:
 * *Actors:*
 ** <<DEVELOPER>>
 
-No need to distinguish `hotfix` and `bugix`
+No need to distinguish `hotfix` and `bugfix`
 due to the <<SEMVER>>-focus branching strategy
 described in this document.
 
