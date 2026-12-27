@@ -66,6 +66,29 @@ empty Tables appendix).
   (`#dev-delivery-example`, line 867).
 
 
+=== m5 — Live-repo practice diverges from the final requirements
+
+* The merge commits on `git/feature/1/init-git-strategy` read
+  "DEV/INT SYNC FROM git/int/0.1.0"
+  (commits `239906d`, `8afc2a3`)
+  instead of the mandated
+  "SYNCED FROM <parent-branch>" (`REQ-SYNCED-MESSAGE`).
+
+* The delivery-ready footer used was
+  "Dev-delivery: ready" (commit `1af5d42`).
+
+* Commons were merged into `git/int/0.1.0` directly
+  (commit `487a868`)
+  rather than into the release branch
+  as `REQ-TOPIC-SYNC-PROCESS` prescribes.
+
+Understandable for a work in progress,
+but the document and the repository must be reconciled:
+either the requirements are right
+and the repository is non-conforming,
+or the requirements encode the wrong practice.
+
+
 === m6 — Modeling and portability issues
 
 * "This requirement amends: ..."
