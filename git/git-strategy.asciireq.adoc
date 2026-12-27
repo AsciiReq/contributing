@@ -1517,7 +1517,6 @@ SHOULD be one of the following types:
 
 * `feature`: new feature development;
 * `bugfix`: bug fixing;
-* `hotfix`: emergency bug fixing;
 * `doc`: documentation;
 * `spec`: specification;
 * `design`: design;
@@ -1529,6 +1528,10 @@ SHOULD be one of the following types:
 * *Version:* 0.1
 * *Actors:*
 ** <<DEVELOPER>>
+
+No need to distinguish `hotfix` and `bugix`
+due to the <<SEMVER>>-focus branching strategy
+described in this document.
 
 
 [#dev-int-sync-section]
