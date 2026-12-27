@@ -1523,6 +1523,8 @@ SHOULD be one of the following types:
 * `refactoring`: refactoring;
 * `test`: test writing or fixing;
 * `chore`: other non-code tasks.
+
+The <<DEVELOPER>> MAY propose other types.
 --
 +
 * *Version:* 0.1
@@ -1532,6 +1534,12 @@ SHOULD be one of the following types:
 No need to distinguish `hotfix` and `bugfix`
 due to the <<SEMVER>>-focus branching strategy
 described in this document.
+
+This requirement is mainly a "SHOULD",
+complemented by the "MAY"
+for the ability to propose other types,
+either not listed (yet) in the "SHOULD",
+or specific to the context.
 
 
 [#dev-int-sync-section]
