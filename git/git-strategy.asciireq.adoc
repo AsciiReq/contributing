@@ -1395,7 +1395,7 @@ REQ-REVIEW-ANNOUNCE:: _Review announce_
 When <<REVIEW>>s are applicable
 for the type of <<DELIVERY>> being performed,
 the message of the <<DELIVERY-READY-COMMIT>>(s)
-SHOULD announce the <<REVIEW>>(s) that have been led,
+MUST announce the <<REVIEW>>(s) that have been led,
 with one or more <<REVIEW-FOOTER>>s.
 
 A <<REVIEW-FOOTER>> MUST be
@@ -1447,6 +1447,10 @@ the <<DELIVEREE>> MAY refuse the <<DELIVERY>>.
 The main interest of this requirement
 is to demonstrate the basic use case
 for the <<REVIEW-FOOTER>>.
+
+Refer to the <<review-section>>
+for more details
+on the way to conduct reviews.
 
 
 [#dev-section]
