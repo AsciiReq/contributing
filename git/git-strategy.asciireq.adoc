@@ -2119,8 +2119,8 @@ in order to justify a <<REMARK-CLOSURE>> without a <<REMARK-FIX>>.
 REQ-REVIEW-CLOSURE-CONDITIONS:: _Review closure conditions_
 +
 --
-All <<REMARK>>s SHOULD be closed,
-and all <<REVIEWER>>s SHOULD have approved the <<REVIEW>>
+All <<REMARK>>s MUST be closed,
+and all <<REVIEWER>>s MUST have approved the <<REVIEW>>
 before the <<REVIEW>> can be closed.
 --
 +
@@ -2135,8 +2135,18 @@ before the <<REVIEW>> can be closed.
 ** <<PUBLISHER>>
 *** In case of a <<COMMON-DEV-DELIVERY>>, as the <<DELIVEREE>>.
 
+
+There may be situations when we may consider
+the ability to close a review
+without a strong process.
+Nevertheless,
+the principle remains a **strong recommendation**.
+That's the reason why
+this requirement is intentionally
+labelled as a MUST.
+
 Once again,
-for the requirement before and the ones after,
+for this requirement and the ones after,
 this git strategy
 does not specify who
 between the <<DELIVERER>>, the <<REVIEWER>> or the <<DELIVEREE>>
