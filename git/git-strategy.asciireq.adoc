@@ -2816,7 +2816,7 @@ See https://semver.org/spec/v2.0.0.html.
 [#tables-requirements-section]
 === Requirements
 
-[cols="1,3,1,2"]
+[valign="top", cols="1,3,1,2"]
 |===
 4+h|Requirement
 
@@ -3241,7 +3241,7 @@ a|
 [#tables-requirements-by-actors-section]
 === Requirements by actors
 
-[cols="1,1,2,1,2"]
+[valign="top", cols="1,1,2,1,2"]
 |===
 1+h|Actor
 3+h|Requirement
