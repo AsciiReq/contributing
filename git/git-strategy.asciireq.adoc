@@ -325,7 +325,7 @@ associated with the git repository.
 
 Identified by an identifier.
 
-The bugtracker is usually implemeted by the git platform:
+The bugtracker is usually implemented by the git platform:
 
 * GitHub
 * GitLab
@@ -362,7 +362,7 @@ of the AsciiReq projects.
 
 '''
 
-Revew actions.
+Review actions.
 
 [#REMARK-FIX, reftext="REMARK-FIX", .req-data]
 REMARK-FIX:: _Remark fix_
@@ -979,7 +979,7 @@ gitGraph
 
 %% Notes:
 %% - "Dev-delivery: ready to deliver into ..."
-%%   intentionnally shorthened as "Dev-delivery: ready"
+%%   intentionally shortened as "Dev-delivery: ready"
 %%   for graph readability.
 %% - Intentional trailing spaces,
 %%   in order to "differentiate" same messages
@@ -2017,7 +2017,7 @@ the <<DELIVERER>> SHOULD:
 If provided, the commit hash:
 
 * SHOULD be in its short form;
-* MUST be given without formattings around it.
+* MUST be given without formatting around it.
 --
 +
 * *Version:* 0.1
@@ -2026,7 +2026,7 @@ If provided, the commit hash:
 *** In case of a <<DEV-DELIVERY>>, as the <<DELIVERER>>.
 *** In case of a <<COMMON-DEV-DELIVERY>>, as the <<DELIVERER>>.
 
-Avoiding formattings around the commit hash
+Avoiding formatting around the commit hash
 usually makes commit hash
 clickable on the git platform.
 
