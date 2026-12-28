@@ -2,12 +2,9 @@
 :toc:
 
 
-== 2026-12-28
+== Version 0.1.0 (2026-12-28)
 
 * Add the link:git-strategy.asciireq.adoc[AsciiReq git strategy],
   covering SemVer versioning, branch lifecycles, synchronizations,
   deliveries, reviews, releases, multi-topic repositories,
   and repository maintenance.
-* Populate the Tables appendix with requirement
-  and requirement-by-actor tables.
-* Add link:TODO.adoc[critical review notes] for the git strategy.
