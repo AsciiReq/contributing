@@ -3257,37 +3257,51 @@ h|
 |<<REQ-SYNC-PROCESS>>
 |_Generic SYNC process_
 |0.1
-|In case of a <<DEV-INT-SYNC>>. In case of a <<COMMON-DEV-SYNC>>.
+a|
+* In case of a <<DEV-INT-SYNC>>.
+* In case of a <<COMMON-DEV-SYNC>>.
 
 |<<REQ-SYNC-COMMIT>>
 |_Generic SYNC merge commit_
 |0.1
-|In case of a <<DEV-INT-SYNC>>. In case of a <<COMMON-DEV-SYNC>>.
+a|
+* In case of a <<DEV-INT-SYNC>>.
+* In case of a <<COMMON-DEV-SYNC>>.
 
 |<<REQ-SYNCED-MESSAGE>>
 |_Synced message_
 |0.1
-|In case of a <<DEV-INT-SYNC>>. In case of a <<COMMON-DEV-SYNC>>.
+a|
+* In case of a <<DEV-INT-SYNC>>.
+* In case of a <<COMMON-DEV-SYNC>>.
 
 |<<REQ-DELIVERY-PREPARATION>>
 |_DELIVERY preparation_
 |0.1
-|In case of a <<DEV-DELIVERY>>, as the <<DELIVERER>>. In case of a <<COMMON-DEV-DELIVERY>>, as the <<DELIVERER>>.
+a|
+* In case of a <<DEV-DELIVERY>>, as the <<DELIVERER>>.
+* In case of a <<COMMON-DEV-DELIVERY>>, as the <<DELIVERER>>.
 
 |<<REQ-DELIVERY-READY-COMMIT>>
 |_DELIVERY ready commit_
 |0.1
-|In case of a <<DEV-DELIVERY>>, as the <<DELIVERER>>. In case of a <<COMMON-DEV-DELIVERY>>, as the <<DELIVERER>>.
+a|
+* In case of a <<DEV-DELIVERY>>, as the <<DELIVERER>>.
+* In case of a <<COMMON-DEV-DELIVERY>>, as the <<DELIVERER>>.
 
 |<<REQ-DELIVERY-READY-FOOTER>>
 |_DELIVERY ready footer_
 |0.1
-|In case of a <<DEV-DELIVERY>>, as the <<DELIVERER>>. In case of a <<COMMON-DEV-DELIVERY>>, as the <<DELIVERER>>.
+a|
+* In case of a <<DEV-DELIVERY>>, as the <<DELIVERER>>.
+* In case of a <<COMMON-DEV-DELIVERY>>, as the <<DELIVERER>>.
 
 |<<REQ-REVIEW-ANNOUNCE>>
 |_Review announce_
 |0.1
-|In case of a <<DEV-DELIVERY>>, as the <<DELIVERER>>. In case of a <<COMMON-DEV-DELIVERY>>, as the <<DELIVERER>>.
+a|
+* In case of a <<DEV-DELIVERY>>, as the <<DELIVERER>>.
+* In case of a <<COMMON-DEV-DELIVERY>>, as the <<DELIVERER>>.
 
 |<<REQ-DEV-BRANCH-CREATION>>
 |_DEV-BRANCH creation_
@@ -3322,47 +3336,65 @@ h|
 |<<REQ-DELIVERY-REVIEW>>
 |_Delivery review_
 |0.1
-|In case of a <<DEV-DELIVERY>>, as the <<DELIVERER>>. In case of a <<COMMON-DEV-DELIVERY>>, as the <<DELIVERER>>.
+a|
+* In case of a <<DEV-DELIVERY>>, as the <<DELIVERER>>.
+* In case of a <<COMMON-DEV-DELIVERY>>, as the <<DELIVERER>>.
 
 |<<REQ-REVIEWER-ROLES>>
 |_Reviewer roles_
 |0.1
-|In case of a <<DEV-DELIVERY>>, as the <<DELIVERER>>. In case of a <<COMMON-DEV-DELIVERY>>, as the <<DELIVERER>>.
+a|
+* In case of a <<DEV-DELIVERY>>, as the <<DELIVERER>>.
+* In case of a <<COMMON-DEV-DELIVERY>>, as the <<DELIVERER>>.
 
 |<<REQ-REVIEW-SYNC>>
 |_SYNC before review_
 |0.1
-|In case of a <<DEV-DELIVERY>>, as the <<DELIVERER>>. In case of a <<COMMON-DEV-DELIVERY>>, as the <<DELIVERER>>.
+a|
+* In case of a <<DEV-DELIVERY>>, as the <<DELIVERER>>.
+* In case of a <<COMMON-DEV-DELIVERY>>, as the <<DELIVERER>>.
 
 |<<REQ-REMARK-FIX-PROCESS>>
 |_Remark fix process_
 |0.1
-|In case of a <<DEV-DELIVERY>>, as the <<DELIVERER>>. In case of a <<COMMON-DEV-DELIVERY>>, as the <<DELIVERER>>.
+a|
+* In case of a <<DEV-DELIVERY>>, as the <<DELIVERER>>.
+* In case of a <<COMMON-DEV-DELIVERY>>, as the <<DELIVERER>>.
 
 |<<REQ-REMARK-VERIFICATION-ACTOR>>
 |_Remark verification actor_
 |0.1
-|In case of a <<DEV-DELIVERY>>, as the <<DELIVERER>>. In case of a <<COMMON-DEV-DELIVERY>>, as the <<DELIVERER>>.
+a|
+* In case of a <<DEV-DELIVERY>>, as the <<DELIVERER>>.
+* In case of a <<COMMON-DEV-DELIVERY>>, as the <<DELIVERER>>.
 
 |<<REQ-REMARK-VERIFICATION-FAILURE>>
 |_Remark verification failure_
 |0.1
-|In case of a <<DEV-DELIVERY>>, as the <<DELIVERER>>. In case of a <<COMMON-DEV-DELIVERY>>, as the <<DELIVERER>>.
+a|
+* In case of a <<DEV-DELIVERY>>, as the <<DELIVERER>>.
+* In case of a <<COMMON-DEV-DELIVERY>>, as the <<DELIVERER>>.
 
 |<<REQ-REVIEW-CLOSURE-CONDITIONS>>
 |_Review closure conditions_
 |0.1
-|In case of a <<DEV-DELIVERY>>, as the <<DELIVERER>>. In case of a <<COMMON-DEV-DELIVERY>>, as the <<DELIVERER>>.
+a|
+* In case of a <<DEV-DELIVERY>>, as the <<DELIVERER>>.
+* In case of a <<COMMON-DEV-DELIVERY>>, as the <<DELIVERER>>.
 
 |<<REQ-REVIEW-CLOSURE-PROCESS>>
 |_Review closure process_
 |0.1
-|In case of a <<DEV-DELIVERY>>, as the <<DELIVERER>>. In case of a <<COMMON-DEV-DELIVERY>>, as the <<DELIVERER>>.
+a|
+* In case of a <<DEV-DELIVERY>>, as the <<DELIVERER>>.
+* In case of a <<COMMON-DEV-DELIVERY>>, as the <<DELIVERER>>.
 
 |<<REQ-DELIVERY-REVIEW-CONDITION>>
 |_DELIVERY review condition_
 |0.1
-|In case of a <<DEV-DELIVERY>>, as the <<DELIVERER>>. In case of a <<COMMON-DEV-DELIVERY>>, as the <<DELIVERER>>.
+a|
+* In case of a <<DEV-DELIVERY>>, as the <<DELIVERER>>.
+* In case of a <<COMMON-DEV-DELIVERY>>, as the <<DELIVERER>>.
 
 |<<REQ-GIT-TOPIC-ISOLATION>>
 |_Git topic isolation_
@@ -3464,57 +3496,68 @@ h|
 |<<REQ-SYNC-PROCESS>>
 |_Generic SYNC process_
 |0.1
-|In case of an <<INT-RELEASE-SYNC>>.
+a|
+* In case of an <<INT-RELEASE-SYNC>>.
 
 |<<REQ-SYNC-COMMIT>>
 |_Generic SYNC merge commit_
 |0.1
-|In case of an <<INT-RELEASE-SYNC>>.
+a|
+* In case of an <<INT-RELEASE-SYNC>>.
 
 |<<REQ-SYNCED-MESSAGE>>
 |_Synced message_
 |0.1
-|In case of an <<INT-RELEASE-SYNC>>.
+a|
+* In case of an <<INT-RELEASE-SYNC>>.
 
 |<<REQ-DELIVERY-PREPARATION>>
 |_DELIVERY preparation_
 |0.1
-|In case of a <<VERSION-RELEASE>>, as the <<DELIVERER>>.
+a|
+* In case of a <<VERSION-RELEASE>>, as the <<DELIVERER>>.
 
 |<<REQ-DELIVERY-READY-COMMIT>>
 |_DELIVERY ready commit_
 |0.1
-|In case of a <<VERSION-RELEASE>>, as the <<DELIVERER>>.
+a|
+* In case of a <<VERSION-RELEASE>>, as the <<DELIVERER>>.
 
 |<<REQ-DELIVERY-READY-FOOTER>>
 |_DELIVERY ready footer_
 |0.1
-|In case of a <<VERSION-RELEASE>>, as the <<DELIVERER>>.
+a|
+* In case of a <<VERSION-RELEASE>>, as the <<DELIVERER>>.
 
 |<<REQ-DELIVERY-PROCESS>>
 |_DELIVERY process_
 |0.1
-|In case of a <<DEV-DELIVERY>>, as the <<DELIVEREE>>.
+a|
+* In case of a <<DEV-DELIVERY>>, as the <<DELIVEREE>>.
 
 |<<REQ-DELIVERY-SQUASH-COMMIT>>
 |_DELIVERY squash commit_
 |0.1
-|In case of a <<DEV-DELIVERY>>, as the <<DELIVEREE>>.
+a|
+* In case of a <<DEV-DELIVERY>>, as the <<DELIVEREE>>.
 
 |<<REQ-DELIVERY-MERGE-BACK-COMMIT>>
 |_DELIVERY merge back commit_
 |0.1
-|In case of a <<DEV-DELIVERY>>, as the <<DELIVEREE>>.
+a|
+* In case of a <<DEV-DELIVERY>>, as the <<DELIVEREE>>.
 
 |<<REQ-DELIVERED-MESSAGE>>
 |_Delivered message_
 |0.1
-|In case of a <<DEV-DELIVERY>>, as the <<DELIVEREE>>.
+a|
+* In case of a <<DEV-DELIVERY>>, as the <<DELIVEREE>>.
 
 |<<REQ-REVIEW-CONTROL>>
 |_Delivery review control_
 |0.1
-|In case of a <<DEV-DELIVERY>>, as the <<DELIVEREE>>.
+a|
+* In case of a <<DEV-DELIVERY>>, as the <<DELIVEREE>>.
 
 |<<REQ-DEV-DELIVERY-PROCESS>>
 |_DEV-DELIVERY process_
@@ -3544,17 +3587,20 @@ h|
 |<<REQ-REVIEW-CLOSURE-CONDITIONS>>
 |_Review closure conditions_
 |0.1
-|In case of a <<DEV-DELIVERY>>, as the <<DELIVEREE>>.
+a|
+* In case of a <<DEV-DELIVERY>>, as the <<DELIVEREE>>.
 
 |<<REQ-REVIEW-CLOSURE-PROCESS>>
 |_Review closure process_
 |0.1
-|In case of a <<DEV-DELIVERY>>, as the <<DELIVEREE>>.
+a|
+* In case of a <<DEV-DELIVERY>>, as the <<DELIVEREE>>.
 
 |<<REQ-DELIVERY-REVIEW-CONDITION>>
 |_DELIVERY review condition_
 |0.1
-|In case of a <<DEV-DELIVERY>>, as the <<DELIVEREE>>.
+a|
+* In case of a <<DEV-DELIVERY>>, as the <<DELIVEREE>>.
 
 |<<REQ-GIT-TOPIC-ISOLATION>>
 |_Git topic isolation_
@@ -3585,42 +3631,54 @@ h|
 |<<REQ-SYNC-PROCESS>>
 |_Generic SYNC process_
 |0.1
-|In case of a <<TOPIC-SYNC>>.
+a|
+* In case of a <<TOPIC-SYNC>>.
 
 |<<REQ-SYNC-COMMIT>>
 |_Generic SYNC merge commit_
 |0.1
-|In case of a <<TOPIC-SYNC>>.
+a|
+* In case of a <<TOPIC-SYNC>>.
 
 |<<REQ-SYNCED-MESSAGE>>
 |_Synced message_
 |0.1
-|In case of a <<TOPIC-SYNC>>.
+a|
+* In case of a <<TOPIC-SYNC>>.
 
 |<<REQ-DELIVERY-PROCESS>>
 |_DELIVERY process_
 |0.1
-|In case of a <<VERSION-RELEASE>>, as the <<DELIVEREE>>. In case of a <<COMMON-DEV-DELIVERY>>, as the <<DELIVEREE>>.
+a|
+* In case of a <<VERSION-RELEASE>>, as the <<DELIVEREE>>.
+* In case of a <<COMMON-DEV-DELIVERY>>, as the <<DELIVEREE>>.
 
 |<<REQ-DELIVERY-SQUASH-COMMIT>>
 |_DELIVERY squash commit_
 |0.1
-|In case of a <<VERSION-RELEASE>>, as the <<DELIVEREE>>. In case of a <<COMMON-DEV-DELIVERY>>, as the <<DELIVEREE>>.
+a|
+* In case of a <<VERSION-RELEASE>>, as the <<DELIVEREE>>.
+* In case of a <<COMMON-DEV-DELIVERY>>, as the <<DELIVEREE>>.
 
 |<<REQ-DELIVERY-MERGE-BACK-COMMIT>>
 |_DELIVERY merge back commit_
 |0.1
-|In case of a <<VERSION-RELEASE>>, as the <<DELIVEREE>>. In case of a <<COMMON-DEV-DELIVERY>>, as the <<DELIVEREE>>.
+a|
+* In case of a <<VERSION-RELEASE>>, as the <<DELIVEREE>>.
+* In case of a <<COMMON-DEV-DELIVERY>>, as the <<DELIVEREE>>.
 
 |<<REQ-DELIVERED-MESSAGE>>
 |_Delivered message_
 |0.1
-|In case of a <<VERSION-RELEASE>>, as the <<DELIVEREE>>. In case of a <<COMMON-DEV-DELIVERY>>, as the <<DELIVEREE>>.
+a|
+* In case of a <<VERSION-RELEASE>>, as the <<DELIVEREE>>.
+* In case of a <<COMMON-DEV-DELIVERY>>, as the <<DELIVEREE>>.
 
 |<<REQ-REVIEW-CONTROL>>
 |_Delivery review control_
 |0.1
-|In case of a <<COMMON-DEV-DELIVERY>>, as the <<DELIVEREE>>.
+a|
+* In case of a <<COMMON-DEV-DELIVERY>>, as the <<DELIVEREE>>.
 
 |<<REQ-VERSION-RELEASE-PROCESS>>
 |_VERSION-RELEASE process_
@@ -3660,17 +3718,20 @@ h|
 |<<REQ-REVIEW-CLOSURE-CONDITIONS>>
 |_Review closure conditions_
 |0.1
-|In case of a <<COMMON-DEV-DELIVERY>>, as the <<DELIVEREE>>.
+a|
+* In case of a <<COMMON-DEV-DELIVERY>>, as the <<DELIVEREE>>.
 
 |<<REQ-REVIEW-CLOSURE-PROCESS>>
 |_Review closure process_
 |0.1
-|In case of a <<COMMON-DEV-DELIVERY>>, as the <<DELIVEREE>>.
+a|
+* In case of a <<COMMON-DEV-DELIVERY>>, as the <<DELIVEREE>>.
 
 |<<REQ-DELIVERY-REVIEW-CONDITION>>
 |_DELIVERY review condition_
 |0.1
-|In case of a <<COMMON-DEV-DELIVERY>>, as the <<DELIVEREE>>.
+a|
+* In case of a <<COMMON-DEV-DELIVERY>>, as the <<DELIVEREE>>.
 
 |<<REQ-DIR-TOPIC-ISOLATION>>
 |_Directory topic isolation_
