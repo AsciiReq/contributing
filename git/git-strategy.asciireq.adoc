@@ -3243,15 +3243,13 @@ a|
 
 [valign="top", cols="1,1,2,1,2"]
 |===
-1+h|Actor
+.2+h|Actor
 3+h|Requirement
-1+h|Justification
+.2+h|Justifications
 
-h|
 h|Identifier
 h|Title
 h|Version
-h|
 
 .27+|<<DEVELOPER>>
 |<<REQ-SYNC-PROCESS>>
