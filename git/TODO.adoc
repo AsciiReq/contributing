@@ -36,84 +36,9 @@ instead of the 14 noisy development commits of
 `common/chore/init-licensing`,
 which is precisely the "clean and light" goal.
 
-However, the document in its current state has:
-
-* a set of internal inconsistencies,
-  including the document's own examples
-  and the live-repo practice
-  contradicting its own normative requirements (m4, m5).
-
 It is clearly a work in progress
 (`:revdate: TODO`,
 empty Tables appendix).
-
-
-== Moderate findings
-
-
-=== m4 — The document's examples contradict its own requirements
-
-* All examples use unprefixed names
-  (`feature/1/init-git-strategy`, `int/0.1.0`, `0.1`),
-  while `REQ-GIT-TOPIC-ISOLATION` mandates `git/`-prefixed names
-  for multi-topic repositories —
-  and this very repository is already multi-topic
-  (`git/0.1`, `git/int/0.1.0` exist).
-
-* `REQ-DEV-DELIVERY-PROCESS` points to the DEV-INT-SYNC example
-  (line 1466)
-  where it should point to the delivery example
-  (`#dev-delivery-example`, line 867).
-
-
-=== m5 — Live-repo practice diverges from the final requirements
-
-* The merge commits on `git/feature/1/init-git-strategy` read
-  "DEV/INT SYNC FROM git/int/0.1.0"
-  (commits `239906d`, `8afc2a3`)
-  instead of the mandated
-  "SYNCED FROM <parent-branch>" (`REQ-SYNCED-MESSAGE`).
-
-* The delivery-ready footer used was
-  "Dev-delivery: ready" (commit `1af5d42`).
-
-* Commons were merged into `git/int/0.1.0` directly
-  (commit `487a868`)
-  rather than into the release branch
-  as `REQ-TOPIC-SYNC-PROCESS` prescribes.
-
-Understandable for a work in progress,
-but the document and the repository must be reconciled:
-either the requirements are right
-and the repository is non-conforming,
-or the requirements encode the wrong practice.
-
-
-=== m6 — Modeling and portability issues
-
-* "This requirement amends: ..."
-  (lines 2066-2068, 2091-2097, 2291-2292)
-  is an unmodeled mechanism —
-  AsciiReq already provides the justified `Refers` attribute
-  for exactly this.
-
-* `REQ-SEMVER-VERSIONING`
-  ("The versioning strategy MUST follow the SEMVER standard")
-  is vague:
-  SemVer governs APIs;
-  for a documentation repository
-  nothing defines what a breaking change means.
-
-* The `hotfix` branch type (line 1381)
-  is semantically indistinguishable from `bugfix`
-  given the single DEV → INT → RELEASE flow.
-
-* Practical nit:
-  a `<topic>`-prefixed ref namespace forbids a branch
-  literally named like the topic
-  (git d/f conflict, e.g. `git` vs `git/0.1`),
-  and `git/0.1.0`-style tags surprise some semver tooling —
-  worth a warning note.
 
 
 == Minor / editorial
@@ -126,22 +51,9 @@ h|Issue
 |line 5
 |`:revdate: TODO` — unfinished.
 
-|line 40
-|Self-URL wrong twice over:
-missing the `git/` path segment,
-and using the document version (`0.1.0`) as the ref,
-which matches no existing ref —
-in multi-topic the tag would be `git/0.1.0` anyway.
-
 |lines 2457-2478
 |Tables appendix is a `<TODO>` placeholder.
 |===
-
-Also worth noting:
-
-* `REQ-DEV-BRANCH-NAMING` is a MUST
-  while its `<type>` values are only SHOULD
-  (`REQ-DEV-BRANCH-TYPE`) — a normative leak.
 
 
 == What is genuinely good
@@ -178,20 +90,12 @@ Also worth noting:
 
 == Prioritized recommendations
 
-. Editorial pass (Minor / editorial),
-  and reconcile examples and live-repo practice
-  with the final requirements (m4, m5).
-
-. Consider a "lite mode" for solo or small-team repositories —
-  the current ceremony
-  (5 roles, 3-4 branch levels, per-version integration branches)
-  is heavy for a 1-2 person documentation project,
-  and nothing prevents the strategy from scaling down.
+. Editorial pass (Minor / editorial).
 
 
 Overall verdict:
 a thoughtful, unusually well-formalized git strategy.
 The remaining findings —
-the moderate/minor cleanups —
+the minor cleanups —
 must be closed before 0.1.0 earns the authority
 its RFC-2119 vocabulary claims.
