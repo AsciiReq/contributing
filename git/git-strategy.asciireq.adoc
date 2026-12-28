@@ -1317,7 +1317,7 @@ MUST follow the <<CONVENTIONAL-COMMITS>> convention.
 *** In case of a <<VERSION-RELEASE>>, as the <<DELIVEREE>>.
 *** In case of a <<COMMON-DEV-DELIVERY>>, as the <<DELIVEREE>>.
 
-Appart from <<REVIEW-FOOTER>>s,
+Apart from <<REVIEW-FOOTER>>s,
 the reuse of the <<DELIVERY-READY-COMMIT>> message
 is just a RECOMMENDATION
 in as much as the <<DELIVEREE>>
