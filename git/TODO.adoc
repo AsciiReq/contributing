@@ -36,25 +36,6 @@ instead of the 14 noisy development commits of
 `common/chore/init-licensing`,
 which is precisely the "clean and light" goal.
 
-It is clearly a work in progress
-(`:revdate: TODO`,
-empty Tables appendix).
-
-
-== Minor / editorial
-
-[cols="1,3"]
-|===
-h|Location
-h|Issue
-
-|line 5
-|`:revdate: TODO` — unfinished.
-
-|lines 2457-2478
-|Tables appendix is a `<TODO>` placeholder.
-|===
-
 
 == What is genuinely good
 
@@ -88,14 +69,5 @@ h|Issue
   (one clean commit on `common/main`).
 
 
-== Prioritized recommendations
-
-. Editorial pass (Minor / editorial).
-
-
 Overall verdict:
 a thoughtful, unusually well-formalized git strategy.
-The remaining findings —
-the minor cleanups —
-must be closed before 0.1.0 earns the authority
-its RFC-2119 vocabulary claims.
