@@ -2825,9 +2825,414 @@ h|Title
 h|Version
 h|Actors
 
-|<TODO>
-|_TODO_
-|TODO
+|<<REQ-SEMVER-VERSIONING>>
+|_SemVer versioning strategy_
+|0.1
 a|
-* <TODO>
+* <<INTEGRATOR>>
+* <<PUBLISHER>>
+
+|<<REQ-CHANGELOG-MANDATORY>>
+|_Changelog mandatory_
+|0.1
+a|
+* <<INTEGRATOR>>
+
+|<<REQ-CHANGELOG-NAMING>>
+|_Changelog filename_
+|0.1
+a|
+* <<INTEGRATOR>>
+
+|<<REQ-CHANGELOG-LOCATION>>
+|_Changelog location_
+|0.1
+a|
+* <<INTEGRATOR>>
+
+|<<REQ-INITIAL-COMMIT-REQUIRED>>
+|_Initial commit required_
+|0.1
+a|
+* <<PUBLISHER>>
+
+|<<REQ-INITIAL-COMMIT-CONTENT>>
+|_Initial commit content_
+|0.1
+a|
+* <<PUBLISHER>>
+
+|<<REQ-DEFAULT-BRANCH-START>>
+|_Default branch starting point_
+|0.1
+a|
+* <<PUBLISHER>>
+
+|<<REQ-SYNC-PROCESS>>
+|_Generic SYNC process_
+|0.1
+a|
+* <<DEVELOPER>>
+* <<INTEGRATOR>>
+* <<PUBLISHER>>
+
+|<<REQ-SYNC-COMMIT>>
+|_Generic SYNC merge commit_
+|0.1
+a|
+* <<DEVELOPER>>
+* <<INTEGRATOR>>
+* <<PUBLISHER>>
+
+|<<REQ-SYNCED-MESSAGE>>
+|_Synced message_
+|0.1
+a|
+* <<DEVELOPER>>
+* <<INTEGRATOR>>
+* <<PUBLISHER>>
+
+|<<REQ-DELIVERY-PREPARATION>>
+|_DELIVERY preparation_
+|0.1
+a|
+* <<DEVELOPER>>
+* <<INTEGRATOR>>
+
+|<<REQ-DELIVERY-READY-COMMIT>>
+|_DELIVERY ready commit_
+|0.1
+a|
+* <<DEVELOPER>>
+* <<INTEGRATOR>>
+
+|<<REQ-DELIVERY-READY-FOOTER>>
+|_DELIVERY ready footer_
+|0.1
+a|
+* <<DEVELOPER>>
+* <<INTEGRATOR>>
+
+|<<REQ-DELIVERY-PROCESS>>
+|_DELIVERY process_
+|0.1
+a|
+* <<INTEGRATOR>>
+* <<PUBLISHER>>
+
+|<<REQ-DELIVERY-SQUASH-COMMIT>>
+|_DELIVERY squash commit_
+|0.1
+a|
+* <<INTEGRATOR>>
+* <<PUBLISHER>>
+
+|<<REQ-DELIVERY-MERGE-BACK-COMMIT>>
+|_DELIVERY merge back commit_
+|0.1
+a|
+* <<INTEGRATOR>>
+* <<PUBLISHER>>
+
+|<<REQ-DELIVERED-MESSAGE>>
+|_Delivered message_
+|0.1
+a|
+* <<INTEGRATOR>>
+* <<PUBLISHER>>
+
+|<<REQ-REVIEW-ANNOUNCE>>
+|_Review announce_
+|0.1
+a|
+* <<DEVELOPER>>
+
+|<<REQ-REVIEW-CONTROL>>
+|_Delivery review control_
+|0.1
+a|
+* <<INTEGRATOR>>
+* <<PUBLISHER>>
+
+|<<REQ-DEV-BRANCH-CREATION>>
+|_DEV-BRANCH creation_
+|0.1
+a|
+* <<DEVELOPER>>
+
+|<<REQ-DEV-BRANCH-NAMING>>
+|_DEV-BRANCH naming pattern_
+|0.1
+a|
+* <<DEVELOPER>>
+
+|<<REQ-DEV-BRANCH-TYPE>>
+|_DEV-BRANCH name types_
+|0.1
+a|
+* <<DEVELOPER>>
+
+|<<REQ-DEV-INT-SYNC-PROCESS>>
+|_DEV-INT-SYNC process_
+|0.1
+a|
+* <<DEVELOPER>>
+
+|<<REQ-DEV-INT-SYNC-FREQUENCY>>
+|_DEV-INT-SYNC frequency_
+|0.1
+a|
+* <<DEVELOPER>>
+
+|<<REQ-DEV-DELIVERY-PROCESS>>
+|_DEV-DELIVERY process_
+|0.1
+a|
+* <<DEVELOPER>>
+* <<INTEGRATOR>>
+
+|<<REQ-INT-BRANCH-CREATION>>
+|_INT-BRANCH creation_
+|0.1
+a|
+* <<INTEGRATOR>>
+
+|<<REQ-INT-BRANCH-NAMING>>
+|_INT-BRANCH naming pattern_
+|0.1
+a|
+* <<INTEGRATOR>>
+
+|<<REQ-INT-RELEASE-SYNC-PROCESS>>
+|_INT-RELEASE-SYNC process_
+|0.1
+a|
+* <<INTEGRATOR>>
+
+|<<REQ-VERSION-RELEASE-PROCESS>>
+|_VERSION-RELEASE process_
+|0.1
+a|
+* <<INTEGRATOR>>
+* <<PUBLISHER>>
+
+|<<REQ-RELEASE-BRANCH-CREATION>>
+|_RELEASE-BRANCH creation_
+|0.1
+a|
+* <<PUBLISHER>>
+
+|<<REQ-RELEASE-BRANCH-NAMING>>
+|_RELEASE-BRANCH naming pattern_
+|0.1
+a|
+* <<PUBLISHER>>
+
+|<<REQ-RELEASE-PUBLICATION-CONDITIONS>>
+|_Release publication conditions (single topic)_
+|0.1
+a|
+* <<PUBLISHER>>
+
+|<<REQ-RELEASE-PUBLICATION-PROCESS>>
+|_Release publication process (single topic)_
+|0.1
+a|
+* <<PUBLISHER>>
+
+|<<REQ-SEMVER-TAG-NAMING>>
+|_SemVer tag naming pattern_
+|0.1
+a|
+* <<PUBLISHER>>
+
+|<<REQ-SEMVER-TAG-LOCATION>>
+|_SemVer tag location_
+|0.1
+a|
+* <<PUBLISHER>>
+
+|<<REQ-DELIVERY-REVIEW>>
+|_Delivery review_
+|0.1
+a|
+* <<DEVELOPER>>
+* <<REVIEWER>>
+
+|<<REQ-REVIEWER-ROLES>>
+|_Reviewer roles_
+|0.1
+a|
+* <<DEVELOPER>>
+* <<REVIEWER>>
+
+|<<REQ-REVIEW-SYNC>>
+|_SYNC before review_
+|0.1
+a|
+* <<DEVELOPER>>
+
+|<<REQ-REMARK-OPENING>>
+|_Remark opening_
+|0.1
+a|
+* <<REVIEWER>>
+
+|<<REQ-REMARK-FIX-PROCESS>>
+|_Remark fix process_
+|0.1
+a|
+* <<DEVELOPER>>
+
+|<<REQ-REMARK-VERIFICATION-ACTOR>>
+|_Remark verification actor_
+|0.1
+a|
+* <<DEVELOPER>>
+* <<REVIEWER>>
+
+|<<REQ-REMARK-VERIFICATION-FAILURE>>
+|_Remark verification failure_
+|0.1
+a|
+* <<DEVELOPER>>
+* <<REVIEWER>>
+
+|<<REQ-REMARK-VERIFICATION-SUCCESS>>
+|_Remark verification success_
+|0.1
+a|
+* <<REVIEWER>>
+
+|<<REQ-REMARK-POSTPONED>>
+|_Remark postponed_
+|0.1
+a|
+* <<REVIEWER>>
+
+|<<REQ-REVIEW-CLOSURE-CONDITIONS>>
+|_Review closure conditions_
+|0.1
+a|
+* <<DEVELOPER>>
+* <<REVIEWER>>
+* <<INTEGRATOR>>
+* <<PUBLISHER>>
+
+|<<REQ-REVIEW-CLOSURE-PROCESS>>
+|_Review closure process_
+|0.1
+a|
+* <<DEVELOPER>>
+* <<REVIEWER>>
+* <<INTEGRATOR>>
+* <<PUBLISHER>>
+
+|<<REQ-DELIVERY-REVIEW-CONDITION>>
+|_DELIVERY review condition_
+|0.1
+a|
+* <<DEVELOPER>>
+* <<REVIEWER>>
+* <<INTEGRATOR>>
+* <<PUBLISHER>>
+
+|<<REQ-DIR-TOPIC-ISOLATION>>
+|_Directory topic isolation_
+|0.1
+a|
+* <<PUBLISHER>>
+
+|<<REQ-GIT-TOPIC-ISOLATION>>
+|_Git topic isolation_
+|0.1
+a|
+* <<DEVELOPER>>
+* <<INTEGRATOR>>
+* <<PUBLISHER>>
+
+|<<REQ-COMMON-MAIN-BRANCH-CREATION>>
+|_COMMON-MAIN-BRANCH creation_
+|0.1
+a|
+* <<PUBLISHER>>
+
+|<<REQ-COMMON-MAIN-BRANCH-NAMING>>
+|_COMMON-MAIN-BRANCH naming_
+|0.1
+a|
+* <<PUBLISHER>>
+
+|<<REQ-COMMON-DEV-BRANCH-CREATION>>
+|_COMMON-DEV-BRANCH creation_
+|0.1
+a|
+* <<DEVELOPER>>
+
+|<<REQ-COMMON-DEV-BRANCH-NAMING>>
+|_COMMON-DEV-BRANCH naming_
+|0.1
+a|
+* <<DEVELOPER>>
+
+|<<REQ-COMMON-DEV-SYNC-PROCESS>>
+|_COMMON-DEV-SYNC process_
+|0.1
+a|
+* <<DEVELOPER>>
+
+|<<REQ-COMMON-DEV-DELIVERY-PROCESS>>
+|_COMMON-DEV-DELIVERY process_
+|0.1
+a|
+* <<DEVELOPER>>
+* <<PUBLISHER>>
+
+|<<REQ-TOPIC-SYNC-PROCESS>>
+|_TOPIC-SYNC process_
+|0.1
+a|
+* <<PUBLISHER>>
+
+|<<REQ-TOPIC-SYNC-FREQUENCY>>
+|_TOPIC-SYNC frequency_
+|0.1
+a|
+* <<PUBLISHER>>
+
+|<<REQ-TOPIC-PUBLICATION-CONDITIONS>>
+|_TOPIC-PUBLICATION conditions_
+|0.1
+a|
+* <<PUBLISHER>>
+
+|<<REQ-TOPIC-PUBLICATION-PROCESS>>
+|_TOPIC-PUBLICATION process_
+|0.1
+a|
+* <<PUBLISHER>>
+
+|<<REQ-DEFAULT-COMMON-SYNC>>
+|_DEFAULT-BRANCH / COMMON-MAIN-BRANCH synchronization_
+|0.1
+a|
+* <<PUBLISHER>>
+
+|<<REQ-DEV-BRANCH-PRUNING>>
+|_DEV-BRANCH pruning_
+|0.1
+a|
+* <<MAINTAINER>>
+
+|<<REQ-INT-BRANCH-PRUNING>>
+|_INT-BRANCH pruning_
+|0.1
+a|
+* <<MAINTAINER>>
+
+|<<REQ-COMMON-DEV-BRANCH-PRUNING>>
+|_COMMON-DEV-BRANCH pruning_
+|0.1
+a|
+* <<MAINTAINER>>
 |===
