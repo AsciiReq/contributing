@@ -1,0 +1,10 @@
+= Changelog
+:toc:
+
+
+== Version 0.1.0 (2026-12-28)
+
+* Add the link:git-strategy.asciireq.adoc[AsciiReq git strategy],
+  covering SemVer versioning, branch lifecycles, synchronizations,
+  deliveries, reviews, releases, multi-topic repositories,
+  and repository maintenance.
